@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends aapt apksigner zipalign dalvik-exchange
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends aapt apksigner zipalign dalvik-exchange imagemagick
       # L'Android 10 émulé garde un composant web de 2019, que le Play Store met à jour sur un vrai téléphone : le code y est traduit, pour cet essai seulement.
       - if: contains(matrix.image, 'android-29')
         run: |
@@ -50,3 +50,6 @@ jobs:
         with:
           name: captures-${{ strategy.job-index }}
           path: /tmp/captures
+      - name: Planche des captures, dans le journal
+        if: always()
+        run: montage /tmp/captures/*.png -resize 380x -geometry +8+8 -tile 5x -quality 60 /tmp/planche.jpg && base64 -w 1000 /tmp/planche.jpg | sed 's/^/IMG:/'
