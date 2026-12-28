@@ -1,0 +1,3165 @@
+{
+ "id": "auerstaedt-1806",
+ "nom": "Auerstaedt",
+ "date": "14 octobre 1806",
+ "types": {
+  "t39": {
+   "nom": "Fusiliers de ligne",
+   "niveau": "vétérans",
+   "points": 51.94,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t38"
+    },
+    {
+     "nom": "Normal",
+     "type": "t37"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t39"
+    }
+   ]
+  },
+  "t38": {
+   "nom": "Fusiliers de ligne",
+   "niveau": "conscrits",
+   "points": 27.7554375,
+   "F": "1",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 5,
+   "fatigue": 1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t38"
+    },
+    {
+     "nom": "Normal",
+     "type": "t37"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t39"
+    }
+   ]
+  },
+  "t37": {
+   "nom": "Fusiliers de ligne",
+   "niveau": "normal",
+   "points": 38.955,
+   "F": "1",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t38"
+    },
+    {
+     "nom": "Normal",
+     "type": "t37"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t39"
+    }
+   ]
+  },
+  "t36": {
+   "nom": "Régiment d’infanterie légère",
+   "niveau": "vétérans",
+   "points": 59.9907,
+   "F": "2",
+   "A": "1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t35"
+    },
+    {
+     "nom": "Normal",
+     "type": "t34"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t36"
+    }
+   ]
+  },
+  "t35": {
+   "nom": "Régiment d’infanterie légère",
+   "niveau": "conscrits",
+   "points": 39.279625,
+   "F": "2",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t35"
+    },
+    {
+     "nom": "Normal",
+     "type": "t34"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t36"
+    }
+   ]
+  },
+  "t34": {
+   "nom": "Régiment d’infanterie légère",
+   "niveau": "normal",
+   "points": 52.4918625,
+   "F": "2",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t35"
+    },
+    {
+     "nom": "Normal",
+     "type": "t34"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t36"
+    }
+   ]
+  },
+  "t318": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "normal",
+   "points": 25.97,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t319"
+    },
+    {
+     "nom": "Normal",
+     "type": "t318"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t320"
+    }
+   ]
+  },
+  "t319": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "conscrits",
+   "points": 22.72375,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t320": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "vétérans",
+   "points": 29.21625,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t79": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "normal",
+   "points": 22.26,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t80"
+    },
+    {
+     "nom": "Normal",
+     "type": "t79"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t81"
+    }
+   ]
+  },
+  "t80": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "conscrits",
+   "points": 19.4775,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t81": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "vétérans",
+   "points": 25.0425,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t103": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "normal",
+   "points": 29.68,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t104"
+    },
+    {
+     "nom": "Normal",
+     "type": "t103"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t105"
+    }
+   ]
+  },
+  "t104": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "conscrits",
+   "points": 25.97,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t105": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "vétérans",
+   "points": 33.39,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t5": {
+   "nom": "Chasseurs à cheval, 3 esc.",
+   "niveau": "normal",
+   "points": 21.9121875,
+   "F": "–",
+   "A": "2",
+   "M": "2",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs · Réserve –1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t6"
+    },
+    {
+     "nom": "Normal",
+     "type": "t5"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t7"
+    }
+   ]
+  },
+  "t6": {
+   "nom": "Chasseurs à cheval, 3 esc.",
+   "niveau": "conscrits",
+   "points": 15.0255,
+   "F": "–",
+   "A": "2",
+   "M": "1",
+   "C": 5,
+   "munitions": 2,
+   "fatigue": 0,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs · Réserve –1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t6"
+    },
+    {
+     "nom": "Normal",
+     "type": "t5"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t7"
+    }
+   ]
+  },
+  "t7": {
+   "nom": "Chasseurs à cheval, 3 esc.",
+   "niveau": "vétérans",
+   "points": 29.21625,
+   "F": "–",
+   "A": "3",
+   "M": "3",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs · Réserve –1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t6"
+    },
+    {
+     "nom": "Normal",
+     "type": "t5"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t7"
+    }
+   ]
+  },
+  "t158": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "normal",
+   "points": 33.39,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t159"
+    },
+    {
+     "nom": "Normal",
+     "type": "t158"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t160"
+    }
+   ]
+  },
+  "t159": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "conscrits",
+   "points": 29.21625,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t160": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "vétérans",
+   "points": 37.56375,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t254": {
+   "nom": "Bataillon de fusiliers",
+   "niveau": "normal",
+   "points": 52.4918625,
+   "F": "2",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "pr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t255"
+    },
+    {
+     "nom": "Normal",
+     "type": "t254"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t256"
+    }
+   ]
+  },
+  "t255": {
+   "nom": "Bataillon de fusiliers",
+   "niveau": "conscrits",
+   "points": 39.279625,
+   "F": "2",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "pr"
+  },
+  "t256": {
+   "nom": "Bataillon de fusiliers",
+   "niveau": "vétérans",
+   "points": 59.9907,
+   "F": "2",
+   "A": "1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "pr"
+  },
+  "t263": {
+   "nom": "Hussards d’avant la réforme, 5 esc.",
+   "niveau": "normal",
+   "points": 54.537,
+   "F": "–",
+   "A": "3",
+   "M": "3",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs · Réserve 1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "pr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t264"
+    },
+    {
+     "nom": "Normal",
+     "type": "t263"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t265"
+    }
+   ]
+  },
+  "t264": {
+   "nom": "Hussards d’avant la réforme, 5 esc.",
+   "niveau": "conscrits",
+   "points": 30.051,
+   "F": "–",
+   "A": "2",
+   "M": "1",
+   "C": 5,
+   "munitions": 2,
+   "fatigue": 0,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs · Réserve 1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "pr",
+   "cavalerie": true
+  },
+  "t265": {
+   "nom": "Hussards d’avant la réforme, 5 esc.",
+   "niveau": "vétérans",
+   "points": 61.354125,
+   "F": "–",
+   "A": "3",
+   "M": "4",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4 · Flanqueurs (2 PC)",
+   "regles": "Flanqueurs · Réserve 1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "pr",
+   "cavalerie": true
+  },
+  "t282": {
+   "nom": "Dragons d’avant la réforme, 5 esc.",
+   "niveau": "normal",
+   "points": 45.4475,
+   "F": "–",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": null,
+   "fatigue": 0,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3",
+   "regles": "Réserve 1",
+   "icone": "diagonaleBarre",
+   "lisere": "#2f7a45",
+   "nation": "pr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t283"
+    },
+    {
+     "nom": "Normal",
+     "type": "t282"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t284"
+    }
+   ]
+  },
+  "t283": {
+   "nom": "Dragons d’avant la réforme, 5 esc.",
+   "niveau": "conscrits",
+   "points": 28.54845,
+   "F": "–",
+   "A": "2",
+   "M": "1",
+   "C": 5,
+   "munitions": null,
+   "fatigue": 1,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3",
+   "regles": "Réserve 1",
+   "icone": "diagonaleBarre",
+   "lisere": "#2f7a45",
+   "nation": "pr",
+   "cavalerie": true
+  },
+  "t284": {
+   "nom": "Dragons d’avant la réforme, 5 esc.",
+   "niveau": "vétérans",
+   "points": 58.4325,
+   "F": "–",
+   "A": "3",
+   "M": "4",
+   "C": 6,
+   "munitions": null,
+   "fatigue": 0,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4",
+   "regles": "Réserve 1",
+   "icone": "diagonaleBarre",
+   "lisere": "#2f7a45",
+   "nation": "pr",
+   "cavalerie": true
+  },
+  "t269": {
+   "nom": "Batterie à cheval",
+   "niveau": "normal",
+   "points": 42.0714,
+   "F": "2",
+   "A": "0",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "pr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t270"
+    },
+    {
+     "nom": "Normal",
+     "type": "t269"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t271"
+    }
+   ]
+  },
+  "t270": {
+   "nom": "Batterie à cheval",
+   "niveau": "conscrits",
+   "points": 37.3968,
+   "F": "2",
+   "A": "0",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t271": {
+   "nom": "Batterie à cheval",
+   "niveau": "vétérans",
+   "points": 46.746,
+   "F": "2",
+   "A": "0",
+   "M": "4",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t241": {
+   "nom": "Bataillon de grenadiers",
+   "niveau": "normal",
+   "points": 51.94,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "grenade",
+   "lisere": "#c8242b",
+   "nation": "pr",
+   "niveaux": [
+    {
+     "nom": "Normal",
+     "type": "t241"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t242"
+    }
+   ]
+  },
+  "t242": {
+   "nom": "Bataillon de grenadiers",
+   "niveau": "vétérans",
+   "points": 58.4325,
+   "F": "1",
+   "A": "2",
+   "M": "4",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "grenade",
+   "lisere": "#c8242b",
+   "nation": "pr"
+  },
+  "t243": {
+   "nom": "Armée d’avant la réforme : mousquetaires",
+   "niveau": "normal",
+   "points": 38.955,
+   "F": "1",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "pr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t244"
+    },
+    {
+     "nom": "Normal",
+     "type": "t243"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t245"
+    }
+   ]
+  },
+  "t244": {
+   "nom": "Armée d’avant la réforme : mousquetaires",
+   "niveau": "conscrits",
+   "points": 27.7554375,
+   "F": "1",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 5,
+   "fatigue": 1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "pr"
+  },
+  "t245": {
+   "nom": "Armée d’avant la réforme : mousquetaires",
+   "niveau": "vétérans",
+   "points": 51.94,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "pr"
+  },
+  "t251": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "normal",
+   "points": 22.26,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t252"
+    },
+    {
+     "nom": "Normal",
+     "type": "t251"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t253"
+    }
+   ]
+  },
+  "t252": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "conscrits",
+   "points": 19.4775,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t253": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "vétérans",
+   "points": 25.0425,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t285": {
+   "nom": "Cuirassiers d’avant la réforme, 5 esc.",
+   "niveau": "normal",
+   "points": 55.510875,
+   "F": "–",
+   "A": "4",
+   "M": "3",
+   "C": 6,
+   "munitions": null,
+   "fatigue": 1,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 5",
+   "regles": "Réserve 1",
+   "icone": "doubleDiagonale",
+   "lisere": "#c8242b",
+   "nation": "pr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t286"
+    },
+    {
+     "nom": "Normal",
+     "type": "t285"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t287"
+    }
+   ]
+  },
+  "t286": {
+   "nom": "Cuirassiers d’avant la réforme, 5 esc.",
+   "niveau": "conscrits",
+   "points": 33.0561,
+   "F": "–",
+   "A": "3",
+   "M": "1",
+   "C": 5,
+   "munitions": null,
+   "fatigue": 2,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4",
+   "regles": "Réserve 1",
+   "icone": "doubleDiagonale",
+   "lisere": "#c8242b",
+   "nation": "pr",
+   "cavalerie": true
+  },
+  "t287": {
+   "nom": "Cuirassiers d’avant la réforme, 5 esc.",
+   "niveau": "vétérans",
+   "points": 61.67875,
+   "F": "–",
+   "A": "4",
+   "M": "4",
+   "C": 6,
+   "munitions": null,
+   "fatigue": 1,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 5",
+   "regles": "Réserve 1",
+   "icone": "doubleDiagonale",
+   "lisere": "#c8242b",
+   "nation": "pr",
+   "cavalerie": true
+  },
+  "t321": {
+   "nom": "Garde du Corps, 5 esc.",
+   "niveau": "",
+   "points": 73.14,
+   "F": "–",
+   "A": "4",
+   "M": "5",
+   "C": 7,
+   "munitions": null,
+   "fatigue": 0,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 5",
+   "regles": "Garde · Réserve 1",
+   "icone": "doubleGrenade",
+   "lisere": "#c8242b",
+   "nation": "pr",
+   "garde": true,
+   "cavalerie": true
+  },
+  "t288": {
+   "nom": "Batterie à cheval",
+   "niveau": "normal",
+   "points": 31.55355,
+   "F": "2",
+   "A": "0",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "pr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t289"
+    },
+    {
+     "nom": "Normal",
+     "type": "t288"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t290"
+    }
+   ]
+  },
+  "t289": {
+   "nom": "Batterie à cheval",
+   "niveau": "conscrits",
+   "points": 28.0476,
+   "F": "2",
+   "A": "0",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t290": {
+   "nom": "Batterie à cheval",
+   "niveau": "vétérans",
+   "points": 35.0595,
+   "F": "2",
+   "A": "0",
+   "M": "4",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t322": {
+   "nom": "Batterie d’obusiers",
+   "niveau": "",
+   "points": 22.26,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Tir courbe",
+   "icone": "arc",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t323": {
+   "nom": "2e rég.",
+   "niveau": "",
+   "points": 64.7626875,
+   "F": "1",
+   "A": "2",
+   "M": "4",
+   "C": 7,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Garde",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "pr",
+   "garde": true
+  },
+  "t324": {
+   "nom": "1er rég.",
+   "niveau": "",
+   "points": 64.7626875,
+   "F": "1",
+   "A": "2",
+   "M": "4",
+   "C": 7,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Garde",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "pr",
+   "garde": true
+  },
+  "t325": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "normal",
+   "points": 11.13,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t326"
+    },
+    {
+     "nom": "Normal",
+     "type": "t325"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t327"
+    }
+   ]
+  },
+  "t326": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "conscrits",
+   "points": 9.73875,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t327": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "vétérans",
+   "points": 12.52125,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t315": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "normal",
+   "points": 29.68,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t316"
+    },
+    {
+     "nom": "Normal",
+     "type": "t315"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t317"
+    }
+   ]
+  },
+  "t316": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "conscrits",
+   "points": 25.97,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  },
+  "t317": {
+   "nom": "Batterie à pied de 6",
+   "niveau": "vétérans",
+   "points": 33.39,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "pr"
+  }
+ },
+ "camps": {
+  "fr": {
+   "armees": [
+    {
+     "nom": "Grande Armée",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Napoléon Ier",
+       "grade": "n"
+      }
+     ]
+    }
+   ],
+   "corps": [
+    {
+     "nom": "3e corps",
+     "valeurs": "CMD 4 · INI 4 · COO 3",
+     "chefs": [
+      {
+       "nom": "Davout",
+       "grade": "m"
+      }
+     ],
+     "divisions": [
+      {
+       "nom": "1re division",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Morand",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Debilly",
+         "chefs": [
+          {
+           "nom": "Debilly",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "51L·1",
+           "nom": "51e de ligne · 1er bat.",
+           "regiment": "51e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "51L·2",
+           "nom": "51e de ligne · 2e bat.",
+           "regiment": "51e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "51L·3",
+           "nom": "51e de ligne · 3e bat.",
+           "regiment": "51e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "61L·1",
+           "nom": "61e de ligne · 1er bat.",
+           "regiment": "61e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "61L·2",
+           "nom": "61e de ligne · 2e bat.",
+           "regiment": "61e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "61L·3",
+           "nom": "61e de ligne · 3e bat.",
+           "regiment": "61e de ligne",
+           "type": "t39"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Brouard",
+         "chefs": [
+          {
+           "nom": "Brouard",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "17L·1",
+           "nom": "17e de ligne · 1er bat.",
+           "regiment": "17e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "17L·2",
+           "nom": "17e de ligne · 2e bat.",
+           "regiment": "17e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "30L·1",
+           "nom": "30e de ligne · 1er bat.",
+           "regiment": "30e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "30L·2",
+           "nom": "30e de ligne · 2e bat.",
+           "regiment": "30e de ligne",
+           "type": "t39"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Bonnet d’Honnières",
+         "chefs": [
+          {
+           "nom": "Bonnet d’Honnières",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "13Lé·1",
+           "nom": "13e léger · 1er bat.",
+           "regiment": "13e léger",
+           "type": "t36"
+          },
+          {
+           "id": "13Lé·2",
+           "nom": "13e léger · 2e bat.",
+           "regiment": "13e léger",
+           "type": "t36"
+          }
+         ]
+        },
+        {
+         "nom": "Artillerie divisionnaire",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "ArMor·1",
+           "nom": "Artillerie de la division · 1re batterie",
+           "regiment": "Artillerie de la division",
+           "type": "t318"
+          },
+          {
+           "id": "ArMor·2",
+           "nom": "Artillerie de la division · 2e batterie",
+           "regiment": "Artillerie de la division",
+           "type": "t79"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "2e division",
+       "valeurs": "CMD 2 · INI 3 · COO 2",
+       "chefs": [
+        {
+         "nom": "Friant",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Kister",
+         "chefs": [
+          {
+           "nom": "Kister",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "33L·1",
+           "nom": "33e de ligne · 1er bat.",
+           "regiment": "33e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "33L·2",
+           "nom": "33e de ligne · 2e bat.",
+           "regiment": "33e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "48L·1",
+           "nom": "48e de ligne · 1er bat.",
+           "regiment": "48e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "48L·2",
+           "nom": "48e de ligne · 2e bat.",
+           "regiment": "48e de ligne",
+           "type": "t39"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Lochet",
+         "chefs": [
+          {
+           "nom": "Lochet",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "108L·1",
+           "nom": "108e de ligne · 1er bat.",
+           "regiment": "108e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "108L·2",
+           "nom": "108e de ligne · 2e bat.",
+           "regiment": "108e de ligne",
+           "type": "t39"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Grandeau",
+         "chefs": [
+          {
+           "nom": "Grandeau",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "111L·1",
+           "nom": "111e de ligne · 1er bat.",
+           "regiment": "111e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "111L·2",
+           "nom": "111e de ligne · 2e bat.",
+           "regiment": "111e de ligne",
+           "type": "t39"
+          }
+         ]
+        },
+        {
+         "nom": "Artillerie divisionnaire",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "ArFri",
+           "nom": "Artillerie de la division",
+           "type": "t103"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "3e division",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Gudin",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Petit",
+         "chefs": [
+          {
+           "nom": "Petit",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "12L·1",
+           "nom": "12e de ligne · 1er bat.",
+           "regiment": "12e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "12L·2",
+           "nom": "12e de ligne · 2e bat.",
+           "regiment": "12e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "21L·1",
+           "nom": "21e de ligne · 1er bat.",
+           "regiment": "21e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "21L·2",
+           "nom": "21e de ligne · 2e bat.",
+           "regiment": "21e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "21L·3",
+           "nom": "21e de ligne · 3e bat.",
+           "regiment": "21e de ligne",
+           "type": "t39"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Gauthier",
+         "chefs": [
+          {
+           "nom": "Gauthier",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "25L·1",
+           "nom": "25e de ligne · 1er bat.",
+           "regiment": "25e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "25L·2",
+           "nom": "25e de ligne · 2e bat.",
+           "regiment": "25e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "85L·1",
+           "nom": "85e de ligne · 1er bat.",
+           "regiment": "85e de ligne",
+           "type": "t39"
+          },
+          {
+           "id": "85L·2",
+           "nom": "85e de ligne · 2e bat.",
+           "regiment": "85e de ligne",
+           "type": "t39"
+          }
+         ]
+        },
+        {
+         "nom": "Artillerie divisionnaire",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "ArGud",
+           "nom": "Artillerie de la division",
+           "type": "t103"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "Brigade de cavalerie",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Vialannes",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "1ChC",
+           "nom": "1er chasseurs à cheval",
+           "type": "t5"
+          },
+          {
+           "id": "2ChC",
+           "nom": "2e chasseurs à cheval",
+           "type": "t5"
+          },
+          {
+           "id": "12ChC",
+           "nom": "12e chasseurs à cheval",
+           "type": "t5"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "Artillerie de corps",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Hanicque",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "ArHan·1",
+           "nom": "Artillerie de corps · 1re batterie",
+           "regiment": "Artillerie de corps",
+           "type": "t158"
+          },
+          {
+           "id": "ArHan·2",
+           "nom": "Artillerie de corps · 2e batterie",
+           "regiment": "Artillerie de corps",
+           "type": "t103"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "armee": "Grande Armée",
+     "etatDu": "14 octobre 1806",
+     "ecart": "le jour même",
+     "titre": "Wikipédia, Jena-Auerstedt Campaign Order of Battle",
+     "url": "https://en.wikipedia.org/wiki/Jena-Auerstedt_Campaign_Order_of_Battle",
+     "note": "Bataillons et escadrons comptés sur la page. Quelques numéros visiblement faux y sont corrigés par Claude, avec une note sur la ligne."
+    }
+   ]
+  },
+  "pr": {
+   "armees": [
+    {
+     "nom": "Armée prusso-saxonne",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Frédéric-Guillaume III",
+       "grade": "s"
+      }
+     ]
+    }
+   ],
+   "corps": [
+    {
+     "nom": "Armée principale",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Duc de Brunswick",
+       "grade": "3"
+      }
+     ],
+     "divisions": [
+      {
+       "nom": "Avant-garde",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Blücher",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Oswald",
+         "chefs": [
+          {
+           "nom": "Oswald",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Wei",
+           "nom": "Bataillon de fusiliers Weimar",
+           "type": "t254"
+          },
+          {
+           "id": "Gre",
+           "nom": "Bataillon de fusiliers Greiffenberg n° 4",
+           "type": "t254"
+          },
+          {
+           "id": "Osw",
+           "nom": "Bataillon de fusiliers Oswald n° 14",
+           "type": "t254"
+          },
+          {
+           "id": "Klo",
+           "nom": "Bataillon de fusiliers Kloch n° 18",
+           "type": "t254"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Blücher",
+         "chefs": [
+          {
+           "nom": "Blücher",
+           "grade": "3"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Wur·a",
+           "nom": "Hussards n° 4 Wurtemberg · 1er groupe d’escadrons",
+           "regiment": "Hussards n° 4 Wurtemberg",
+           "type": "t263"
+          },
+          {
+           "id": "Wur·b",
+           "nom": "Hussards n° 4 Wurtemberg · 2e groupe d’escadrons",
+           "regiment": "Hussards n° 4 Wurtemberg",
+           "type": "t263"
+          },
+          {
+           "id": "Blu·a",
+           "nom": "Hussards n° 8 Blücher · 1er groupe d’escadrons",
+           "regiment": "Hussards n° 8 Blücher",
+           "type": "t263"
+          },
+          {
+           "id": "Blu·b",
+           "nom": "Hussards n° 8 Blücher · 2e groupe d’escadrons",
+           "regiment": "Hussards n° 8 Blücher",
+           "type": "t263"
+          },
+          {
+           "id": "Irw",
+           "nom": "Dragons n° 3 Irwing",
+           "type": "t282"
+          },
+          {
+           "id": "AcBlu",
+           "nom": "Batterie à cheval Schorlemmer",
+           "type": "t269"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "1re division",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Prince d’Orange",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Henri de Prusse",
+         "chefs": [
+          {
+           "nom": "Henri de Prusse",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Rhe",
+           "nom": "Bataillon de grenadiers Rheinbaben",
+           "type": "t241"
+          },
+          {
+           "id": "Fer·1",
+           "nom": "IR 34 Prince Ferdinand · 1er bat.",
+           "regiment": "IR 34 Prince Ferdinand",
+           "type": "t243"
+          },
+          {
+           "id": "Fer·2",
+           "nom": "IR 34 Prince Ferdinand · 2e bat.",
+           "regiment": "IR 34 Prince Ferdinand",
+           "type": "t243"
+          },
+          {
+           "id": "Put·1",
+           "nom": "IR 36 Puttkamer · 1er bat.",
+           "regiment": "IR 36 Puttkamer",
+           "type": "t243"
+          },
+          {
+           "id": "Put·2",
+           "nom": "IR 36 Puttkamer · 2e bat.",
+           "regiment": "IR 36 Puttkamer",
+           "type": "t243"
+          },
+          {
+           "id": "Rie6P",
+           "nom": "Batterie à pied Riemer",
+           "type": "t251"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Lützow",
+         "chefs": [
+          {
+           "nom": "Lützow",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Kne",
+           "nom": "Bataillon de grenadiers Knebel",
+           "type": "t241"
+          },
+          {
+           "id": "Mol·1",
+           "nom": "IR 25 Möllendorf · 1er bat.",
+           "regiment": "IR 25 Möllendorf",
+           "type": "t243"
+          },
+          {
+           "id": "Mol·2",
+           "nom": "IR 25 Möllendorf · 2e bat.",
+           "regiment": "IR 25 Möllendorf",
+           "type": "t243"
+          },
+          {
+           "id": "War·1",
+           "nom": "IR 59 Wartensleben · 1er bat.",
+           "regiment": "IR 59 Wartensleben",
+           "type": "t243"
+          },
+          {
+           "id": "War·2",
+           "nom": "IR 59 Wartensleben · 2e bat.",
+           "regiment": "IR 59 Wartensleben",
+           "type": "t243"
+          },
+          {
+           "id": "Leh6P",
+           "nom": "Batterie à pied Lehmann",
+           "type": "t251"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Guillaume de Prusse",
+         "chefs": [
+          {
+           "nom": "Guillaume de Prusse",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Lei",
+           "nom": "Cuirassiers n° 11 Leib-Carabiniers",
+           "type": "t285"
+          },
+          {
+           "id": "GdC",
+           "nom": "Garde du Corps",
+           "type": "t321"
+          },
+          {
+           "id": "AcGui",
+           "nom": "Batterie à cheval Willmann",
+           "type": "t288"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "2e division",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Wartensleben",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Wedel",
+         "chefs": [
+          {
+           "nom": "Wedel",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Han",
+           "nom": "Bataillon de grenadiers Hanstein",
+           "type": "t241"
+          },
+          {
+           "id": "Ren·1",
+           "nom": "IR 3 Renouard · 1er bat.",
+           "regiment": "IR 3 Renouard",
+           "type": "t243"
+          },
+          {
+           "id": "Ren·2",
+           "nom": "IR 3 Renouard · 2e bat.",
+           "regiment": "IR 3 Renouard",
+           "type": "t243"
+          },
+          {
+           "id": "Kle·1",
+           "nom": "IR 5 Kleist · 1er bat.",
+           "regiment": "IR 5 Kleist",
+           "type": "t243"
+          },
+          {
+           "id": "Kle·2",
+           "nom": "IR 5 Kleist · 2e bat.",
+           "regiment": "IR 5 Kleist",
+           "type": "t243"
+          },
+          {
+           "id": "Wil6P",
+           "nom": "Batterie à pied Wilkins",
+           "type": "t251"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Renouard",
+         "chefs": [
+          {
+           "nom": "Renouard",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "AltBr",
+           "nom": "Bataillon de grenadiers Alt-Braun",
+           "type": "t241"
+          },
+          {
+           "id": "Lou·1",
+           "nom": "IR 20 Prince Louis · 1er bat.",
+           "regiment": "IR 20 Prince Louis",
+           "type": "t243"
+          },
+          {
+           "id": "Lou·2",
+           "nom": "IR 20 Prince Louis · 2e bat.",
+           "regiment": "IR 20 Prince Louis",
+           "type": "t243"
+          },
+          {
+           "id": "Bru·1",
+           "nom": "IR 21 Brunswick · 1er bat.",
+           "regiment": "IR 21 Brunswick",
+           "type": "t243"
+          },
+          {
+           "id": "Bru·2",
+           "nom": "IR 21 Brunswick · 2e bat.",
+           "regiment": "IR 21 Brunswick",
+           "type": "t243"
+          },
+          {
+           "id": "Lan6P",
+           "nom": "Batterie à pied Lange",
+           "type": "t251"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Quitzow",
+         "chefs": [
+          {
+           "nom": "Quitzow",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Qui",
+           "nom": "Cuirassiers n° 6 Quitzow",
+           "type": "t285"
+          },
+          {
+           "id": "Rei",
+           "nom": "Cuirassiers n° 7 Reitzenstein",
+           "type": "t285"
+          },
+          {
+           "id": "AcQui",
+           "nom": "Batterie à cheval Merkatz",
+           "type": "t288"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "3e division",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Schmettau",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Alvensleben",
+         "chefs": [
+          {
+           "nom": "Alvensleben",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Sch",
+           "nom": "Bataillon de grenadiers Schack",
+           "type": "t241"
+          },
+          {
+           "id": "Alv·1",
+           "nom": "IR 33 Alvensleben · 1er bat.",
+           "regiment": "IR 33 Alvensleben",
+           "type": "t243"
+          },
+          {
+           "id": "Alv·2",
+           "nom": "IR 33 Alvensleben · 2e bat.",
+           "regiment": "IR 33 Alvensleben",
+           "type": "t243"
+          },
+          {
+           "id": "Hen·1",
+           "nom": "IR 35 Prince Henri · 1er bat.",
+           "regiment": "IR 35 Prince Henri",
+           "type": "t243"
+          },
+          {
+           "id": "Hen·2",
+           "nom": "IR 35 Prince Henri · 2e bat.",
+           "regiment": "IR 35 Prince Henri",
+           "type": "t243"
+          },
+          {
+           "id": "Roh6P",
+           "nom": "Batterie à pied Röhl",
+           "type": "t251"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Schimonsky",
+         "chefs": [
+          {
+           "nom": "Schimonsky",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Kra",
+           "nom": "Bataillon de grenadiers Krafft",
+           "type": "t241"
+          },
+          {
+           "id": "Mal·1",
+           "nom": "IR 28 Malschitzky · 1er bat.",
+           "regiment": "IR 28 Malschitzky",
+           "type": "t243"
+          },
+          {
+           "id": "Mal·2",
+           "nom": "IR 28 Malschitzky · 2e bat.",
+           "regiment": "IR 28 Malschitzky",
+           "type": "t243"
+          },
+          {
+           "id": "SchPR·1",
+           "nom": "IR 40 Schimonsky · 1er bat.",
+           "regiment": "IR 40 Schimonsky",
+           "type": "t243"
+          },
+          {
+           "id": "SchPR·2",
+           "nom": "IR 40 Schimonsky · 2e bat.",
+           "regiment": "IR 40 Schimonsky",
+           "type": "t243"
+          },
+          {
+           "id": "Sta6P",
+           "nom": "Batterie à pied Stankar",
+           "type": "t251"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Irwing",
+         "chefs": [
+          {
+           "nom": "Irwing",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Kon·a",
+           "nom": "Dragons n° 5 Königin · 1er groupe d’escadrons",
+           "regiment": "Dragons n° 5 Königin",
+           "type": "t282"
+          },
+          {
+           "id": "Kon·b",
+           "nom": "Dragons n° 5 Königin · 2e groupe d’escadrons",
+           "regiment": "Dragons n° 5 Königin",
+           "type": "t282"
+          },
+          {
+           "id": "AcIrw",
+           "nom": "Batterie à cheval Graumann",
+           "type": "t288"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Bünting",
+         "chefs": [
+          {
+           "nom": "Bünting",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Hei",
+           "nom": "Cuirassiers n° 8 Heising",
+           "type": "t285"
+          },
+          {
+           "id": "Bun",
+           "nom": "Cuirassiers n° 12 Bünting",
+           "type": "t285"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "Corps de réserve",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Kalckreuth",
+       "grade": "3"
+      }
+     ],
+     "divisions": [
+      {
+       "nom": "1re division",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Kühnheim",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Pletz",
+         "chefs": [
+          {
+           "nom": "Pletz",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Rab",
+           "nom": "Bataillon de grenadiers Rabiel",
+           "type": "t241"
+          },
+          {
+           "id": "Aug",
+           "nom": "Bataillon de grenadiers Prince Auguste",
+           "type": "t241"
+          },
+          {
+           "id": "KonPR·1",
+           "nom": "IR 18 König · 1er bat.",
+           "regiment": "IR 18 König",
+           "type": "t243"
+          },
+          {
+           "id": "KonPR·2",
+           "nom": "IR 18 König · 2e bat.",
+           "regiment": "IR 18 König",
+           "type": "t243"
+          },
+          {
+           "id": "ArPle",
+           "nom": "Batterie d’obusiers Alkier",
+           "type": "t322"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Hirschfeld",
+         "chefs": [
+          {
+           "nom": "Hirschfeld",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "GrePR·1",
+           "nom": "Grenadiers de la Garde n° 6",
+           "type": "t323"
+          },
+          {
+           "id": "1G·1",
+           "nom": "Leib-Garde",
+           "type": "t324"
+          },
+          {
+           "id": "Gar·1",
+           "nom": "Garde n° 15 · 1er bat.",
+           "regiment": "Garde n° 15",
+           "type": "t323"
+          },
+          {
+           "id": "Gar·2",
+           "nom": "Garde n° 15 · 2e bat.",
+           "regiment": "Garde n° 15",
+           "type": "t323"
+          },
+          {
+           "id": "Fab6P",
+           "nom": "Batterie à pied Faber",
+           "type": "t325"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Beeren",
+         "chefs": [
+          {
+           "nom": "Beeren",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Bee",
+           "nom": "Cuirassiers n° 2 Beeren",
+           "type": "t285"
+          },
+          {
+           "id": "Gen",
+           "nom": "Cuirassiers n° 10 Gensdarmes",
+           "type": "t285"
+          },
+          {
+           "id": "Cor",
+           "nom": "Cuirassiers n° 13 Garde du Corps",
+           "type": "t285"
+          },
+          {
+           "id": "AcBee",
+           "nom": "Batterie à cheval Scholten",
+           "type": "t288"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "2e division",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Arnim",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Malschitzky",
+         "chefs": [
+          {
+           "nom": "Malschitzky",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Schb",
+           "nom": "Bataillon de grenadiers Schlieffen",
+           "type": "t241"
+          },
+          {
+           "id": "Hul",
+           "nom": "Bataillon de grenadiers Hülsen",
+           "type": "t241"
+          },
+          {
+           "id": "Zen·1",
+           "nom": "IR 24 Zenge · 1er bat.",
+           "regiment": "IR 24 Zenge",
+           "type": "t243"
+          },
+          {
+           "id": "Zen·2",
+           "nom": "IR 24 Zenge · 2e bat.",
+           "regiment": "IR 24 Zenge",
+           "type": "t243"
+          },
+          {
+           "id": "Byc6P",
+           "nom": "Batterie à pied Bychelberg",
+           "type": "t315"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Zenge",
+         "chefs": [
+          {
+           "nom": "Zenge",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "Gau",
+           "nom": "Bataillon de grenadiers Gaudy",
+           "type": "t241"
+          },
+          {
+           "id": "Ost",
+           "nom": "Bataillon de grenadiers Osten",
+           "type": "t241"
+          },
+          {
+           "id": "Arn·1",
+           "nom": "IR 13 Arnim · 1er bat.",
+           "regiment": "IR 13 Arnim",
+           "type": "t243"
+          },
+          {
+           "id": "Arn·2",
+           "nom": "IR 13 Arnim · 2e bat.",
+           "regiment": "IR 13 Arnim",
+           "type": "t243"
+          },
+          {
+           "id": "Pir·1",
+           "nom": "IR 22 Pirch · 1er bat.",
+           "regiment": "IR 22 Pirch",
+           "type": "t243"
+          },
+          {
+           "id": "Pir·2",
+           "nom": "IR 22 Pirch · 2e bat.",
+           "regiment": "IR 22 Pirch",
+           "type": "t243"
+          },
+          {
+           "id": "Hei6P",
+           "nom": "Batterie à pied Heiden",
+           "type": "t315"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "armee": "Armée prusso-saxonne",
+     "etatDu": "14 octobre 1806",
+     "ecart": "le jour même",
+     "titre": "Wikipédia, Jena-Auerstedt Campaign Order of Battle",
+     "url": "https://en.wikipedia.org/wiki/Jena-Auerstedt_Campaign_Order_of_Battle",
+     "note": "La Saxe est un contingent de la Prusse pour cette campagne : ses unités reprennent les types saxons du catalogue, rangés côté français. Les canons de régiment ne sont pas comptés."
+    }
+   ]
+  }
+ }
+}

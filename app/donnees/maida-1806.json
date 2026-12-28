@@ -1,0 +1,1788 @@
+{
+ "id": "maida-1806",
+ "nom": "Maida",
+ "date": "4 juillet 1806",
+ "types": {
+  "t34": {
+   "nom": "Régiment d’infanterie légère",
+   "niveau": "normal",
+   "points": 52.4918625,
+   "F": "2",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t35"
+    },
+    {
+     "nom": "Normal",
+     "type": "t34"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t36"
+    }
+   ]
+  },
+  "t35": {
+   "nom": "Régiment d’infanterie légère",
+   "niveau": "conscrits",
+   "points": 39.279625,
+   "F": "2",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t35"
+    },
+    {
+     "nom": "Normal",
+     "type": "t34"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t36"
+    }
+   ]
+  },
+  "t36": {
+   "nom": "Régiment d’infanterie légère",
+   "niveau": "vétérans",
+   "points": 59.9907,
+   "F": "2",
+   "A": "1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 3 · 3 tirailleurs",
+   "regles": "Tirailleurs",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t35"
+    },
+    {
+     "nom": "Normal",
+     "type": "t34"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t36"
+    }
+   ]
+  },
+  "t37": {
+   "nom": "Fusiliers de ligne",
+   "niveau": "normal",
+   "points": 38.955,
+   "F": "1",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t38"
+    },
+    {
+     "nom": "Normal",
+     "type": "t37"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t39"
+    }
+   ]
+  },
+  "t38": {
+   "nom": "Fusiliers de ligne",
+   "niveau": "conscrits",
+   "points": 27.7554375,
+   "F": "1",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 5,
+   "fatigue": 1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t38"
+    },
+    {
+     "nom": "Normal",
+     "type": "t37"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t39"
+    }
+   ]
+  },
+  "t39": {
+   "nom": "Fusiliers de ligne",
+   "niveau": "vétérans",
+   "points": 51.94,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t38"
+    },
+    {
+     "nom": "Normal",
+     "type": "t37"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t39"
+    }
+   ]
+  },
+  "t131": {
+   "nom": "Chasseurs à cheval, 4 esc.",
+   "niveau": "normal",
+   "points": 35.0595,
+   "F": "–",
+   "A": "2",
+   "M": "2",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t132"
+    },
+    {
+     "nom": "Normal",
+     "type": "t131"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t133"
+    }
+   ]
+  },
+  "t132": {
+   "nom": "Chasseurs à cheval, 4 esc.",
+   "niveau": "conscrits",
+   "points": 25.0425,
+   "F": "–",
+   "A": "2",
+   "M": "1",
+   "C": 5,
+   "munitions": 2,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true
+  },
+  "t133": {
+   "nom": "Chasseurs à cheval, 4 esc.",
+   "niveau": "vétérans",
+   "points": 46.746,
+   "F": "–",
+   "A": "3",
+   "M": "3",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t132"
+    },
+    {
+     "nom": "Normal",
+     "type": "t131"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t133"
+    }
+   ]
+  },
+  "t5": {
+   "nom": "Chasseurs à cheval, 3 esc.",
+   "niveau": "normal",
+   "points": 21.9121875,
+   "F": "–",
+   "A": "2",
+   "M": "2",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs · Réserve –1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t6"
+    },
+    {
+     "nom": "Normal",
+     "type": "t5"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t7"
+    }
+   ]
+  },
+  "t6": {
+   "nom": "Chasseurs à cheval, 3 esc.",
+   "niveau": "conscrits",
+   "points": 15.0255,
+   "F": "–",
+   "A": "2",
+   "M": "1",
+   "C": 5,
+   "munitions": 2,
+   "fatigue": 0,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs · Réserve –1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t6"
+    },
+    {
+     "nom": "Normal",
+     "type": "t5"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t7"
+    }
+   ]
+  },
+  "t7": {
+   "nom": "Chasseurs à cheval, 3 esc.",
+   "niveau": "vétérans",
+   "points": 29.21625,
+   "F": "–",
+   "A": "3",
+   "M": "3",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs · Réserve –1",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "fr",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t6"
+    },
+    {
+     "nom": "Normal",
+     "type": "t5"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t7"
+    }
+   ]
+  },
+  "t117": {
+   "nom": "Italie",
+   "niveau": "normal",
+   "points": 38.955,
+   "F": "1",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#7cb342",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t118"
+    },
+    {
+     "nom": "Normal",
+     "type": "t117"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t119"
+    }
+   ]
+  },
+  "t118": {
+   "nom": "Italie",
+   "niveau": "conscrits",
+   "points": 27.7554375,
+   "F": "1",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 5,
+   "fatigue": 1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#7cb342"
+  },
+  "t119": {
+   "nom": "Italie",
+   "niveau": "vétérans",
+   "points": 51.94,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#7cb342"
+  },
+  "t221": {
+   "nom": "Suisse",
+   "niveau": "normal",
+   "points": 38.955,
+   "F": "1",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#c2502a",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t222"
+    },
+    {
+     "nom": "Normal",
+     "type": "t221"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t223"
+    }
+   ]
+  },
+  "t222": {
+   "nom": "Suisse",
+   "niveau": "conscrits",
+   "points": 27.7554375,
+   "F": "1",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 5,
+   "fatigue": 1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#c2502a"
+  },
+  "t223": {
+   "nom": "Suisse",
+   "niveau": "vétérans",
+   "points": 51.94,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 2 · Écran",
+   "regles": "Aucune règle spéciale",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#c2502a"
+  },
+  "t73": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "normal",
+   "points": 14.84,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t74"
+    },
+    {
+     "nom": "Normal",
+     "type": "t73"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t75"
+    }
+   ]
+  },
+  "t74": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "conscrits",
+   "points": 12.985,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t75": {
+   "nom": "Compagnie d’artillerie à pied",
+   "niveau": "vétérans",
+   "points": 16.695,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "fr"
+  },
+  "t224": {
+   "nom": "Light Infantry",
+   "niveau": "normal",
+   "points": 68.5608,
+   "F": "2",
+   "A": "1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 4 · 3 tirailleurs",
+   "regles": "Tirailleurs · Volée",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t225"
+    },
+    {
+     "nom": "Normal",
+     "type": "t224"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t226"
+    }
+   ]
+  },
+  "t225": {
+   "nom": "Light Infantry",
+   "niveau": "conscrits",
+   "points": 44.891,
+   "F": "2",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 4 · 3 tirailleurs",
+   "regles": "Tirailleurs · Volée",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t225"
+    },
+    {
+     "nom": "Normal",
+     "type": "t224"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t226"
+    }
+   ]
+  },
+  "t226": {
+   "nom": "Light Infantry",
+   "niveau": "vétérans",
+   "points": 77.1309,
+   "F": "2",
+   "A": "1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne ou tirailleurs",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 4 · 3 tirailleurs",
+   "regles": "Tirailleurs · Volée",
+   "icone": "cor",
+   "lisere": "#e8b923",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t225"
+    },
+    {
+     "nom": "Normal",
+     "type": "t224"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t226"
+    }
+   ]
+  },
+  "t227": {
+   "nom": "Régiment de ligne",
+   "niveau": "normal",
+   "points": 44.52,
+   "F": "1",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 3 · Écran",
+   "regles": "Volée",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t228"
+    },
+    {
+     "nom": "Normal",
+     "type": "t227"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t229"
+    }
+   ]
+  },
+  "t228": {
+   "nom": "Régiment de ligne",
+   "niveau": "conscrits",
+   "points": 31.7205,
+   "F": "1",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 5,
+   "fatigue": 1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 3 · Écran",
+   "regles": "Volée",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t228"
+    },
+    {
+     "nom": "Normal",
+     "type": "t227"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t229"
+    }
+   ]
+  },
+  "t229": {
+   "nom": "Régiment de ligne",
+   "niveau": "vétérans",
+   "points": 59.36,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 3 · Écran",
+   "regles": "Volée",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t228"
+    },
+    {
+     "nom": "Normal",
+     "type": "t227"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t229"
+    }
+   ]
+  },
+  "t230": {
+   "nom": "Régiment de Highlanders",
+   "niveau": "normal",
+   "points": 59.36,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 3 · Écran",
+   "regles": "Volée",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Normal",
+     "type": "t230"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t231"
+    }
+   ]
+  },
+  "t231": {
+   "nom": "Régiment de Highlanders",
+   "niveau": "vétérans",
+   "points": 66.78,
+   "F": "1",
+   "A": "2",
+   "M": "4",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 3 · Écran",
+   "regles": "Volée",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Normal",
+     "type": "t230"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t231"
+    }
+   ]
+  },
+  "t232": {
+   "nom": "Watteville",
+   "niveau": "normal",
+   "points": 44.52,
+   "F": "1",
+   "A": "1",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/6 · Ligne F 3 · Écran",
+   "regles": "Volée",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#c2502a",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t233"
+    },
+    {
+     "nom": "Normal",
+     "type": "t232"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t234"
+    }
+   ]
+  },
+  "t233": {
+   "nom": "Watteville",
+   "niveau": "conscrits",
+   "points": 31.7205,
+   "F": "1",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 5,
+   "fatigue": 1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 1/5 · Ligne F 3 · Écran",
+   "regles": "Volée",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#c2502a"
+  },
+  "t234": {
+   "nom": "Watteville",
+   "niveau": "vétérans",
+   "points": 59.36,
+   "F": "1",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne",
+     "cm": 10,
+     "mf": 10
+    },
+    {
+     "nom": "Ligne",
+     "cm": 5
+    },
+    {
+     "nom": "Carré",
+     "cm": 2
+    }
+   ],
+   "charge": "Colonne 5 · Ligne 2,5",
+   "formations": "Carré A 2/7 · Ligne F 3 · Écran",
+   "regles": "Volée",
+   "icone": "croix",
+   "lisere": "#f4f1e8",
+   "bandeau": "#c2502a"
+  },
+  "t235": {
+   "nom": "Compagnie de la Royal Artillery",
+   "niveau": "normal",
+   "points": 11.13,
+   "F": "2",
+   "A": "–1",
+   "M": "3",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Shrapnel",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "gb",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t236"
+    },
+    {
+     "nom": "Normal",
+     "type": "t235"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t237"
+    }
+   ]
+  },
+  "t236": {
+   "nom": "Compagnie de la Royal Artillery",
+   "niveau": "conscrits",
+   "points": 9.73875,
+   "F": "2",
+   "A": "–1",
+   "M": "2",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Shrapnel",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "gb"
+  },
+  "t237": {
+   "nom": "Compagnie de la Royal Artillery",
+   "niveau": "vétérans",
+   "points": 12.52125,
+   "F": "2",
+   "A": "–1",
+   "M": "4",
+   "C": 6,
+   "munitions": 6,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 10,
+     "mf": 10
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Shrapnel",
+   "icone": "point",
+   "lisere": "#e07a2e",
+   "nation": "gb"
+  }
+ },
+ "camps": {
+  "fr": {
+   "armees": [
+    {
+     "nom": "Corps de Calabre",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Reynier",
+       "grade": "4"
+      }
+     ]
+    }
+   ],
+   "corps": [
+    {
+     "nom": "Infanterie",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Reynier",
+       "grade": "3"
+      }
+     ],
+     "divisions": [
+      {
+       "nom": "Brigade",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Compère",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "1Lé·1",
+           "nom": "1er léger · 1er bat.",
+           "regiment": "1er léger",
+           "type": "t34"
+          },
+          {
+           "id": "1Lé·2",
+           "nom": "1er léger · 2e bat.",
+           "regiment": "1er léger",
+           "type": "t34"
+          },
+          {
+           "id": "42L·1",
+           "nom": "42e de ligne",
+           "type": "t37"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "Brigade",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Digonet",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "23Lé·1",
+           "nom": "23e léger · 1er bat.",
+           "regiment": "23e léger",
+           "type": "t34"
+          },
+          {
+           "id": "23Lé·2",
+           "nom": "23e léger · 2e bat.",
+           "regiment": "23e léger",
+           "type": "t34"
+          },
+          {
+           "id": "9ChC",
+           "nom": "9e chasseurs à cheval",
+           "type": "t131"
+          },
+          {
+           "id": "6L·1",
+           "nom": "6e de ligne · 1er bat.",
+           "regiment": "6e de ligne",
+           "type": "t37"
+          },
+          {
+           "id": "6L·2",
+           "nom": "6e de ligne · 2e bat.",
+           "regiment": "6e de ligne",
+           "type": "t37"
+          },
+          {
+           "id": "6L·3",
+           "nom": "6e de ligne · 3e bat.",
+           "regiment": "6e de ligne",
+           "type": "t37"
+          },
+          {
+           "id": "6ChC",
+           "nom": "6e chasseurs à cheval",
+           "type": "t5"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "Brigade",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Peyri",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "1It·1",
+           "nom": "1re légion polono-italienne · 1er bat.",
+           "regiment": "1re légion polono-italienne",
+           "type": "t117"
+          },
+          {
+           "id": "1It·2",
+           "nom": "1re légion polono-italienne · 2e bat.",
+           "regiment": "1re légion polono-italienne",
+           "type": "t117"
+          },
+          {
+           "id": "4Sui·4",
+           "nom": "4e bat. du 1er régiment suisse",
+           "type": "t221"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "Artillerie",
+       "valeurs": "",
+       "chefs": [],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "ArRés",
+           "nom": "Artillerie à pied et à cheval",
+           "type": "t73"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "armee": "Corps de Calabre",
+     "etatDu": "1er juillet 1806",
+     "ecart": "3 jours avant la bataille",
+     "titre": "Nafziger, 806GAD (napoleon-series.org)",
+     "url": "https://www.napoleon-series.org/nafzigger/806GAD.pdf",
+     "note": "Forces de la bataille de Maida. Bataillons, escadrons et effectifs engagés."
+    }
+   ]
+  },
+  "gb": {
+   "armees": [
+    {
+     "nom": "Corps expéditionnaire en Calabre",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "John Stuart",
+       "grade": "4"
+      }
+     ]
+    }
+   ],
+   "corps": [
+    {
+     "nom": "Infanterie",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "John Stuart",
+       "grade": "3"
+      }
+     ],
+     "divisions": [
+      {
+       "nom": "Avant-garde",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Kempt",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "LegLé",
+           "nom": "Bataillon léger réuni",
+           "type": "t224"
+          },
+          {
+           "id": "35L",
+           "nom": "Flanqueurs du 35th Foot",
+           "type": "t227"
+          },
+          {
+           "id": "Roy",
+           "nom": "Royal Corsican Rangers et volontaires siciliens",
+           "type": "t227"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "1re brigade",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Cole",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "Reu",
+           "nom": "Bataillon de grenadiers réunis",
+           "type": "t227"
+          },
+          {
+           "id": "1/27L",
+           "nom": "1/27th Foot",
+           "type": "t227"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "2e brigade",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Acland",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "2/78L",
+           "nom": "2/78th Highlanders",
+           "type": "t230"
+          },
+          {
+           "id": "1/81L",
+           "nom": "1/81st Foot",
+           "type": "t227"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "3e brigade",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Oswald",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "1/58L",
+           "nom": "1/58th Foot",
+           "type": "t227"
+          },
+          {
+           "id": "Wat·1",
+           "nom": "Régiment de Watteville",
+           "type": "t232"
+          },
+          {
+           "id": "20L",
+           "nom": "20th Foot",
+           "type": "t227"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "Artillerie",
+       "valeurs": "",
+       "chefs": [],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "RoyGB",
+           "nom": "Royal Artillery",
+           "type": "t235"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "armee": "Corps expéditionnaire en Calabre",
+     "etatDu": "4 juillet 1806",
+     "ecart": "le jour même",
+     "titre": "Wikipédia, Battle of Maida",
+     "url": "https://en.wikipedia.org/wiki/Battle_of_Maida",
+     "note": ""
+    }
+   ]
+  }
+ }
+}

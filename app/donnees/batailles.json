@@ -1,0 +1,74 @@
+[
+ {
+  "id": "maida-1806",
+  "nom": "Maida",
+  "date": "4 juillet 1806",
+  "iso": "1806-07-04",
+  "campagne": "Italie et Naples, 1805-1806",
+  "etat": "Historique",
+  "camps": {
+   "fr": {
+    "unites": 14,
+    "points": 554.4641375
+   },
+   "gb": {
+    "unites": 11,
+    "points": 495.21079999999995
+   }
+  }
+ },
+ {
+  "id": "auerstaedt-1806",
+  "nom": "Auerstaedt",
+  "date": "14 octobre 1806",
+  "iso": "1806-10-14",
+  "campagne": "Prusse, 1806",
+  "etat": "Historique",
+  "camps": {
+   "fr": {
+    "unites": 38,
+    "points": 1758.7579625000012
+   },
+   "pr": {
+    "unites": 83,
+    "points": 3605.1713
+   }
+  }
+ },
+ {
+  "id": "teugn-hist-1809",
+  "nom": "Teugn-Hausen",
+  "date": "19 avril 1809",
+  "iso": "1809-04-19",
+  "campagne": "Bavière et Autriche, 1809",
+  "etat": "Historique",
+  "camps": {
+   "fr": {
+    "unites": 33,
+    "points": 1623.899462500001
+   },
+   "au": {
+    "unites": 37,
+    "points": 1572.3536500000007
+   }
+  }
+ },
+ {
+  "id": "mir-1812",
+  "nom": "Mir",
+  "date": "9 et 10 juillet 1812",
+  "iso": "1812-07-09",
+  "campagne": "Russie, 1812",
+  "etat": "Historique",
+  "camps": {
+   "fr": {
+    "unites": 6,
+    "points": 197.2096878
+   },
+   "ru": {
+    "unites": 14,
+    "points": 406.69020000000006
+   }
+  }
+ }
+]

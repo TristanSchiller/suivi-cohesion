@@ -1,0 +1,734 @@
+{
+ "id": "mir-1812",
+ "nom": "Mir",
+ "date": "9 et 10 juillet 1812",
+ "types": {
+  "t742": {
+   "nom": "Uhlans, 3 esc.",
+   "niveau": "vétérans",
+   "points": 32.8682813,
+   "F": "–",
+   "A": "3",
+   "M": "4",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4 · Flanqueurs (1 PC)",
+   "regles": "Lance · Flanqueurs · Réserve –1",
+   "icone": "lance",
+   "lisere": "#e8b923",
+   "nation": "pl",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t743"
+    },
+    {
+     "nom": "Normal",
+     "type": "t744"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t742"
+    }
+   ]
+  },
+  "t743": {
+   "nom": "Uhlans, 3 esc.",
+   "niveau": "conscrits",
+   "points": 15.0255,
+   "F": "–",
+   "A": "2",
+   "M": "1",
+   "C": 5,
+   "munitions": 2,
+   "fatigue": 0,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Lance · Flanqueurs · Réserve –1",
+   "icone": "lance",
+   "lisere": "#e8b923",
+   "nation": "pl",
+   "cavalerie": true
+  },
+  "t744": {
+   "nom": "Uhlans, 3 esc.",
+   "niveau": "normal",
+   "points": 29.21625,
+   "F": "–",
+   "A": "3",
+   "M": "3",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": -1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4 · Flanqueurs (1 PC)",
+   "regles": "Lance · Flanqueurs · Réserve –1",
+   "icone": "lance",
+   "lisere": "#e8b923",
+   "nation": "pl",
+   "cavalerie": true
+  },
+  "t150": {
+   "nom": "Cosaques, 5 esc.",
+   "niveau": "",
+   "points": 25.7103,
+   "F": "–",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 2,
+   "fatigue": -2,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 2 · Flanqueurs (1 PC)",
+   "regles": "Lance · Irréguliers · Harcèlement · Flanqueurs · Réserve 1",
+   "icone": "pDiagonale",
+   "lisere": "#5c3b1e",
+   "nation": "ru",
+   "cavalerie": true
+  },
+  "t745": {
+   "nom": "Tatars, 5 esc.",
+   "niveau": "",
+   "points": 25.7103,
+   "F": "–",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": null,
+   "fatigue": -2,
+   "reserve": 1,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 2",
+   "regles": "Irréguliers · Harcèlement · Réserve 1",
+   "icone": "pDiagonale",
+   "lisere": "#5c3b1e",
+   "nation": "ru",
+   "cavalerie": true
+  },
+  "t196": {
+   "nom": "Cosaques, 4 esc.",
+   "niveau": "",
+   "points": 21.42525,
+   "F": "–",
+   "A": "1",
+   "M": "1",
+   "C": 5,
+   "munitions": 2,
+   "fatigue": -2,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 2 · Flanqueurs (1 PC)",
+   "regles": "Lance · Irréguliers · Harcèlement · Flanqueurs",
+   "icone": "pDiagonale",
+   "lisere": "#5c3b1e",
+   "nation": "ru",
+   "cavalerie": true
+  },
+  "t746": {
+   "nom": "Hussards, 4 esc.",
+   "niveau": "normal",
+   "points": 40.90275,
+   "F": "–",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3 · Flanqueurs (1 PC)",
+   "regles": "Flanqueurs",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "ru",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Normal",
+     "type": "t746"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t747"
+    }
+   ]
+  },
+  "t747": {
+   "nom": "Hussards, 4 esc.",
+   "niveau": "vétérans",
+   "points": 52.58925,
+   "F": "–",
+   "A": "3",
+   "M": "4",
+   "C": 6,
+   "munitions": 2,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4 · Flanqueurs (2 PC)",
+   "regles": "Flanqueurs",
+   "icone": "diagonale",
+   "lisere": "#e8b923",
+   "nation": "ru",
+   "cavalerie": true
+  },
+  "t748": {
+   "nom": "Dragons, 4 esc.",
+   "niveau": "normal",
+   "points": 38.955,
+   "F": "–",
+   "A": "2",
+   "M": "3",
+   "C": 6,
+   "munitions": null,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3",
+   "regles": "Aucune règle spéciale",
+   "icone": "diagonaleBarre",
+   "lisere": "#2f7a45",
+   "nation": "ru",
+   "cavalerie": true,
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t749"
+    },
+    {
+     "nom": "Normal",
+     "type": "t748"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t750"
+    }
+   ]
+  },
+  "t749": {
+   "nom": "Dragons, 4 esc.",
+   "niveau": "conscrits",
+   "points": 23.790375,
+   "F": "–",
+   "A": "2",
+   "M": "1",
+   "C": 5,
+   "munitions": null,
+   "fatigue": 1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 3",
+   "regles": "Aucune règle spéciale",
+   "icone": "diagonaleBarre",
+   "lisere": "#2f7a45",
+   "nation": "ru",
+   "cavalerie": true
+  },
+  "t750": {
+   "nom": "Dragons, 4 esc.",
+   "niveau": "vétérans",
+   "points": 50.085,
+   "F": "–",
+   "A": "3",
+   "M": "4",
+   "C": 6,
+   "munitions": null,
+   "fatigue": 0,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Colonne (trot)",
+     "cm": 20,
+     "mf": 40
+    },
+    {
+     "nom": "Ligne",
+     "cm": 20
+    }
+   ],
+   "charge": "20",
+   "formations": "Ligne A 4",
+   "regles": "Aucune règle spéciale",
+   "icone": "diagonaleBarre",
+   "lisere": "#2f7a45",
+   "nation": "ru",
+   "cavalerie": true
+  },
+  "t179": {
+   "nom": "Compagnie à cheval, en demi-batteries",
+   "niveau": "normal",
+   "points": 31.55355,
+   "F": "2",
+   "A": "0",
+   "M": "3",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "ru",
+   "niveaux": [
+    {
+     "nom": "Conscrits",
+     "type": "t180"
+    },
+    {
+     "nom": "Normal",
+     "type": "t179"
+    },
+    {
+     "nom": "Vétérans",
+     "type": "t181"
+    }
+   ]
+  },
+  "t180": {
+   "nom": "Compagnie à cheval, en demi-batteries",
+   "niveau": "conscrits",
+   "points": 28.0476,
+   "F": "2",
+   "A": "0",
+   "M": "2",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "ru"
+  },
+  "t181": {
+   "nom": "Compagnie à cheval, en demi-batteries",
+   "niveau": "vétérans",
+   "points": 35.0595,
+   "F": "2",
+   "A": "0",
+   "M": "4",
+   "C": 6,
+   "munitions": 5,
+   "fatigue": -1,
+   "reserve": 0,
+   "mouvements": [
+    {
+     "nom": "Attelée",
+     "cm": 20,
+     "mf": 20
+    }
+   ],
+   "charge": null,
+   "formations": "Attelée · Déployée",
+   "regles": "Aucune règle spéciale",
+   "icone": "pointDiagonale",
+   "lisere": "#e07a2e",
+   "nation": "ru"
+  }
+ },
+ "camps": {
+  "fr": {
+   "armees": [
+    {
+     "nom": "Grande Armée",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Latour-Maubourg",
+       "grade": "4"
+      }
+     ]
+    }
+   ],
+   "corps": [
+    {
+     "nom": "4e corps de cavalerie",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Latour-Maubourg",
+       "grade": "3"
+      }
+     ],
+     "divisions": [
+      {
+       "nom": "4e division de cavalerie légère",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Rozniecki",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Brigade Dziewanowski",
+         "chefs": [
+          {
+           "nom": "Dziewanowski",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "2Ul",
+           "nom": "2e uhlans",
+           "type": "t742"
+          },
+          {
+           "id": "7Ul",
+           "nom": "7e uhlans",
+           "type": "t742"
+          },
+          {
+           "id": "11Ul",
+           "nom": "11e uhlans",
+           "type": "t742"
+          }
+         ]
+        },
+        {
+         "nom": "Brigade Turno",
+         "chefs": [
+          {
+           "nom": "Turno",
+           "grade": "2"
+          }
+         ],
+         "unites": [
+          {
+           "id": "3Ul",
+           "nom": "3e uhlans",
+           "type": "t742"
+          },
+          {
+           "id": "15Ul",
+           "nom": "15e uhlans",
+           "type": "t742"
+          },
+          {
+           "id": "16Ul",
+           "nom": "16e uhlans",
+           "type": "t742"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "armee": "Grande Armée",
+     "etatDu": "10 juillet 1812",
+     "ecart": "le jour même",
+     "titre": "Nafziger, 812FAA (napoleon-series.org)",
+     "url": "https://www.napoleon-series.org/nafzigger/812FAA.pdf",
+     "note": "Fiche du combat de Mir, 9 et 10 juillet (27 et 28 juin du calendrier russe). 4 000 hommes en tout."
+    }
+   ]
+  },
+  "ru": {
+   "armees": [
+    {
+     "nom": "Arrière-garde de la 2e armée de l’Ouest",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Platov",
+       "grade": "4"
+      }
+     ]
+    }
+   ],
+   "corps": [
+    {
+     "nom": "Arrière-garde",
+     "valeurs": "CMD 2 · INI 2 · COO 1",
+     "chefs": [
+      {
+       "nom": "Platov",
+       "grade": "3"
+      }
+     ],
+     "divisions": [
+      {
+       "nom": "Détachement Krasnov",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Krasnov",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "Sys",
+           "nom": "Cosaques Syssoïev n° 3",
+           "type": "t150"
+          },
+          {
+           "id": "Ilo",
+           "nom": "Cosaques Ilovaïski n° 5",
+           "type": "t150"
+          },
+          {
+           "id": "Sta",
+           "nom": "Cosaques de Stavropol",
+           "type": "t150"
+          },
+          {
+           "id": "Tat",
+           "nom": "Tatars de Perekop",
+           "type": "t745"
+          },
+          {
+           "id": "Ata",
+           "nom": "Cosaques Ataman (moitié)",
+           "type": "t196"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "Détachement Vassiltchikov",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Vassiltchikov",
+         "grade": "2"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "AkhHus·a",
+           "nom": "Hussards d’Akhtyrka · 1er groupe d’escadrons",
+           "regiment": "Hussards d’Akhtyrka",
+           "type": "t746"
+          },
+          {
+           "id": "AkhHus·b",
+           "nom": "Hussards d’Akhtyrka · 2e groupe d’escadrons",
+           "regiment": "Hussards d’Akhtyrka",
+           "type": "t746"
+          },
+          {
+           "id": "KieDr",
+           "nom": "Dragons de Kiev",
+           "type": "t748"
+          },
+          {
+           "id": "2AàC·1",
+           "nom": "Batterie à cheval du Don n° 2 · 1re demi-batterie",
+           "regiment": "Batterie à cheval du Don n° 2",
+           "type": "t179"
+          },
+          {
+           "id": "2AàC·2",
+           "nom": "Batterie à cheval du Don n° 2 · 2e demi-batterie",
+           "regiment": "Batterie à cheval du Don n° 2",
+           "type": "t179"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "nom": "Brigade Kouteïnikov",
+       "valeurs": "CMD 2 · INI 2 · COO 1",
+       "chefs": [
+        {
+         "nom": "Kouteïnikov",
+         "grade": "3"
+        }
+       ],
+       "brigades": [
+        {
+         "nom": "Troupes de la division",
+         "chefs": [],
+         "unites": [
+          {
+           "id": "TatRU",
+           "nom": "Tatars de Simferopol",
+           "type": "t745"
+          },
+          {
+           "id": "Bal",
+           "nom": "Cosaques Balabine",
+           "type": "t150"
+          },
+          {
+           "id": "Gre",
+           "nom": "Cosaques Grekov n° 18",
+           "type": "t150"
+          },
+          {
+           "id": "AtaRU",
+           "nom": "Cosaques Ataman (seconde moitié)",
+           "type": "t196"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "armee": "Arrière-garde de la 2e armée de l’Ouest",
+     "etatDu": "10 juillet 1812",
+     "ecart": "le jour même",
+     "titre": "Nafziger, 812FAA (napoleon-series.org)",
+     "url": "https://www.napoleon-series.org/nafzigger/812FAA.pdf",
+     "note": "Fiche du combat de Mir, 9 et 10 juillet (27 et 28 juin du calendrier russe). 7 000 hommes en tout."
+    }
+   ]
+  }
+ }
+}

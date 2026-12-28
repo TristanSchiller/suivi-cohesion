@@ -1,0 +1,16 @@
+const C = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+/** Texte sûr dans du HTML. */
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => C[c]);
+export const nb = (n, un, des) => `${n} ${n > 1 ? des : un}`;
+/** Points : valeurs exactes additionnées, arrondies à l'affichage seulement. */
+export const pts = (n) => String(Math.round(n)).replace(/(\d)(?=\d{3}$)/, '$1\u00a0');
+export const pts1 = (n) => n.toFixed(1).replace('.', ',');
+const svg = (d, t, e, l) => `<svg class="trace" aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="${e}"${l || ''}><path d="${d}"/></svg>`;
+export const ICO = {
+  retour: svg('M14 4l-7 7 7 7', 22, 2.2), suite: svg('M8 4l7 7-7 7', 22, 2.2), haut: svg('M4 14l7-7 7 7', 22, 2.2), bas: svg('M4 8l7 7 7-7', 22, 2.2),
+  maison: svg('M2 11L11 3l9 8M5 9v10h4v-6h4v6h4V9', 22, 2), loupe: svg('M15.5 9.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0M14 14l6 6', 22, 2.2),
+  moins: svg('M4 11h14', 22, 2.2), plus: svg('M4 11h14M11 4v14', 22, 2.2), annuler: svg('M8 4L3 9l5 5M3 9h10a5 5 0 0 1 0 10H8', 20, 2.2),
+  points: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><circle cx="4" cy="11" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="18" cy="11" r="2"/></svg>',
+  coche: svg('M3.5 11.5l5 5 10-11', 17, 4), tiret: svg('M4 11h14', 17, 4),
+  pli: '<svg class="pli" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 2l5 5-5 5"/></svg>',
+};
