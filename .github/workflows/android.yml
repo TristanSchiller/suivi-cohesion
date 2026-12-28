@@ -1,0 +1,55 @@
+# Fabrique l'APK avec une clé jetable et l'essaie sur un Android émulé. L'APK à distribuer est signé ailleurs, avec la vraie clé.
+name: Essai Android
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  essai:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ANDROID_AVD_HOME: /tmp/avd
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['android-29;google_apis;x86_64', 'android-35;google_apis;x86_64']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends aapt apksigner zipalign dalvik-exchange imagemagick
+      # L'Android 10 émulé garde un composant web de 2019, que le Play Store met à jour sur un vrai téléphone : le code y est traduit, pour cet essai seulement.
+      - if: contains(matrix.image, 'android-29')
+        run: |
+          npx --yes esbuild@0.25.0 app/js/*.js --target=chrome70 --outdir=app/js --allow-overwrite --charset=utf8
+          cat android/essai-ancien.js android/pont.js > /tmp/pont.js && mv /tmp/pont.js android/pont.js
+      - name: Fabriquer l'APK
+        run: |
+          echo essai-jetable > /tmp/mdp
+          keytool -genkeypair -keystore /tmp/cle.jks -storepass:file /tmp/mdp -alias essai -keyalg RSA -keysize 2048 -validity 2 -dname CN=Essai
+          PATH=/usr/bin:$PATH CLE=/tmp/cle.jks MOT_DE_PASSE=/tmp/mdp android/construire.sh /tmp/essai.apk
+      - name: Démarrer Android
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p $ANDROID_AVD_HOME
+          O=$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | $O/sdkmanager --install emulator platform-tools "system-images;${{ matrix.image }}" > /dev/null
+          echo no | $O/avdmanager create avd -n essai -k "system-images;${{ matrix.image }}" -d pixel_5
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup $ANDROID_HOME/emulator/emulator -avd essai -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > /tmp/emulateur.log 2>&1 &
+          sleep 5; kill -0 $! || { echo "::error::$(tail -c 800 /tmp/emulateur.log | tr '\n' ' ')"; exit 1; }
+          timeout 240 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; sleep 10; input keyevent 82' || { echo "::error::$(tail -c 800 /tmp/emulateur.log | tr '\n' ' ')"; exit 1; }
+      - run: node android/essai.mjs /tmp/essai.apk /tmp/captures
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: captures-${{ strategy.job-index }}
+          path: /tmp/captures
+      - name: Planche des captures, dans le journal
+        if: always()
+        run: montage /tmp/captures/*.png -resize 380x -geometry +8+8 -tile 5x -quality 60 /tmp/planche.jpg && base64 -w 1000 /tmp/planche.jpg | sed 's/^/IMG:/'

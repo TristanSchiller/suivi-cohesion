@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom">Cohésion</string>
+    <color name="vert">#3c5236</color>
+    <color name="papier">#f6f0de</color>
+    <style name="Theme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/papier</item>
+        <item name="android:colorPrimary">@color/vert</item>
+        <item name="android:colorAccent">@color/vert</item>
+        <item name="android:statusBarColor">@color/vert</item>
+        <item name="android:navigationBarColor">@color/vert</item>
+    </style>
+</resources>
