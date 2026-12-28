@@ -50,7 +50,7 @@ Chaque joueur envoie un petit fichier texte, ou un code, qui contient son bilan 
 
 ## Installation et hors connexion
 
-`manifest.webmanifest` et `sw.js` servent à l'ajout à l'écran d'accueil et au jeu sans réseau. Ils ne fonctionnent que sur un hébergement en HTTPS (ou `localhost`), pas dans la page Claude. À chaque mise en ligne, changer le nom du cache en haut de `sw.js`.
+`manifest.webmanifest` et `sw.js` servent à l'ajout à l'écran d'accueil et au jeu sans réseau. Ils ne fonctionnent que sur un hébergement en HTTPS (ou `localhost`), pas dans la page Claude. À chaque mise en ligne, changer le nom du cache en haut de `sw.js`, puis le numéro de version dans `package.json` et `app/js/html.js`, et poser l'étiquette git du même numéro (`v1.1.1`).
 
 ## Tests
 

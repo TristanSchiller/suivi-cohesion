@@ -1,3 +1,5 @@
+/** Numéro affiché en bas de l'accueil ; le même que dans package.json. */
+export const VERSION = '1.1.1';
 const C = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 /** Texte sûr dans du HTML. */
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => C[c]);

@@ -1,6 +1,6 @@
 // Fonctionnement hors connexion : tout est mis en réserve à l'installation.
 // Le réseau est essayé d'abord, donc une mise à jour arrive dès la prochaine ouverture en ligne.
-const RESERVE = 'cohesion-3';
+const RESERVE = 'cohesion-4';
 const FICHIERS = ['./', 'index.html', 'style.css', 'manifest.webmanifest',
   ...['app', 'echange', 'ecrans', 'ecrans-fin', 'html', 'partie', 'pions', 'regles', 'stats', 'stockage'].map((f) => `js/${f}.js`),
   ...['batailles', 'auerstaedt-1806', 'teugn-hist-1809', 'maida-1806', 'mir-1812'].map((f) => `donnees/${f}.json`),

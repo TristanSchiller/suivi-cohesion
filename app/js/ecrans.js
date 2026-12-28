@@ -1,5 +1,5 @@
 // Écrans : chaque fonction rend le HTML d'un écran. Les gestes sont décrits par data-a (action) et data-p (paramètre).
-import { esc, nb, pts, pts1, duree, ICO } from './html.js';
+import { VERSION, esc, nb, pts, pts1, duree, ICO } from './html.js';
 import { NATIONS, DRAPEAUX, pion, general } from './pions.js';
 import { REGLES, FATIGUE_MAX, niveauFatigue, seuilDeroute, statutCohesion, textesFatigue, etiquettes, actions, malus, deplacements, escadronsDe, avecEscadrons } from './regles.js';
 import { unitesDe, parcourir, bornes, bilan, pertesEnAttente, chercher, auSeuil, tempsDe, tempsMesure, chronoMarche } from './partie.js';
@@ -30,7 +30,7 @@ export const accueil = ({ derniere, liste, stockage }) => `<div class="une"><div
 <main class="defile marges">${derniere ? `<button class="reprendre" ${a('ouvrir', derniere.id)}><b>Reprendre ${esc(derniere.nom)}</b><i>${esc(quoi(derniere))}</i><span>${lignePartie(derniere)}</span></button><hr>` : ''}
 <button class="entree" ${a('aller', 'batailles')}><span><b>Nouvelle partie</b><i>Choisis une bataille</i></span>${ICO.suite}</button>
 <button class="entree" ${a('aller', 'parties')}><span><b>Parties</b><i>${nParties(liste)}</i></span>${ICO.suite}</button>
-<p class="petit">${ouEnregistre(stockage)}</p></main>`;
+<p class="petit">${ouEnregistre(stockage)}<br>Version ${VERSION}</p></main>`;
 
 export const parties = ({ toutes, archives, gere, stockage }) => {
   const liste = toutes.filter((p) => !!p.arc === archives), onglet = (ici, r, nom) => `<button role="tab" aria-selected="${ici}" ${a('onglet', r)}>${nom}</button>`;

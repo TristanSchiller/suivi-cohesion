@@ -141,3 +141,6 @@ test('bilan commun : camps réunis, alliés additionnés', () => {
   assert.deepEqual(c.camps[1].serie, [100, 100, 100, 100], 'un joueur arrêté plus tôt garde son dernier état');
   assert.equal(M.retirerBilan(M.ajouterBilan(M.ajouterBilan(p, b), b), 'x').autres.length, 0);
 });
+test('le numéro affiché est celui de package.json', async () => {
+  const { VERSION } = await import('../app/js/html.js'); assert.equal(VERSION, JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version);
+});
