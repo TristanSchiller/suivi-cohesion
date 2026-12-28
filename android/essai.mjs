@@ -41,9 +41,9 @@ await toucher('Copier un code'); await voir('Code copié'); await toucher('Compr
 await toucher('Choisir un fichier'); await jusqua('sélecteur de fichiers', () => /documentsui/i.test(devant())); await pause(2500); photo('6-choisir');
 await jusqua('le fichier dans le sélecteur', async () => {
   const x = ecran(), m = x.match(/text="essai-bilan\.txt"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/); if (!m) { const r = x.match(/content-desc="(?:Show roots|Afficher les racines)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/), d = x.match(/text="Downloads"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/), c = d || r; if (c) sh(`input tap ${(+c[1] + +c[3]) / 2} ${(+c[2] + +c[4]) / 2}`); await pause(1500); return false; }
-  sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`); return true;
+  photo('6a-selecteur'); console.log('touché', m[0]); sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`); return true;
 });
-await revenu(); await voir('Résultats compatibles'); photo('7-recu'); await toucher('Ajouter à ma partie'); await voir('Victoire française'); await pause(800); photo('8-commun'); dit('Un bilan choisi dans les fichiers est lu et ajouté');
+await revenu(); await pause(2000); photo('6b-revenu'); dit(sh('logcat -d -s Cohesion:I ActivityTaskManager:I | tail -12').slice(0, 1800)); await voir('Résultats compatibles'); photo('7-recu'); await toucher('Ajouter à ma partie'); await voir('Victoire française'); await pause(800); photo('8-commun'); dit('Un bilan choisi dans les fichiers est lu et ajouté');
 sh('input keyevent 4'); await pause(1500); assert.ok(devant().includes(ID) && !(await dans('location.hash')).startsWith('#commun'), 'la touche Retour revient à l’écran précédent'); dit('La touche Retour marche : ' + await dans('location.hash'));
 sh('am force-stop ' + ID); await lancer(); await voir('1 archivée'); sh('input keyevent 4'); await jusqua('sortie par la touche Retour', () => !devant().includes(ID)); photo('9-sortie');
 const erreurs = sh(`logcat -d | grep -E "FATAL EXCEPTION|chromium.*(Uncaught|Error)" | tail -5 || true`); dit('Erreurs dans le journal : ' + (erreurs || 'aucune')); dit('Essai réussi'); ws.close(); process.exit(0);

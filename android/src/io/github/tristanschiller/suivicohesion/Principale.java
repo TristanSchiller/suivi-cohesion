@@ -10,6 +10,7 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -83,6 +84,7 @@ public class Principale extends Activity {
     protected void onActivityResult(int code, int resultat, Intent d) {
         if (code != CHOISIR || choix == null) return;
         Uri u = resultat == RESULT_OK && d != null ? d.getData() : null;
+        Log.i("Cohesion", "choix de fichier : code " + resultat + (u == null ? ", rien" : ", un fichier"));
         choix.onReceiveValue(u == null ? null : new Uri[] {u});
         choix = null;
     }
