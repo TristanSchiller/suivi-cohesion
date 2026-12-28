@@ -25,7 +25,7 @@ export async function creerAide(hote, contexte) {
   const ombre = hote.shadowRoot || hote.attachShadow({ mode: 'open' }), racine = document.createElement('div'), style = document.createElement('link');
   racine.className = 'aide'; style.rel = 'stylesheet'; style.href = fichier('style.css');
   const pret = new Promise((ok, non) => { style.onload = ok; style.onerror = () => non(new Error('style.css')); });
-  ombre.replaceChildren(style, racine); await pret;
+  ombre.innerHTML = ''; ombre.append(style, racine); await pret;
   // Une police déclarée dans un style à part n'est pas chargée par le navigateur : elle l'est ici. Sans elle, l'aide reste lisible.
   if (document.fonts?.add && globalThis.FontFace) for (const [f, d] of [['cabin', {}], ['cabin-italique', { style: 'italic' }]]) document.fonts.add(new FontFace('Cabin Aide', `url(${fichier(`../polices/${f}.woff2`)})`, { weight: '400 700', display: 'swap', ...d }));
 
