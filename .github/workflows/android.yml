@@ -10,6 +10,8 @@ jobs:
   essai:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    env:
+      ANDROID_AVD_HOME: /tmp/avd
     strategy:
       fail-fast: false
       matrix:
@@ -29,15 +31,17 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir -p $ANDROID_AVD_HOME
           O=$ANDROID_HOME/cmdline-tools/latest/bin
           yes | $O/sdkmanager --install emulator platform-tools "system-images;${{ matrix.image }}" > /dev/null
           echo no | $O/avdmanager create avd -n essai -k "system-images;${{ matrix.image }}" -d pixel_5
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           nohup $ANDROID_HOME/emulator/emulator -avd essai -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > /tmp/emulateur.log 2>&1 &
-          timeout 400 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; sleep 10; input keyevent 82'
+          sleep 5; kill -0 $! || { echo "::error::$(tail -c 800 /tmp/emulateur.log | tr '\n' ' ')"; exit 1; }
+          timeout 240 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; sleep 10; input keyevent 82' || { echo "::error::$(tail -c 800 /tmp/emulateur.log | tr '\n' ' ')"; exit 1; }
       - run: node android/essai.mjs /tmp/essai.apk /tmp/captures
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: captures-${{ strategy.job-index }}
           path: /tmp/captures
