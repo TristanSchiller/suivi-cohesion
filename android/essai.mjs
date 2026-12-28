@@ -20,7 +20,7 @@ async function relier() {
 const dans = (code) => new Promise((ok, non) => { const id = ++n, f = (m) => { const r = JSON.parse(m.data); if (r.id !== id) return; ws.removeEventListener('message', f); if (r.error || r.result.exceptionDetails) non(new Error(JSON.stringify(r.error || r.result.exceptionDetails).slice(0, 400))); else ok(r.result.result.value); }; ws.addEventListener('message', f); ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: code, awaitPromise: true, returnByValue: true, userGesture: true } })); });
 const voir = (t) => jusqua(t, () => dans(`document.body.innerText.replace(/\\u00a0/g, ' ').includes(${JSON.stringify(t)})`));
 const toucher = (t, sel = 'button') => jusqua('bouton ' + t, () => dans(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(sel)})].find((e) => !e.disabled && !e.closest('[inert]') && (e.getAttribute('aria-label') || e.innerText).includes(${JSON.stringify(t)})); if (b) b.click(); return !!b; })()`));
-const lancer = async () => { sh(`am start -W -n ${ID}/.Principale`); await relier(); };
+const lancer = async () => { sh(`am start -n ${ID}/.Principale`); await relier(); };
 
 sh('settings put secure show_ime_with_hard_keyboard 1'); adb('install', '-r', apk); await lancer(); await voir('Nouvelle partie'); await voir('Version'); await pause(1500); photo('1-accueil');
 dit(`Android ${sh('getprop ro.build.version.release')}, WebView ${(await dans('navigator.userAgent')).match(/Chrome\/(\d+)/)[1]}, ${await dans("location.origin + ' ' + innerWidth + 'x' + innerHeight + ' tactile ' + matchMedia('(pointer: coarse)').matches")}`);
@@ -31,7 +31,7 @@ const champ = JSON.parse(await dans("(() => { const c = document.getElementById(
 sh(`input tap ${Math.round(champ[0])} ${Math.round(champ[1] + (haut || 130))}`); await pause(3000); photo('2-clavier'); const avec = await cadre(); await toucher('Commencer'); await voir('Partie prête');
 await toucher('Démarrer'); await pause(3000); photo('3-suivi'); const apres = await cadre(); dit(`Hauteurs (fenêtre, page, bas) : ${sans} ; avec clavier : ${avec} ; après : ${apres}`); assert.equal(apres.split(' ')[0], sans.split(' ')[0]); assert.equal(apres.split(' ')[0], apres.split(' ')[1]);
 sh('am force-stop ' + ID); await lancer(); await voir('Reprendre Mir France'); dit('La partie est toujours là après un arrêt complet');
-adb('install', '-r', apk); await lancer(); await voir('Reprendre Mir France'); dit('La partie est toujours là après une réinstallation par-dessus');
+adb('install', '-r', apk); await pause(3000); await lancer(); await voir('Reprendre Mir France'); dit('La partie est toujours là après une réinstallation par-dessus');
 await toucher('Reprendre Mir'); await toucher('Manche suivante'); await toucher('Terminer'); await toucher('Victoire'); await toucher('Terminer et archiver'); await voir('À retenir'); dit('Image suivante dessinée en ' + await dans('new Promise((ok) => { const t = performance.now(); requestAnimationFrame(() => requestAnimationFrame(() => ok(Math.round(performance.now() - t) + " ms"))); })')); await pause(3000); photo('4-bilan');
 await toucher('Réunir les bilans'); await toucher('Partager mon bilan'); await jusqua('menu de partage', () => /chooser|resolver/i.test(devant())); await pause(2000); photo('5-partage');
 const menu = ecran(); assert.ok(menu.includes('Mir France.txt'), 'le nom du fichier est dans le menu'); dit('Le menu de partage s’ouvre avec « Mir France.txt »'); sh('input keyevent 4'); await revenu();
