@@ -3,6 +3,8 @@
   const definir = (nom, valeur) => Object.defineProperty(navigator, nom, { value: valeur, configurable: true });
   definir('canShare', () => true);
   definir('share', async ({ files: [f] }) => { if (!AndroidPont.partager(f.name, await f.text())) throw new Error('partage impossible'); });
+  // Toujours le menu de partage : WebView n'enregistre pas de fichier, et certains téléphones n'annoncent pas leur écran tactile.
+  const media = window.matchMedia.bind(window); window.matchMedia = (q) => q === '(pointer: coarse)' ? { matches: true } : media(q);
   definir('clipboard', { writeText: async (t) => { AndroidPont.copier(t); } });
 })();
 

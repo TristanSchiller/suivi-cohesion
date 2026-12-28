@@ -19,7 +19,7 @@ async function relier() {
 }
 const dans = (code) => new Promise((ok, non) => { const id = ++n, f = (m) => { const r = JSON.parse(m.data); if (r.id !== id) return; ws.removeEventListener('message', f); if (r.error || r.result.exceptionDetails) non(new Error(JSON.stringify(r.error || r.result.exceptionDetails).slice(0, 400))); else ok(r.result.result.value); }; ws.addEventListener('message', f); ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression: code, awaitPromise: true, returnByValue: true, userGesture: true } })); });
 const voir = (t) => jusqua(t, () => dans(`document.body.innerText.replace(/\\u00a0/g, ' ').includes(${JSON.stringify(t)})`));
-const toucher = (t, sel = 'button') => jusqua('bouton ' + t, () => dans(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(sel)})].find((e) => !e.disabled && !e.closest('[inert]') && (e.getAttribute('aria-label') || e.innerText).includes(${JSON.stringify(t)})); b?.click(); return !!b; })()`));
+const toucher = (t, sel = 'button') => jusqua('bouton ' + t, () => dans(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(sel)})].find((e) => !e.disabled && !e.closest('[inert]') && (e.getAttribute('aria-label') || e.innerText).includes(${JSON.stringify(t)})); if (b) b.click(); return !!b; })()`));
 const lancer = async () => { sh(`am start -W -n ${ID}/.Principale`); await relier(); };
 
 adb('install', '-r', apk); await lancer(); await voir('Nouvelle partie'); await voir('Version'); await pause(1500); photo('1-accueil');
