@@ -1,12 +1,16 @@
 // Point d'entrée : adresse (#écran-…), gestes et affichage.
 import * as E from './ecrans.js';
 import * as M from './partie.js';
-import { escadronsDe } from './regles.js';
+import * as F from './ecrans-fin.js';
+import * as X from './echange.js';
+import { bilanDe } from './stats.js';
+import { duree } from './html.js';
+import { REGLES, escadronsDe } from './regles.js';
 import * as S from './stockage.js';
 import { NATIONS } from './pions.js';
 
-const app = document.getElementById('app'), large = matchMedia('(min-width: 1000px)');
-const ui = { choix: S.memo.lire('brouillon', null), plis: {}, gere: null, dialogue: null, q: '', erreur: '' };
+const app = document.getElementById('app'), large = matchMedia('(min-width: 1000px)'), tactile = matchMedia('(pointer: coarse)').matches;
+const ui = { choix: S.memo.lire('brouillon', null), plis: {}, gere: null, dialogue: null, feuille: null, recu: null, minutes: 0, sur: false, q: '', erreur: '' };
 let index = null; const details = new Map(), hauteurs = new Map();
 
 // Données ---------------------------------------------------------------
@@ -25,25 +29,37 @@ const pile = [];
 const adresse = () => location.hash.slice(1) || 'accueil';
 const aller = (r) => { if (r !== adresse()) location.hash = r; };
 const remplacer = (r) => { pile[pile.length - 1] = r; location.replace('#' + r); };
+let secours = 0;
 function retour(r) {
   if (pile.at(-2) !== r) return remplacer(r);
-  history.back();
-  setTimeout(() => { if (adresse() !== r) remplacer(r); }, 300);
+  history.back(); clearTimeout(secours);
+  secours = setTimeout(() => { if (adresse() !== r) remplacer(r); }, 300); // si le navigateur n'est pas revenu en arrière
 }
 addEventListener('hashchange', () => {
-  const r = adresse();
+  const r = adresse(); clearTimeout(secours);
   if (pile.at(-2) === r) pile.pop(); else if (pile.at(-1) !== r) pile.push(r);
   if (r === avantCle) return; // déjà affichée : ne pas fermer un dialogue ouvert entre-temps
-  ui.dialogue = null; if (r !== 'parties') ui.gere = null;
+  ui.dialogue = ui.feuille = null; ui.sur = false; if (!['parties', 'archives'].includes(r)) ui.gere = null;
   afficher();
 });
+const DE_PARTIE = ['suivi', 'recherche', 'fin', 'temps', 'bilan', 'unitesfin', 'echange', 'recu', 'commun'], EN_COURS = ['suivi', 'fiche', 'recherche', 'fin', 'temps'];
 function lireAdresse() {
+  const r = lireEcran(), p = r.partie;
+  // Une partie archivée ouvre son bilan, une partie en cours son suivi, quelle que soit l'adresse demandée.
+  if (p && p.arc && EN_COURS.includes(r.ecran)) r.ecran = 'bilan';
+  if (p && !p.arc && DE_PARTIE.includes(r.ecran) && (!EN_COURS.includes(r.ecran) || (p.tir && ['fin', 'temps'].includes(r.ecran)))) r.ecran = 'suivi';
+  return r;
+}
+function lireEcran() {
   const [ecran, ...r] = adresse().split('-'), reste = r.join('-');
   if (ecran === 'unites') return { ecran, bataille: r.slice(0, -1).join('-'), nat: r.at(-1) };
   if (ecran === 'fiche') return { ecran, partie: S.parties.get(r[0]), rang: +r[1] };
-  if (ecran === 'suivi' || ecran === 'recherche') return { ecran, partie: S.parties.get(reste) };
+  if (DE_PARTIE.includes(ecran)) return { ecran, partie: S.parties.get(reste) };
   return { ecran, bataille: reste };
 }
+
+/** Pseudo du joueur : celui de la partie, sinon le dernier saisi sur cet appareil. */
+const joueurDe = (p) => p.joueur ?? S.memo.lire('joueur', '');
 
 // Affichage -------------------------------------------------------------
 const attente = (id) => { if (!ui.erreur) charger(id); return E.message(ui.erreur || 'Chargement…', ui.erreur && '<button class="principal" data-a="reessayer">Réessayer</button>'); };
@@ -51,7 +67,7 @@ const recentes = () => [...S.parties.values()].sort((x, y) => y.modifie - x.modi
 function vue(r) {
   const stockage = S.etat, p = r.partie;
   switch (r.ecran) {
-    case 'parties': return E.parties({ liste: recentes(), gere: ui.gere, stockage });
+    case 'parties': case 'archives': return E.parties({ toutes: recentes(), archives: r.ecran === 'archives', gere: ui.gere, stockage });
     case 'batailles': return index ? E.batailles({ liste: index }) : attente();
     case 'nation': case 'unites': {
       const b = index?.find((x) => x.id === r.bataille), detail = details.get(r.bataille);
@@ -69,18 +85,33 @@ function vue(r) {
       if (large.matches) return `<div class="duo"><div class="ecran">${E.suivi({ p, plis, courante: id })}</div><div class="ecran">${E.fiche({ p, id, cote: true })}</div></div>`;
       return u ? E.fiche({ p, id }) : E.suivi({ p, plis });
     }
+    case 'fin': if (p) return F.terminer({ p }); break;
+    case 'temps': if (p) return F.temps({ p, minutes: ui.minutes }); break;
+    case 'bilan': if (p) return F.bilan({ p, sur: ui.sur }); break;
+    case 'unitesfin': if (p) return F.unitesFin({ p }); break;
+    case 'recu': if (p && ui.recu?.pour === p.id) return ui.recu.raison ? F.refuse({ p, ...ui.recu }) : F.recu({ p, ...ui.recu }); // sinon : page rechargée, le bilan reçu est à choisir de nouveau
+    case 'echange': if (p) return F.echange({ p, joueur: joueurDe(p), partage: tactile }); break;
+    case 'commun': if (p) return F.commun({ p, joueur: joueurDe(p) }); break;
     case 'recherche': if (p) return E.recherche({ p, q: ui.q });
   }
-  const derniere = S.parties.get(S.memo.lire('derniere')) || recentes()[0];
-  return E.accueil({ derniere, n: S.parties.size, stockage });
+  const enCours = recentes().filter((x) => !x.arc), memo = S.parties.get(S.memo.lire('derniere'));
+  return E.accueil({ derniere: memo && !memo.arc ? memo : enCours[0], liste: recentes(), stockage });
 }
 let avant = '';
+/** Panneau à montrer : celui d'un geste, ou la question posée après une heure sans rien changer. */
+const panneau = (r) => {
+  if (ui.dialogue) return '';
+  if (ui.feuille) return E.feuille(ui.feuille);
+  const vide = r.partie && EN_COURS.includes(r.ecran) ? M.inactivite(r.partie) : 0; if (vide < M.OUBLI) return '';
+  const t = M.tempsDe(r.partie);
+  return E.feuille({ titre: 'Tu jouais toujours ?', texte: `Rien n’a changé dans la partie depuis ${duree(vide)}, et le chronomètre tournait encore.`, boutons: [[`Ne pas compter, rester à ${duree(t - vide)}`, 'oubli', 0], [`Compter, passer à ${duree(t)}`, 'oubli', 1]] });
+};
 function afficher() {
   const r = lireAdresse(), cle = adresse(), duo = large.matches && ['suivi', 'fiche'].includes(r.ecran) && r.partie, ou = duo ? 'duo-' + r.partie.id : cle;
   document.querySelectorAll('.defile').forEach((d, i) => hauteurs.set(avant + '|' + i, d.scrollTop));
   const actif = document.activeElement?.dataset, garde = actif?.a && [actif.a, actif.p];
   app.className = duo ? 'large' : '';
-  app.innerHTML = vue(r) + (ui.dialogue ? E.dialogue(ui.dialogue) : '');
+  app.innerHTML = vue(r) + (ui.dialogue ? E.dialogue(ui.dialogue) : panneau(r));
   if (r.partie) { S.memo.ecrire('derniere', r.partie.id); app.style.setProperty('--trait', NATIONS[r.partie.nation].trait); }
   document.title = r.partie ? `${r.partie.nom} · Suivi Cohésion` : 'Suivi Cohésion';
   document.querySelectorAll('.defile').forEach((d, i) => {
@@ -88,7 +119,9 @@ function afficher() {
     d.scrollTop = neuf ? 0 : hauteurs.get(ou + '|' + i) || 0;
   });
   avant = ou; avantCle = cle;
-  if (ui.dialogue) { [...app.children].forEach((e) => { e.inert = !e.matches('.voile'); }); const n = document.getElementById('nom'); n.focus(); n.select(); noter(); }
+  const voile = app.querySelector('.voile'); if (voile) [...app.children].forEach((e) => { e.inert = e !== voile; });
+  if (voile && !ui.dialogue) (document.getElementById('code') || voile.querySelector('button')).focus();
+  else if (ui.dialogue) { const n = document.getElementById('nom'); n.focus(); n.select(); noter(); }
   else if (garde) [...app.querySelectorAll(`[data-a="${garde[0]}"]`)].find((e) => e.dataset.p === garde[1] && !e.disabled)?.focus({ preventScroll: true });
   if (duo && r.ecran === 'fiche') app.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
 }
@@ -97,7 +130,8 @@ let avantCle = '';
 // Sélection en cours ------------------------------------------------------
 function brouillon({ bataille, nat }, detail) {
   const c = ui.choix;
-  if (c?.bataille === bataille && c.nat === nat && Object.values(c.niveaux).every((t) => detail.types[t])) return;
+  if (c?.bataille === bataille && c.nat === nat && Object.values(c.niveaux).every((t) => detail.types[t]) && Object.values(c.escadrons || {}).every((n) => REGLES.escadrons[n])) return;
+  if (c) S.memo.ecrire('brouillon', null);
   ui.choix = { bataille, nat, coches: {}, niveaux: {}, escadrons: {}, ouverts: {}, niveau: '', source: false };
 }
 const choisir = (p) => { ui.choix = { ...ui.choix, ...p }; S.memo.ecrire('brouillon', ui.choix); afficher(); };
@@ -122,12 +156,62 @@ const courante = () => lireAdresse().partie;
 const jouer = (f) => { const p = courante(); if (!p) return; const q = f(p); if (q !== p) { S.enregistrer(q); afficher(); } };
 const idFiche = () => { const r = lireAdresse(), l = M.unitesDe(r.partie); return (l[r.rang] || l[0]).id; };
 const ouvrirFiche = (id) => { const p = courante(), r = `fiche-${p.id}-${M.unitesDe(p).findIndex((u) => u.id === id)}`; if (lireAdresse().ecran === 'fiche') remplacer(r); else aller(r); };
+/** Montre un écran de bilan ; le retour remonte ensuite vers le bilan ou les archives, pas vers l'écran quitté. */
+function versArchive(r) { pile.splice(0, pile.length, ''); remplacer(r); }
+
+// Échange de bilans : fichier d'abord, code à copier sinon.
+const monBilan = () => bilanDe(courante(), joueurDe(courante()));
+const saisieCode = { titre: 'Code reçu', texte: 'Colle ici le code que l’autre joueur t’a envoyé.', saisie: true, boutons: [['Lire le code', 'lireCode'], ['Annuler', 'fermerFeuille']] };
+const dire = (f) => { ui.feuille = { boutons: [['Compris', 'fermerFeuille']], ...f }; afficher(); };
+async function copierCode() {
+  const code = await X.coder(monBilan());
+  try { await navigator.clipboard.writeText(code); dire({ titre: 'Code copié', texte: 'Colle-le dans un message à l’autre joueur. Il fera « Coller un code à la place ».' }); }
+  catch { dire({ titre: 'Code à copier', texte: 'Sélectionne tout le code, copie-le, puis envoie-le à l’autre joueur. Il fera « Coller un code à la place ».', code }); }
+}
+async function partager() {
+  const b = monBilan(), nom = X.nomFichier(b), contenu = X.texteFichier(b, await X.coder(b)), garde = { titre: 'Fichier enregistré', texte: `Envoie « ${nom} » à l’autre joueur, par message ou par courriel. Tu le trouveras dans tes téléchargements.` };
+  if (globalThis.claude?.use) {
+    const d = await claude.use('downloads').catch(() => null);
+    if (!d) return dire({ titre: 'Pas de fichier ici', texte: 'Cette page ne peut pas créer de fichier. Copie plutôt un code.', boutons: [['Copier un code', 'copierCode'], ['Annuler', 'fermerFeuille']] });
+    try { await d.save({ filename: nom, data: contenu }); dire(garde); } catch { /* refusé par le joueur */ }
+    return;
+  }
+  const f = new File([contenu], nom, { type: 'text/plain' });
+  if (tactile && navigator.canShare?.({ files: [f] })) {
+    try { return await navigator.share({ files: [f], title: nom }); } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const l = Object.assign(document.createElement('a'), { href: URL.createObjectURL(f), download: nom }); l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 60000);
+  dire(garde);
+}
+async function recevoir(contenu, source) {
+  const p = courante(), b = await X.decoder(contenu); if (!index) await charger();
+  const camps = index?.find((x) => x.id === b?.b)?.camps, connu = b && (!camps || camps[b.n]) ? b : null;
+  ui.feuille = null; ui.recu = { pour: p.id, b: connu, source, raison: X.refus(p, connu) }; aller('recu-' + p.id);
+}
+
 const gestes = {
   aller, retour,
   reessayer: () => { ui.erreur = ''; afficher(); },
   ouvrir: (id) => aller('suivi-' + id),
   gerer: (id) => { ui.gere = ui.gere?.id === id && !ui.gere.sur ? null : { id }; afficher(); },
   confirmer: (id) => { ui.gere = { id, sur: true }; afficher(); },
+  onglet: (r) => { ui.gere = null; remplacer(r); },
+  chrono: () => jouer((p) => M.basculerChrono(p)),
+  oubli: (garder) => jouer((p) => M.trancherOubli(p, garder === '1')),
+  resultat: (k) => jouer((p) => M.preparerFin(p, { res: p.fin?.res === k ? '' : k })),
+  corriger: () => { ui.minutes = Math.floor(M.tempsDe(courante()) / 60000); aller('temps-' + courante().id); },
+  minutes: (d) => { ui.minutes = Math.max(0, ui.minutes + +d); afficher(); },
+  fixerTemps: () => { const p = courante(), m = ui.minutes; if (m !== Math.floor(M.tempsDe(p) / 60000)) S.enregistrer(M.corrigerTemps(p, m * 60000)); retour('fin-' + p.id); },
+  archiver: () => { const p = courante(); S.enregistrer(M.archiver(p)); versArchive('bilan-' + p.id); },
+  reprendrePartie: () => { const p = courante(); S.enregistrer(M.reprendre(p)); pile.splice(0, pile.length, ''); remplacer('suivi-' + p.id); },
+  surBilan: (x) => { ui.sur = !!x; afficher(); },
+  supprimerBilan: () => { S.supprimer(courante().id); ui.sur = false; retour('archives'); },
+  partager, copierCode, collerCode: () => { ui.feuille = saisieCode; afficher(); },
+  choisirFichier: () => document.getElementById('fichier').click(),
+  fermerFeuille: () => { ui.feuille = null; afficher(); },
+  lireCode: () => { const v = document.getElementById('code').value; if (v.trim()) return recevoir(v, 'Code collé'); ui.feuille = { ...saisieCode, erreur: 'Colle d’abord le code dans le cadre.' }; afficher(); },
+  ajouterBilan: () => { const p = courante(), b = ui.recu?.b; if (!b) return; S.enregistrer(M.ajouterBilan(p, b)); ui.recu = null; versArchive('commun-' + p.id); },
+  retirerBilan: (i) => { const p = courante(); S.enregistrer(M.retirerBilan(p, i)); if (S.parties.get(p.id).autres.length) afficher(); else retour('bilan-' + p.id); },
   supprimer: (id) => { ui.gere = null; S.supprimer(id); afficher(); },
   renommer: (id) => { ui.dialogue = { titre: 'Nouveau nom', valeur: S.parties.get(id).nom, bouton: 'Renommer', sauf: id, ok: (nom) => { S.enregistrer(M.renommer(S.parties.get(id), nom)); ui.gere = null; } }; afficher(); },
   fermer: () => { ui.dialogue = null; afficher(); },
@@ -149,9 +233,10 @@ const gestes = {
   retablir: () => choisir({ niveaux: {}, escadrons: {}, niveau: '' }),
   creer: () => {
     const c = ui.choix, b = index.find((x) => x.id === c.bataille), d = details.get(c.bataille);
-    ui.dialogue = { titre: 'Nom de la partie', valeur: M.nomLibre(`${b.nom} ${NATIONS[c.nat].nom}`, noms()), bouton: 'Commencer', ok: (nom) => {
+    ui.dialogue = { titre: 'Nom de la partie', valeur: M.nomLibre(`${b.nom} ${NATIONS[c.nat].nom}`, noms()), pseudo: S.memo.lire('joueur', ''), bouton: 'Commencer', ok: (nom, joueur) => {
+      S.memo.ecrire('joueur', joueur);
       const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      S.enregistrer(M.creerPartie({ id, nom, bataille: b, nation: c.nat, corps: d.camps[c.nat].corps, types: d.types, coches: c.coches, niveaux: c.niveaux, escadrons: c.escadrons }));
+      S.enregistrer(M.creerPartie({ id, nom, joueur, bataille: b, nation: c.nat, corps: d.camps[c.nat].corps, types: d.types, coches: c.coches, niveaux: c.niveaux, escadrons: c.escadrons }));
       ui.choix = null; S.memo.ecrire('brouillon', null);
       pile.splice(0, pile.length - 1); // le retour quitte vers la liste des parties, pas vers la sélection
       pile[0] = ''; remplacer('suivi-' + id);
@@ -168,19 +253,33 @@ app.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); i
 app.addEventListener('input', (e) => {
   if (e.target.id === 'q') { ui.q = e.target.value; document.getElementById('trouvees').innerHTML = E.trouvees({ p: courante(), q: ui.q }); }
   if (e.target.id === 'nom') noter();
+  if (e.target.id === 'joueur') { const nom = e.target.value.trim(); S.memo.ecrire('joueur', nom); S.enregistrer(M.nommerJoueur(courante(), nom)); }
+  if (e.target.id === 'note-partie') S.enregistrer(M.preparerFin(courante(), { note: e.target.value }));
+});
+app.addEventListener('change', async (e) => {
+  const f = e.target.id === 'fichier' && e.target.files[0]; if (!f) return;
+  recevoir(f.size > 200000 ? '' : await f.text().catch(() => ''), f.name);
 });
 app.addEventListener('submit', (e) => {
   e.preventDefault(); const v = document.getElementById('nom').value; if (!v.trim()) return;
-  const d = ui.dialogue; ui.dialogue = null; d.ok(M.nomLibre(v, noms(d.sauf))); afficher();
+  const d = ui.dialogue, joueur = document.getElementById('pseudo')?.value.trim(); ui.dialogue = null; d.ok(M.nomLibre(v, noms(d.sauf)), joueur); afficher();
 });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && ui.dialogue) gestes.fermer(); });
+addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (ui.dialogue) gestes.fermer(); else if (ui.feuille) gestes.fermerFeuille(); });
+// Temps affiché : chaque seconde la première minute, puis à chaque minute. Rien ne tourne quand l'écran est éteint : le temps se calcule depuis l'heure du départ.
+function battre() {
+  const n = document.getElementById('temps'), r = n && lireAdresse(); if (!r?.partie) return;
+  if (M.inactivite(r.partie) >= M.OUBLI && !app.querySelector('.voile')) return afficher();
+  const t = duree(M.tempsDe(r.partie)); if (n.textContent !== t) { n.textContent = t; n.closest('button').setAttribute('aria-label', `Temps de jeu ${t}, mettre en pause`); }
+}
+setInterval(battre, 1000);
+addEventListener('visibilitychange', () => { if (!document.hidden) battre(); });
 large.addEventListener('change', afficher);
 
 // Départ ---------------------------------------------------------------------
 S.charger(); pile.push(adresse()); afficher(); if (!index) charger();
 S.relier((id) => {
-  if (ui.dialogue || document.activeElement?.id === 'q') return; // ne pas couper une saisie
-  const r = lireAdresse(); if (id === null ? ['accueil', 'parties'].includes(r.ecran) : true) afficher();
+  if (ui.dialogue || ui.feuille || document.activeElement?.matches('input, textarea')) return; // ne pas couper une saisie
+  const r = lireAdresse(); if (id === null ? ['accueil', 'parties', 'archives'].includes(r.ecran) : true) afficher();
 });
 // Hors connexion : seulement sur un hébergement à soi, pas dans la page de Claude.
 if ('serviceWorker' in navigator && window.top === window && !globalThis.claude) navigator.serviceWorker.register('sw.js').catch(() => {});

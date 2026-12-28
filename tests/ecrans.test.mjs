@@ -17,7 +17,7 @@ before(async () => {
 after(async () => { await nav?.close(); serveur?.closeAllConnections(); serveur?.close(); });
 
 async function ouvrir({ w = 390, h = 844, script } = {}) {
-  const c = await nav.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: w < 700 }), p = await c.newPage(), erreurs = [];
+  const c = await nav.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: w < 700 }), p = await c.newPage(), erreurs = []; p.setDefaultTimeout(8000);
   if (script) await c.addInitScript(script);
   p.on('pageerror', (e) => erreurs.push(e.message)); p.on('console', (m) => m.type() === 'error' && erreurs.push(m.text()));
   p.verifier = async (nom) => { // rien ne dépasse en largeur, aucune erreur
@@ -54,10 +54,10 @@ for (const w of [360, 390]) test(`parcours complet sur téléphone, ${w} px`, as
   await bouton(p, 'Phase de tir').click(); await p.getByRole('button', { name: /^Pion|57L·1/ }).filter({ hasText: '57L·1' }).click(); await bouton(p, 'Cohésion : retirer 1').click(); await bouton(p, 'Cohésion : retirer 1').click(); await v('09-tir-fiche');
   await p.goBack(); await bouton(p, 'Finir le tir : –2 PC').waitFor(); await v('10-tir'); await bouton(p, /Finir le tir/).click();
   await bouton(p, 'Manche suivante').click(); await p.getByText('Manche 2', { exact: true }).waitFor(); await v('11-suivi');
-  await bouton(p, 'Quitter la partie').click(); await p.getByText('Manche 2 · 32 unités · 1 en déroute').waitFor();
+  await bouton(p, 'Quitter la partie').click(); await p.getByText('Manche 2 · 32 unités · 1 en déroute', { exact: false }).waitFor();
   await bouton(p, /Renommer ou supprimer/).click(); await bouton(p, 'Renommer', true).click(); await p.locator('#nom').fill('<b>Tata</b>'); await p.locator('.dialogue [type=submit]').click(); await v('12-parties');
   await bouton(p, 'Accueil').click(); await bouton(p, 'Reprendre <b>Tata</b>').click(); await p.getByText('Manche 2', { exact: true }).waitFor();
-  await p.goto(base + '#parties'); await bouton(p, /Renommer ou supprimer/).click(); await bouton(p, 'Supprimer', true).click(); await bouton(p, 'Supprimer', true).click(); await p.getByText('Aucune partie sauvegardée.').waitFor(); await p.reload(); await p.getByText('Aucune partie sauvegardée.').waitFor();
+  await p.goto(base + '#parties'); await bouton(p, /Renommer ou supprimer/).click(); await bouton(p, 'Supprimer', true).click(); await bouton(p, 'Supprimer', true).click(); await p.getByText('Aucune partie en cours.').waitFor(); await p.reload(); await p.getByText('Aucune partie en cours.').waitFor();
 });
 
 test('ordinateur : liste et fiche côte à côte, grande armée', async () => {
@@ -83,6 +83,41 @@ test('hors connexion après la première ouverture', async () => {
   await p.context().setOffline(true); await p.reload(); await p.getByText('Manche 1', { exact: true }).waitFor(); await creer(p, 'Maida', 'France', 'Sans réseau'); assert.equal(await p.locator('button.unite').count(), 14);
 });
 
+
+for (const w of [360, 390, 1280]) test(`chronomètre, fin de partie et bilans, ${w} px`, async () => {
+  const p = await ouvrir({ w, h: 800 }), v = (n) => p.verifier(`fin-${w}-${n}`), voir = (t, exact) => p.getByText(t, { exact }).first().waitFor(); await creer(p, 'Teugn-Hausen', 'Autriche', 'Camille au camp');
+  await voir('Le temps n’est pas lancé'); assert.ok(await bouton(p, 'Rien à annuler').isDisabled()); await v('01-pret');
+  await bouton(p, 'Démarrer', true).click(); await voir('1 s', true); assert.equal(await p.getByText('Partie prête').count(), 0); await v('02-marche');
+  const vieillir = (min) => p.evaluate((m) => { const k = Object.keys(localStorage).find((x) => x.includes('partie.') && !JSON.parse(localStorage[x]).arc), g = JSON.parse(localStorage[k]); g.chrono.on -= m * 60000; g.modifie -= m * 60000; localStorage[k] = JSON.stringify(g); }, min).then(() => p.reload());
+  await vieillir(17); await voir('17 min', true); await vieillir(60); await voir('Tu jouais toujours ?'); await v('03-oubli'); await bouton(p, 'Ne pas compter, rester à').click(); await bouton(p, /^Temps de jeu 0 s|^Temps de jeu 1 s/).waitFor();
+  await vieillir(42); await bouton(p, /^Temps de jeu 42/).click(); await voir('Le temps est arrêté à 42\u00a0min'); await v('04-pause'); await bouton(p, 'Reprendre', true).click();
+  const statut = async (n, st) => { await p.locator('button.unite').nth(n).click(); await bouton(p, st, true).click(); if (w < 1000) await bouton(p, 'Retour au suivi').click(); };
+  await statut(0, 'Déroute'); await statut(1, 'Éliminée'); await bouton(p, 'Manche suivante').click(); await statut(0, 'Au combat'); await statut(3, 'Déroute'); await bouton(p, 'Manche suivante').click(); await v('05-pied');
+  await bouton(p, 'Phase de tir').click(); assert.equal(await bouton(p, 'Terminer').count(), 0); await bouton(p, 'Finir le tir').click();
+  await bouton(p, 'Terminer').click(); await bouton(p, 'Défaite').click(); await p.locator('#note-partie').fill('Une note <i>simple</i>'); await v('06-terminer');
+  await bouton(p, 'Corriger').click(); await bouton(p, 'Heures : ajouter 1').click(); await bouton(p, 'Minutes : retirer 1').click(); await v('07-temps'); await bouton(p, 'Enregistrer').click(); await voir('1\u00a0h\u00a041', true);
+  assert.equal(await p.locator('#note-partie').inputValue(), 'Une note <i>simple</i>'); await bouton(p, 'Terminer et archiver').click();
+  await voir('Une note <i>simple</i>'); await voir('2, dont 1 ralliée'); await v('08-bilan'); await p.locator('.defile').evaluate((e) => { e.scrollTop = 520; }); await p.screenshot({ path: `${captures}fin-${w}-08b.png` });
+  await bouton(p, 'Revoir les unités').click(); await voir('Éliminée, manche 1'); await v('09-unites'); await bouton(p, 'Retour au bilan').click();
+  await bouton(p, 'Réunir les bilans').click(); await p.locator('#joueur').fill('Camille'); await v('10-echange');
+  if (w < 1000) { // téléphone : le menu de partage reçoit le fichier
+    await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async (x) => { globalThis.__part = x.files[0].name + ' ' + (await x.files[0].text()).includes('COH1.'); }; });
+    await bouton(p, 'Partager mon bilan').click(); await p.waitForFunction(() => globalThis.__part); assert.equal(await p.evaluate(() => __part), 'Teugn-Hausen Autriche Camille.txt true'); await p.evaluate(() => { navigator.canShare = () => false; });
+  }
+  const recu = p.waitForEvent('download'); await bouton(p, /^(Enregistrer|Partager) mon bilan/).click(); const f = await recu; assert.equal(f.suggestedFilename(), 'Teugn-Hausen Autriche Camille.txt'); const fichier = `${captures}${w}-bilan.txt`; await f.saveAs(fichier); await voir('Fichier enregistré'); await v('11-fichier'); await bouton(p, 'Compris').click();
+  await p.locator('#fichier').setInputFiles(fichier); await voir('C’est ton propre bilan');
+  // L'autre camp, dans une autre partie.
+  await p.goto(base + '#batailles'); await bouton(p, 'Teugn-Hausen').click(); await p.locator('.nation', { hasText: 'France' }).click(); await p.getByRole('checkbox').first().click(); await bouton(p, 'Créer le suivi').click();
+  assert.equal(await p.locator('#pseudo').inputValue(), 'Camille'); await p.locator('#pseudo').fill('Alex'); await p.locator('#nom').fill('Ma partie'); await v('11b-pseudo'); await bouton(p, 'Commencer').click(); await bouton(p, 'Manche suivante').click(); await bouton(p, 'Manche suivante').click(); await bouton(p, 'Terminer').click(); await bouton(p, 'Victoire').click(); await bouton(p, 'Terminer et archiver').click();
+  await bouton(p, 'Réunir les bilans').click(); assert.equal(await p.locator('#joueur').inputValue(), 'Alex'); await p.locator('#fichier').setInputFiles(fichier); await voir('Résultats compatibles'); await v('12-recu'); await bouton(p, 'Ajouter à ma partie').click();
+  await voir('Victoire française'); await voir('Alex (toi)'); await v('13-commun'); await p.locator('.defile').evaluate((e) => { e.scrollTop = 500; }); await p.screenshot({ path: `${captures}fin-${w}-13b.png` });
+  await bouton(p, 'Ajouter un joueur').click(); await bouton(p, 'Coller un code').click(); await p.locator('#code').fill('COH1.abc'); await v('14-code'); await bouton(p, 'Lire le code').click(); await voir('Ce bilan est illisible'); await v('15-refus');
+  await p.goto(base + '#archives'); await voir('2 parties : 1 victoire, 1 défaite.'); await v('16-archives');
+  await bouton(p, /^Ma partie/).click(); await bouton(p, 'Voir le bilan commun').click(); await bouton(p, 'Retirer Camille').click(); await bouton(p, 'Réunir les bilans').waitFor();
+  await bouton(p, 'Reprendre', true).click(); await bouton(p, 'Manche suivante').waitFor(); await bouton(p, 'Terminer').click(); assert.equal(await bouton(p, 'Victoire').getAttribute('aria-pressed'), 'true'); await bouton(p, 'Terminer et archiver').click();
+  await bouton(p, 'Supprimer', true).click(); await voir('Supprimer cette partie et son bilan ?'); await bouton(p, 'Supprimer', true).click(); await voir('1 partie : 1 défaite.');
+});
+
 // Compte Claude imité : même contrat que la capacité db (documents, instantanés, une écriture à la fois).
 const compte = `{
   const D = globalThis.__docs = JSON.parse(localStorage.getItem('faux-compte') || '{}'), ecoutes = [];
@@ -99,5 +134,5 @@ test('parties gardées dans le compte, reprises sur un autre appareil', async ()
   await p.evaluate(() => { const [id, d] = Object.entries(__docs)[0], x = JSON.parse(d.partie); x.manche = 7; x.modifie += 1000; __pousser(id, { modifie: x.modifie, partie: JSON.stringify(x) }); });
   await p.getByText('Manche 7', { exact: true }).waitFor();
   await p.goto(base + '#parties'); await bouton(p, /Renommer ou supprimer/).click(); await bouton(p, 'Supprimer', true).click(); await bouton(p, 'Supprimer', true).click();
-  await p.waitForFunction(() => Object.values(__docs)[0].supprimee); await p.reload(); await p.getByText('Aucune partie sauvegardée.').waitFor();
+  await p.waitForFunction(() => Object.values(__docs)[0].supprimee); await p.reload(); await p.getByText('Aucune partie en cours.').waitFor();
 });

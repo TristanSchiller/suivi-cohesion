@@ -5,6 +5,8 @@ export const nb = (n, un, des) => `${n} ${n > 1 ? des : un}`;
 /** Points : valeurs exactes additionnées, arrondies à l'affichage seulement. */
 export const pts = (n) => String(Math.round(n)).replace(/(\d)(?=\d{3}$)/, '$1\u00a0');
 export const pts1 = (n) => n.toFixed(1).replace('.', ',');
+export const duree = (ms) => { const m = Math.floor(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)}\u00a0h\u00a0${String(m % 60).padStart(2, '0')}` : m ? `${m}\u00a0min` : `${Math.floor(ms / 1000)}\u00a0s`; };
+export const jour = (t) => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
 const svg = (d, t, e, l) => `<svg class="trace" aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="${e}"${l || ''}><path d="${d}"/></svg>`;
 export const ICO = {
   retour: svg('M14 4l-7 7 7 7', 22, 2.2), suite: svg('M8 4l7 7-7 7', 22, 2.2), haut: svg('M4 14l7-7 7 7', 22, 2.2), bas: svg('M4 8l7 7 7-7', 22, 2.2),
@@ -12,5 +14,8 @@ export const ICO = {
   moins: svg('M4 11h14', 22, 2.2), plus: svg('M4 11h14M11 4v14', 22, 2.2), annuler: svg('M8 4L3 9l5 5M3 9h10a5 5 0 0 1 0 10H8', 20, 2.2),
   points: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><circle cx="4" cy="11" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="18" cy="11" r="2"/></svg>',
   coche: svg('M3.5 11.5l5 5 10-11', 17, 4), tiret: svg('M4 11h14', 17, 4),
+  marche: '<svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path d="M1 0l12 7-12 7z" fill="currentColor"/></svg>',
+  pause: '<svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path d="M1 1h4v12H1zM8 1h4v12H8z" fill="currentColor"/></svg>',
+  drapeau: '<svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19V2h12l-3 4.5 3 4.5H3"/></svg>',
   pli: '<svg class="pli" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 2l5 5-5 5"/></svg>',
 };

@@ -13,8 +13,10 @@ Ouvrir `index.html` directement depuis le disque ne marche pas : le navigateur r
 | Pour changer | Fichier |
 | --- | --- |
 | Les effets de la fatigue, les statuts de cohésion, le ralliement, les escadrons (points et Réserve) | `REGLES`, en haut de `app/js/regles.js` |
-| Le déroulement d'une partie (tir, manche, déroute, annulation) | `app/js/partie.js` |
-| Les écrans | `app/js/ecrans.js` et `app/style.css` |
+| Le déroulement d'une partie (tir, manche, déroute, annulation, chronomètre, archives) | `app/js/partie.js` |
+| Les écrans | `app/js/ecrans.js`, `app/js/ecrans-fin.js` (fin de partie et bilans) et `app/style.css` |
+| Les statistiques et le bilan commun | `app/js/stats.js` |
+| Le fichier et le code d'échange de bilans | `app/js/echange.js` |
 | Les gestes et la navigation | `app/js/app.js` |
 | L'enregistrement | `app/js/stockage.js` |
 | Les pions, drapeaux et insignes | `app/js/pions.js` |
@@ -28,6 +30,8 @@ Auerstaedt, Teugn-Hausen (ordre de bataille historique), Maida et Mir. Elles son
 
     node outils/extraire-maquette.mjs chemin/Main.dc.html
 
+Un pion de cavalerie a 3 escadrons au moins. Les hussards n° 4 de Teugn-Hausen, 4 et 2 escadrons dans la maquette, sont partagés en 3 et 3 par ce script.
+
 Pour en ajouter une : créer son fichier dans `app/donnees/` sur le modèle des autres, l'inscrire dans `batailles.json`, puis ajouter le fichier à la liste de `app/sw.js` pour qu'il soit disponible hors connexion.
 
 ## Enregistrement
@@ -37,6 +41,12 @@ Chaque changement est enregistré aussitôt dans le navigateur (`localStorage`).
 ## Mise en ligne
 
 Chaque envoi sur la branche `main` lance les tests de règles, puis met le dossier `app/` en ligne avec GitHub Pages (`.github/workflows/pages.yml`).
+
+Une partie garde aussi ce qui a changé à chaque manche : la courbe et les statistiques en viennent. Pour une partie commencée avant la version 1.1, les manches sont retrouvées dans les changements annulables.
+
+## Échange de bilans
+
+Chaque joueur envoie un petit fichier texte, ou un code, qui contient son bilan sans la partie entière. Rien ne passe par un serveur. Un bilan reçu est vérifié champ par champ avant d'être montré.
 
 ## Installation et hors connexion
 

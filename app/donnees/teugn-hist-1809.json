@@ -1207,16 +1207,16 @@
    "nation": "au"
   },
   "t85": {
-   "nom": "Hussards, 2 esc.",
+   "nom": "Hussards, 3 esc.",
    "niveau": "vétérans",
-   "points": 26.294625,
+   "points": 32.86828125,
    "F": "–",
    "A": "3",
    "M": "4",
    "C": 6,
    "munitions": 2,
    "fatigue": -1,
-   "reserve": 0,
+   "reserve": -1,
    "mouvements": [
     {
      "nom": "Colonne (trot)",
@@ -1230,7 +1230,7 @@
    ],
    "charge": "20",
    "formations": "Ligne A 4 · Flanqueurs (2 PC)",
-   "regles": "Flanqueurs",
+   "regles": "Flanqueurs · Réserve –1",
    "icone": "diagonale",
    "lisere": "#e8b923",
    "nation": "au",
@@ -1251,16 +1251,16 @@
    ]
   },
   "t86": {
-   "nom": "Hussards, 2 esc.",
+   "nom": "Hussards, 3 esc.",
    "niveau": "conscrits",
-   "points": 12.52125,
+   "points": 15.0255,
    "F": "–",
    "A": "2",
    "M": "1",
    "C": 5,
    "munitions": 2,
    "fatigue": 0,
-   "reserve": 0,
+   "reserve": -1,
    "mouvements": [
     {
      "nom": "Colonne (trot)",
@@ -1274,23 +1274,23 @@
    ],
    "charge": "20",
    "formations": "Ligne A 3 · Flanqueurs (1 PC)",
-   "regles": "Flanqueurs",
+   "regles": "Flanqueurs · Réserve –1",
    "icone": "diagonale",
    "lisere": "#e8b923",
    "nation": "au",
    "cavalerie": true
   },
   "t87": {
-   "nom": "Hussards, 2 esc.",
+   "nom": "Hussards, 3 esc.",
    "niveau": "normal",
-   "points": 23.373,
+   "points": 29.216250000000002,
    "F": "–",
    "A": "3",
    "M": "3",
    "C": 6,
    "munitions": 2,
    "fatigue": -1,
-   "reserve": 0,
+   "reserve": -1,
    "mouvements": [
     {
      "nom": "Colonne (trot)",
@@ -1304,7 +1304,7 @@
    ],
    "charge": "20",
    "formations": "Ligne A 4 · Flanqueurs (1 PC)",
-   "regles": "Flanqueurs",
+   "regles": "Flanqueurs · Réserve –1",
    "icone": "diagonale",
    "lisere": "#e8b923",
    "nation": "au",
@@ -2028,7 +2028,7 @@
           {
            "id": "4Hus·a",
            "nom": "hussards n° 4, 1re moitié",
-           "type": "t49"
+           "type": "t85"
           },
           {
            "id": "4Hus·b",

@@ -5,8 +5,12 @@
 // Ajouter une bataille = ajouter son identifiant dans BATAILLES, puis relancer.
 import { readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { avecEscadrons } from '../app/js/regles.js';
 
 const BATAILLES = ['AUERSTAEDT_1806', 'TEUGN_HIST_1809', 'MAIDA_1806', 'MIR_1812'];
+// Un pion de cavalerie a 3 escadrons au moins. Les hussards n° 4 de Teugn-Hausen, 4 et 2 escadrons
+// dans la maquette, sont donc partagés en 3 et 3 : le régiment garde ses 6 escadrons.
+const PARTAGES = { TEUGN_HIST_1809: [['4Hus·a', '4Hus·b']] };
 const sortie = new URL('../app/donnees/', import.meta.url);
 
 const page = readFileSync(process.argv[2], 'utf8');
@@ -32,6 +36,8 @@ for (const [idCamp, nomCamp, liste] of m.CAMPS) for (const [id, nom, date, , eta
     if (niveaux) types[cle].niveaux = niveaux.map(([n, y]) => ({ nom: n, type: typer(y) }));
     return cle;
   };
+  // Type à 2 escadrons ramené à 3 : on repasse par le type à 4 escadrons, qui vaut le double au barème.
+  const aTrois = (t) => avecEscadrons({ ...t, nom: t.nom.replace(/2 esc\.$/, '4 esc.'), points: t.points * 2 }, 3);
   const chefs = (g) => (g || []).map(([n, grade]) => ({ nom: n, grade }));
   const echelon = (x) => ({ nom: x.n, valeurs: x.s || '', chefs: chefs(x.g) });
   for (const nat of Object.keys(m.OOB[id])) {
@@ -41,9 +47,14 @@ for (const [idCamp, nomCamp, liste] of m.CAMPS) for (const [id, nom, date, , eta
       corps: o.corps.map((c) => ({ ...echelon(c), divisions: c.divs.map((d) => ({ ...echelon(d), brigades: d.b.map((b) => ({ nom: b.n, chefs: chefs(b.g), unites: b.u.map((u) => ({ id: u.id, nom: u.name, ...(u.r ? { regiment: u.r } : {}), type: typer(u.t) })) })) })) })),
       sources: (m.SOURCES[id][nat] || []).map((i) => m.SRC[i]).map(([armee, etatDu, ecart, titre, url, note, commune]) => ({ armee, etatDu, ecart, titre, url, note, ...(commune ? { commune: true } : {}) })),
     };
-    const us = m.flat(id, nat);
+  }
+  const unites = (nat) => camps[nat].corps.flatMap((c) => c.divisions.flatMap((d) => d.brigades.flatMap((b) => b.unites)));
+  for (const [a, b] of PARTAGES[id] || []) { const l = Object.keys(camps).flatMap(unites), petit = l.find((u) => u.id === b); l.find((u) => u.id === a).type = petit.type; }
+  for (const cle of Object.keys(types)) if (/ 2 esc\.$/.test(types[cle].nom)) types[cle] = { ...aTrois(types[cle]), ...(types[cle].niveaux && { niveaux: types[cle].niveaux }) };
+  for (const nat of Object.keys(camps)) {
+    const us = unites(nat);
     if (new Set(us.map((u) => u.id)).size !== us.length) throw new Error(`${id} ${nat} : identifiant en double`);
-    resume[nat] = { unites: us.length, points: m.sumPts(us) };
+    resume[nat] = { unites: us.length, points: us.reduce((n, u) => n + types[u.type].points, 0) };
   }
   writeFileSync(new URL(fichier + '.json', sortie), JSON.stringify({ id: fichier, nom, date, types, camps }, null, 1) + '\n');
   index.push({ id: fichier, nom, date, iso, campagne: nomCamp, etat, camps: resume });

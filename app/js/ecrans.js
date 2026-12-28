@@ -1,10 +1,11 @@
 // Écrans : chaque fonction rend le HTML d'un écran. Les gestes sont décrits par data-a (action) et data-p (paramètre).
-import { esc, nb, pts, pts1, ICO } from './html.js';
+import { esc, nb, pts, pts1, duree, ICO } from './html.js';
 import { NATIONS, DRAPEAUX, pion, general } from './pions.js';
 import { REGLES, FATIGUE_MAX, niveauFatigue, seuilDeroute, statutCohesion, textesFatigue, etiquettes, actions, malus, deplacements, escadronsDe, avecEscadrons } from './regles.js';
-import { unitesDe, parcourir, bornes, bilan, pertesEnAttente, chercher, auSeuil } from './partie.js';
+import { unitesDe, parcourir, bornes, bilan, pertesEnAttente, chercher, auSeuil, tempsDe, tempsMesure, chronoMarche } from './partie.js';
+import { carteArchive, resumeArchives } from './ecrans-fin.js';
 
-const a = (action, p, plus = '') => `data-a="${action}"${p === undefined ? '' : ` data-p="${esc(p)}"`} ${plus}`;
+export const a = (action, p, plus = '') => `data-a="${action}"${p === undefined ? '' : ` data-p="${esc(p)}"`} ${plus}`;
 const rond = (action, p, icone, nom) => `<button class="ico" ${a(action, p)} aria-label="${esc(nom)}">${icone}</button>`;
 /** Identifiant d'un pion, avec ses escadrons pour la cavalerie. */
 const titreUnite = (id, type, classe = '') => { const n = escadronsDe(type); return `<b>${esc(id)}${n ? ` <small class="esq ${classe}">${n}\u00a0esc.</small>` : ''}</b>`; };
@@ -12,29 +13,33 @@ const titreUnite = (id, type, classe = '') => { const n = escadronsDe(type); ret
 const dit = (x) => { const g = x.chefs.map((c) => c.nom).filter((n) => !x.nom.includes(n)); return x.nom + (g.length ? ' ' + g.join(' et ') : ''); };
 const generaux = (x, nat, taille, trait) => x.chefs.map((c) => general(c, nat, taille, trait)).join('');
 
-const tete = ({ titre, sous, retour, nomRetour = 'Retour', carte = '50% 40%', droite = '', avant = '', classe = '' }) => `<header class="tete ${classe}" style="background-position:${carte}"><div class="cartouche">${rond('retour', retour, ICO.retour, nomRetour)}${avant}<div class="titres"><h1>${esc(titre)}</h1><p>${esc(sous)}</p></div>${droite}${rond('aller', 'accueil', ICO.maison, 'Accueil')}</div></header>`;
+export const tete = ({ titre, sous, retour, nomRetour = 'Retour', carte = '50% 40%', droite = '', avant = '', classe = '' }) => `<header class="tete ${classe}" style="background-position:${carte}"><div class="cartouche">${rond('retour', retour, ICO.retour, nomRetour)}${avant}<div class="titres"><h1>${esc(titre)}</h1><p>${esc(sous)}</p></div>${droite}${rond('aller', 'accueil', ICO.maison, 'Accueil')}</div></header>`;
 
 const lignePartie = (p) => {
   const b = bilan(p);
   return `Manche ${p.manche} · ${nb(b.unites, 'unité', 'unités')}${b.deroute ? ` · ${b.deroute} en déroute` : ''}${b.eliminees ? ` · ${nb(b.eliminees, 'éliminée', 'éliminées')}` : ''}`;
 };
 const quoi = (p) => `${p.bataille.nom} · ${NATIONS[p.nation].nom}`;
-const nParties = (n) => n ? nb(n, 'partie sauvegardée', 'parties sauvegardées') : 'Aucune partie sauvegardée';
+const nParties = (l) => { const n = l.filter((p) => p.arc).length; return l.length ? `${l.length - n} en cours${n ? `, ${nb(n, 'archivée', 'archivées')}` : ''}` : 'Aucune partie sauvegardée'; };
 const ouEnregistre = ({ local, compte }) => compte === 'relie' ? 'Parties enregistrées sur cet appareil et dans ton compte Claude.'
   : compte === 'connexion' ? 'Connexion à ton compte Claude…'
   : !local ? '<b class="rouge">Cet appareil refuse l’enregistrement : tes parties seront perdues en fermant la page.</b>'
   : compte === 'erreur' ? 'Parties enregistrées sur cet appareil. Le compte Claude ne répond pas.' : 'Parties enregistrées sur cet appareil.';
 
-export const accueil = ({ derniere, n, stockage }) => `<div class="une"><div class="cartouche-titre"><h1>Cohésion</h1><p>Suivi des unités</p></div></div>
+export const accueil = ({ derniere, liste, stockage }) => `<div class="une"><div class="cartouche-titre"><h1>Cohésion</h1><p>Suivi des unités</p></div></div>
 <main class="defile marges">${derniere ? `<button class="reprendre" ${a('ouvrir', derniere.id)}><b>Reprendre ${esc(derniere.nom)}</b><i>${esc(quoi(derniere))}</i><span>${lignePartie(derniere)}</span></button><hr>` : ''}
 <button class="entree" ${a('aller', 'batailles')}><span><b>Nouvelle partie</b><i>Choisis une bataille</i></span>${ICO.suite}</button>
-<button class="entree" ${a('aller', 'parties')}><span><b>Parties</b><i>${nParties(n)}</i></span>${ICO.suite}</button>
+<button class="entree" ${a('aller', 'parties')}><span><b>Parties</b><i>${nParties(liste)}</i></span>${ICO.suite}</button>
 <p class="petit">${ouEnregistre(stockage)}</p></main>`;
 
-export const parties = ({ liste, gere, stockage }) => `${tete({ titre: 'Parties', sous: nParties(liste.length), retour: 'accueil', carte: '78% 54%' })}
-<main class="defile marges"><button class="principal" ${a('aller', 'batailles')}>Nouvelle partie</button><h2>Parties sauvegardées</h2>
-${liste.map((p) => `<div class="carte"><div class="rang"><button class="ouvre" ${a('ouvrir', p.id)}><b>${esc(p.nom)}</b><i>${esc(quoi(p))}</i><span>${lignePartie(p)}</span></button><button class="ico large" ${a('gerer', p.id)} aria-label="Renommer ou supprimer ${esc(p.nom)}" aria-expanded="${gere?.id === p.id}">${ICO.points}</button></div>${gere?.id !== p.id ? '' : `<div class="gestion">${gere.sur ? `<p><b>Supprimer « ${esc(p.nom)} » ?</b> C’est définitif.</p><div class="deux"><button ${a('gerer', p.id)}>Garder</button><button class="danger" ${a('supprimer', p.id)}>Supprimer</button></div>` : `<div class="deux"><button ${a('renommer', p.id)}>Renommer</button><button class="danger" ${a('confirmer', p.id)}>Supprimer</button></div>`}</div>`}</div>`).join('') || '<p><i>Aucune partie sauvegardée.</i></p>'}
+export const parties = ({ toutes, archives, gere, stockage }) => {
+  const liste = toutes.filter((p) => !!p.arc === archives), onglet = (ici, r, nom) => `<button role="tab" aria-selected="${ici}" ${a('onglet', r)}>${nom}</button>`;
+  return `${tete({ titre: 'Parties', sous: nParties(toutes), retour: 'accueil', carte: '78% 54%' })}
+<div class="onglets" role="tablist">${onglet(!archives, 'parties', 'En cours')}${onglet(archives, 'archives', 'Archivées')}</div>
+<main class="defile marges">${!archives ? `<button class="principal" ${a('aller', 'batailles')}>Nouvelle partie</button>` : liste.length ? `<p>${resumeArchives(liste)}</p>` : ''}
+${liste.map((p) => { const c = archives ? carteArchive(p) : { ligne: lignePartie(p) + (tempsDe(p) ? ` · ${duree(tempsDe(p))}` : '') }; return `<div class="carte"><div class="rang"><button class="ouvre" ${a('ouvrir', p.id)}><span class="entre"><b>${esc(p.nom)}</b>${c.resultat ? `<b class="resultat ${c.classe}">${c.resultat}</b>` : ''}</span><i>${esc(quoi(p))}</i><span>${c.ligne}</span></button><button class="ico large" ${a('gerer', p.id)} aria-label="Renommer ou supprimer ${esc(p.nom)}" aria-expanded="${gere?.id === p.id}">${ICO.points}</button></div>${gere?.id !== p.id ? '' : `<div class="gestion">${gere.sur ? `<p><b>Supprimer « ${esc(p.nom)} » ?</b> C’est définitif.</p><div class="deux"><button ${a('gerer', p.id)}>Garder</button><button class="danger" ${a('supprimer', p.id)}>Supprimer</button></div>` : `<div class="deux"><button ${a('renommer', p.id)}>Renommer</button><button class="danger" ${a('confirmer', p.id)}>Supprimer</button></div>`}</div>`}</div>`; }).join('') || `<p><i>${archives ? 'Aucune partie archivée. Termine une partie pour la retrouver ici.' : 'Aucune partie en cours.'}</i></p>`}
 <p class="petit">${ouEnregistre(stockage)}</p></main>`;
+};
 
 export const batailles = ({ liste }) => `${tete({ titre: 'Quelle bataille ?', sous: 'Nouvelle partie', retour: 'accueil', carte: '97% 20%' })}
 <main class="defile marges">${liste.map((b) => `<button class="entree" ${a('aller', 'nation-' + b.id)}><span><b>${esc(b.nom)}</b><i>${esc(b.date)}</i><span>${Object.keys(b.camps).map((k) => NATIONS[k].nom).join(' contre ')} · ordre de bataille ${esc(b.etat.toLowerCase())}</span></span>${ICO.suite}</button>`).join('')}</main>`;
@@ -105,6 +110,15 @@ const annulation = (p) => p.histo.length ? `<div class="annule"><span>${esc(maju
 const majuscule = (s) => s[0].toUpperCase() + s.slice(1);
 const minuscule = (s) => s.replace(/^(Ni MF|Ne|Pas|Mouvement|Moral|Seuil)/, (m) => m[0].toLowerCase() + m.slice(1));
 
+const pied = (p) => { const h = p.histo.at(-1); return `<footer class="pied-suivi">${p.tir ? '' : `<button ${a('aller', 'fin-' + p.id)}>${ICO.drapeau} Terminer</button>`}<button class="annuler" ${a('annuler')} ${h ? `aria-label="Annuler : ${esc(h.texte)}"` : 'disabled'}><span><b>${h ? 'Annuler' : 'Rien à annuler'}</b>${h ? `<small>${esc(h.texte)}</small>` : ''}</span>${ICO.annuler}</button></footer>`; };
+
+/** Chronomètre : bouton sous le numéro de manche, et bandeau tant que le temps ne court pas. */
+function chrono(p) {
+  const marche = chronoMarche(p), t = tempsDe(p), neuf = !marche && !tempsMesure(p) && !t, dit = neuf ? 'Démarrer' : duree(t);
+  return { bouton: `<button class="chrono ${marche ? '' : neuf ? 'neuf' : 'arret'}" ${a('chrono')} aria-label="${neuf ? 'Démarrer le chronomètre' : marche ? `Temps de jeu ${dit}, mettre en pause` : `En pause à ${dit}, reprendre`}"><b>Manche ${p.manche}${p.tir ? ', tir' : ''}</b><span>${marche ? ICO.pause : ICO.marche}<span ${marche ? 'id="temps"' : ''}>${dit}</span></span></button>`,
+    bande: marche || p.tir || (neuf && p.manche > 1) ? '' : `<div class="bande-temps ${neuf ? 'neuf' : ''}" role="status"><span><b>${neuf ? 'Partie prête' : 'En pause'}</b>${neuf ? 'Le temps n’est pas lancé' : `Le temps est arrêté à ${dit}`}</span><button class="principal" ${a('chrono')}>${ICO.marche} ${neuf ? 'Démarrer' : 'Reprendre'}</button></div>` };
+}
+
 export function suivi({ p, plis, courante }) {
   const N = NATIONS[p.nation], tout = unitesDe(p), grand = tout.length > 60, lignes = [], plusieurs = p.corps.length > 1;
   const pli = (cle, us, x, classe, dessin, style, premier) => {
@@ -125,12 +139,12 @@ export function suivi({ p, plis, courante }) {
       });
     });
   });
-  const pend = pertesEnAttente(p), seuil = auSeuil(p);
+  const pend = pertesEnAttente(p), seuil = auSeuil(p), c = chrono(p);
   return `${tete({ titre: p.bataille.nom, sous: p.nom.includes(N.nom) ? p.nom : `${p.nom} · ${N.nom}`, retour: 'parties', nomRetour: 'Quitter la partie', carte: '97% 20%', droite: rond('aller', 'recherche-' + p.id, ICO.loupe, 'Rechercher une unité') })}
-<div class="manche ${p.tir ? 'tir' : ''}"><b>Manche ${p.manche}${p.tir ? ', tir' : ''}</b>${p.tir ? `<button class="clair" ${a('finirTir')}>Finir le tir${pend ? ` : –${pend} PC` : ''}</button>` : `<span><button class="vert" ${a('tir')}>Phase de tir</button><button ${a('manche')}>Manche suivante</button></span>`}</div>
+<div class="manche ${p.tir ? 'tir' : ''}">${c.bouton}${p.tir ? `<button class="clair" ${a('finirTir')}>Finir le tir${pend ? ` : –${pend} PC` : ''}</button>` : `<span><button class="vert" ${a('tir')}>Phase de tir</button><button ${a('manche')}>Manche suivante</button></span>`}</div>${c.bande}
 ${seuil.length && !p.tir ? `<div class="alerte">${nb(seuil.length, 'unité au seuil de déroute', 'unités au seuil de déroute')}\u00a0: ${seuil.slice(0, 4).map((u) => `<button class="lien" ${a('fiche', u.id)}>${esc(u.id)}</button>`).join(' ')}${seuil.length > 4 ? '…' : ''}</div>` : ''}
 <div class="legende"><span>Carrés : cohésion</span><span>Ronds : munitions</span><span>Traits : fatigue</span></div>
-<main class="defile">${lignes.join('')}</main>${annulation(p)}`;
+<main class="defile">${lignes.join('')}</main>${pied(p)}`;
 }
 
 export function fiche({ p, id, cote }) {
@@ -158,5 +172,7 @@ export const trouvees = ({ p, q }) => {
 export const recherche = ({ p, q }) => `${tete({ titre: 'Rechercher', sous: p.bataille.nom, retour: 'suivi-' + p.id, nomRetour: 'Retour au suivi', carte: '94% 64%' })}
 <label class="saisie"><span>Identifiant du pion</span><input id="q" type="text" value="${esc(q)}" placeholder="Ex. ${esc(unitesDe(p)[0].id)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div id="trouvees">${trouvees({ p, q })}</div>`;
 
-export const dialogue = ({ titre, valeur, bouton }) => `<div class="voile"><form class="dialogue" role="dialog" aria-modal="true" aria-label="${esc(titre)}" data-f="dialogue"><label><b>${esc(titre)}</b><input id="nom" type="text" maxlength="40" value="${esc(valeur)}" autocomplete="off"></label><p id="note"></p><div class="deux"><button type="button" ${a('fermer')}>Annuler</button><button class="principal" type="submit">${esc(bouton)}</button></div></form></div>`;
+export const dialogue = ({ titre, valeur, pseudo, bouton }) => `<div class="voile"><form class="dialogue" role="dialog" aria-modal="true" aria-label="${esc(titre)}" data-f="dialogue"><label><b>${esc(titre)}</b><input id="nom" type="text" maxlength="40" value="${esc(valeur)}" autocomplete="off"></label>${pseudo === undefined ? '' : `<label class="pseudo"><b>Ton pseudo</b><input id="pseudo" type="text" maxlength="30" placeholder="Facultatif" value="${esc(pseudo)}" autocomplete="off"></label>`}<p id="note"></p><div class="deux"><button type="button" ${a('fermer')}>Annuler</button><button class="principal" type="submit">${esc(bouton)}</button></div></form></div>`;
+/** Panneau : texte et boutons, plus une zone de texte pour un code. boutons : [texte, action, paramètre]. */
+export const feuille = ({ titre, texte, code, saisie, erreur, boutons }) => `<div class="voile"><section class="dialogue" role="dialog" aria-modal="true" aria-label="${esc(titre)}"><h2>${esc(titre)}</h2><p>${esc(texte)}</p>${code || saisie ? `<textarea id="code" rows="5" aria-label="Code" autocomplete="off" autocapitalize="off" spellcheck="false" ${code ? 'readonly' : 'placeholder="COH1…"'}>${esc(code || '')}</textarea>` : ''}${erreur ? `<p class="rouge" role="alert">${esc(erreur)}</p>` : ''}<div class="empiles">${boutons.map(([t, action, p], i) => `<button class="${i ? '' : 'principal'}" ${a(action, p)}>${esc(t)}</button>`).join('')}</div></section></div>`;
 export const message = (t, bouton) => `${tete({ titre: 'Cohésion', sous: 'Suivi des unités', retour: 'accueil' })}<main class="defile marges"><p>${esc(t)}</p>${bouton || ''}</main>`;

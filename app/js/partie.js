@@ -7,7 +7,7 @@ export const etatNeuf = (type) => ({ pc: type.C, res: Math.max(0, type.reserve),
 export const parcourir = (corps) => corps.flatMap((c, ic) => c.divisions.flatMap((d, id) => d.brigades.flatMap((b, ib) => b.unites.map((u) => ({ ...u, corps: c, division: d, brigade: b, cle: `${ic}/${id}/${ib}` })))));
 
 /** La partie garde sa propre copie des unités : une correction des données ne casse pas une partie en cours. */
-export function creerPartie({ id, nom, bataille, nation, corps, types, coches, niveaux = {}, escadrons = {}, date = Date.now() }) {
+export function creerPartie({ id, nom, joueur = '', bataille, nation, corps, types, coches, niveaux = {}, escadrons = {}, date = Date.now() }) {
   const gardes = {}, unites = {};
   const garder = (l, cle, f) => l.map(f).filter((x) => x[cle].length);
   const ordre = garder(corps, 'divisions', (c) => ({ ...c, divisions: garder(c.divisions, 'brigades', (d) => ({ ...d, brigades: garder(d.brigades, 'unites', (b) => ({ ...b, unites: b.unites.filter((u) => coches[u.id]).map((u) => ({ ...u, type: (niveaux[u.id] || u.type) + (escadrons[u.id] ? `-${escadrons[u.id]}esc` : '') })) })) })) }));
@@ -15,7 +15,7 @@ export function creerPartie({ id, nom, bataille, nation, corps, types, coches, n
     const { niveaux: _, ...type } = avecEscadrons(types[u.type.split('-')[0]], escadrons[u.id]);
     gardes[u.type] = type; unites[u.id] = etatNeuf(type);
   }
-  return { v: 1, id, nom, bataille: { id: bataille.id, nom: bataille.nom, date: bataille.date }, nation, corps: ordre, types: gardes, unites, manche: 1, tir: false, histo: [], modifie: date };
+  return { v: 1, id, nom, joueur, bataille: { id: bataille.id, nom: bataille.nom, date: bataille.date }, nation, corps: ordre, types: gardes, unites, manche: 1, tir: false, histo: [], tours: [], modifie: date };
 }
 
 const INDEX = new WeakMap();
@@ -30,6 +30,7 @@ const dater = (p) => ({ ...p, modifie: Math.max(Date.now(), p.modifie + 1) });
 
 /** Applique un changement { unites, manche, tir } et garde l'état d'avant dans l'historique. */
 export function changer(p, texte, { unites = {}, ...reste }) {
+  p = avecTours(p);
   const avant = { texte };
   if (Object.keys(unites).length) avant.unites = Object.fromEntries(Object.keys(unites).map((i) => [i, p.unites[i]]));
   for (const k of Object.keys(reste)) avant[k] = p[k];
@@ -39,10 +40,12 @@ export function changer(p, texte, { unites = {}, ...reste }) {
 export function annuler(p) {
   if (!p.histo.length) return p;
   const { texte, unites = {}, ...reste } = p.histo.at(-1);
-  return dater({ ...p, ...reste, unites: { ...p.unites, ...unites }, histo: p.histo.slice(0, -1) });
+  const q = avecTours(p);
+  return dater({ ...q, ...reste, tours: 'manche' in reste ? q.tours.slice(0, reste.manche - 1) : q.tours, unites: { ...p.unites, ...unites }, histo: p.histo.slice(0, -1) });
 }
 
 export const renommer = (p, nom) => dater({ ...p, nom });
+export const nommerJoueur = (p, joueur) => dater({ ...p, joueur });
 
 const unite = (p, id, texte, etat) => changer(p, `${id}, ${texte}`, { unites: { [id]: { ...p.unites[id], ...etat } } });
 const total = (x) => x.pc + x.res;
@@ -91,7 +94,65 @@ export function finirTir(p) {
 }
 /** Unités au combat arrivées à leur seuil de déroute. */
 export const auSeuil = (p) => unitesDe(p).filter((u) => p.unites[u.id].st === 'ok' && p.unites[u.id].pc <= seuilDeroute(u.type));
-export const mancheSuivante = (p) => p.tir ? p : changer(p, `manche ${p.manche} → ${p.manche + 1}`, { manche: p.manche + 1 });
+export function mancheSuivante(p) {
+  if (p.tir) return p;
+  const q = changer(p, `manche ${p.manche} → ${p.manche + 1}`, { manche: p.manche + 1 });
+  return { ...q, tours: [...q.tours, { ...ecart(q.tours, debutDe(q), q.unites), ms: tempsMesure(q) }] };
+}
+
+// Mémoire des manches ---------------------------------------------------------
+// tours[k] : ce qui a changé pendant la manche k + 1, { u: { unité: [PC et réserve, statut] }, ms: temps mesuré à la fin de la manche }.
+// { x: 1 } : manche dont on ne sait rien, dans une partie commencée avant que l'application garde cette mémoire.
+export const debutDe = (p) => Object.fromEntries(unitesDe(p).map((u) => [u.id, [u.type.C + Math.max(0, u.type.reserve), 'ok']]));
+const rejouer = (tours, debut) => tours.reduce((e, t) => ({ ...e, ...(t.u || {}) }), debut);
+function ecart(tours, debut, unites) {
+  const e = rejouer(tours, debut), u = {};
+  for (const [i, x] of Object.entries(unites)) if (e[i][0] !== total(x) || e[i][1] !== x.st) u[i] = [total(x), x.st];
+  return { u };
+}
+/** Retrouve, à partir des actions annulables, les manches d'une partie commencée avant cette mémoire. */
+export function avecTours(p) {
+  if (p.tours) return p;
+  const fins = {}; let u = p.unites;
+  for (const h of [...p.histo].reverse()) { if ('manche' in h) fins[h.manche] = u; if (h.unites) u = { ...u, ...h.unites }; }
+  const debut = debutDe(p), tours = [];
+  for (let m = 1; m < p.manche; m++) tours.push(fins[m] ? ecart(tours, debut, fins[m]) : { x: 1 });
+  return { ...p, tours };
+}
+/** État de chaque unité au début (0) puis à la fin de chaque manche ; null quand la manche est inconnue. */
+export function etatsParManche(p) {
+  const { tours } = avecTours(p), l = [debutDe(p)]; let e = l[0];
+  for (const t of tours) { e = { ...e, ...(t.u || {}) }; l.push(t.x ? null : e); }
+  l.push(Object.fromEntries(Object.entries(p.unites).map(([i, x]) => [i, [total(x), x.st]])));
+  return l;
+}
+
+// Chronomètre -------------------------------------------------------------------
+// chrono : { ms : temps déjà compté, on : heure du dernier départ, 0 en pause }. correction : temps ajouté ou retiré par le joueur.
+export const OUBLI = 60 * 60000;
+export const tempsMesure = (p, t = Date.now()) => p.chrono ? p.chrono.ms + (p.chrono.on ? Math.max(0, t - p.chrono.on) : 0) : 0;
+export const tempsDe = (p, t) => Math.max(0, tempsMesure(p, t) + (p.correction || 0));
+export const chronoMarche = (p) => !!p.chrono?.on;
+export function basculerChrono(p, t = Date.now()) { return dater({ ...p, chrono: { ms: tempsMesure(p, t), on: chronoMarche(p) ? 0 : t } }); }
+/** Temps écoulé sans aucune action, chronomètre en marche. */
+export const inactivite = (p, t = Date.now()) => chronoMarche(p) ? Math.max(0, t - Math.max(p.modifie, p.chrono.on)) : 0;
+/** Retour après un oubli : garde ou retire le temps sans action. */
+export function trancherOubli(p, garder, t = Date.now()) {
+  return dater(garder ? p : { ...p, chrono: { ms: Math.max(0, tempsMesure(p, t) - inactivite(p, t)), on: t } });
+}
+export const corrigerTemps = (p, ms) => dater({ ...p, correction: ms - tempsMesure(p) });
+
+// Fin de partie -------------------------------------------------------------------
+/** fin : résultat et note en préparation ; arc : la partie archivée { res, note, le }. */
+export const preparerFin = (p, champ) => dater({ ...p, fin: { res: '', note: '', ...p.fin, ...champ } });
+export function archiver(p, t = Date.now()) {
+  const q = avecTours(p), { res = '', note = '' } = p.fin || {};
+  return dater({ ...q, chrono: p.chrono && { ms: tempsMesure(p, t), on: 0 }, arc: { res, note: note.trim(), le: p.fin?.le || t } });
+}
+export function reprendre(p) { const { arc, ...q } = p; return arc ? dater({ ...q, fin: arc }) : p; }
+export const ajouterBilan = (p, b) => dater({ ...p, autres: [...(p.autres || []).filter((x) => x.i !== b.i), b] });
+export const retirerBilan = (p, i) => dater({ ...p, autres: (p.autres || []).filter((x) => x.i !== i) });
+
 
 export function bilan(p) {
   const l = Object.values(p.unites);

@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as M from '../app/js/partie.js';
+import { faits, bilanDe, commun, mancheLaPlusLongue } from '../app/js/stats.js';
+import * as X from '../app/js/echange.js';
 import { escadronsDe, avecEscadrons, actions, etiquettes, deplacements, malus } from '../app/js/regles.js';
 
 const lire = (f) => JSON.parse(readFileSync(new URL(`../app/donnees/${f}.json`, import.meta.url)));
@@ -72,16 +74,17 @@ test('recherche et noms', () => {
 
 test('escadrons : points et Réserve du barème', () => {
   const T = Object.assign({}, ...index.map((b) => lire(b.id).types)), cav = Object.values(T).filter((t) => t.cavalerie);
-  assert.ok(cav.length > 20 && cav.every((t) => escadronsDe(t) >= 2)); assert.equal(escadronsDe(Object.values(T).find((t) => !t.cavalerie)), 0);
+  assert.ok(cav.length > 20 && cav.every((t) => escadronsDe(t) >= 3)); assert.equal(escadronsDe(Object.values(T).find((t) => !t.cavalerie)), 0);
   const q = (t) => 2 + +t.A + +t.M + (t.C - 6) / 2, compte = [0, 1, 2, 3, 4, 4], res = [0, 0, 0, -1, 0, 1];
-  for (const t of cav) for (const n of [1, 2, 3, 4, 5]) { // formule de Bareme_points_unites.md
+  for (const t of cav) for (const n of [3, 4, 5]) { // formule de Bareme_points_unites.md
     const x = avecEscadrons(t, n), attendu = q(t) * compte[n] * 1.5 * (t.C + res[n]) / t.C * (1 - 0.05 * t.fatigue) * 0.9275;
     assert.ok(Math.abs(x.points - attendu) < 1e-3, `${t.nom} ${t.niveau} ${n} : ${x.points} ${attendu}`); assert.equal(x.reserve, res[n]); assert.equal(escadronsDe(x), n);
     assert.equal(/Réserve/.test(x.regles), res[n] !== 0);
   }
   const existants = (a, b) => assert.ok(Math.abs(avecEscadrons(T[a], escadronsDe(T[b])).points - T[b].points) < 1e-3);
   existants('t5', 't131'); existants('t131', 't5'); existants('t49', 't85');
-  assert.equal(avecEscadrons(cav[0], 6), cav[0]);
+  for (const n of [1, 2, 6]) assert.equal(avecEscadrons(cav[0], n), cav[0], 'de 3 à 5 escadrons seulement');
+  const au = M.unitesDe(partie(teugn, 'au')).par; assert.equal(escadronsDe(au['4Hus·a'].type) + escadronsDe(au['4Hus·b'].type), 6);
 });
 test('une partie garde les escadrons choisis, pion par pion', () => {
   const d = lire('auerstaedt-1806'), coches = { 'Wur·a': true, 'Wur·b': true };
@@ -89,4 +92,52 @@ test('une partie garde les escadrons choisis, pion par pion', () => {
   assert.equal(escadronsDe(l['Wur·a'].type), 3); assert.equal(escadronsDe(l['Wur·b'].type), 5);
   assert.equal(p.unites['Wur·a'].res, 0); assert.equal(p.unites['Wur·b'].res, 1);
   assert.equal(etiquettes({ ...p.unites['Wur·a'], pc: 1 }, l['Wur·a'].type)[0], 'Seuil de déroute');
+});
+
+// Partie de référence : 3 manches, une déroute ralliée, une déroute, une unité éliminée.
+const jouee = () => {
+  let p = M.basculerChrono(partie(), 1000); const min = 60000;
+  const manche = (q, t) => { const x = M.mancheSuivante(q); x.tours.at(-1).ms = t; return x; };
+  p = fois(p, 2, (x) => M.compter(x, '3L·1', 'cohesion', -1)); p = M.changerStatut(p, '10Lé·2', 'rout'); p = manche(p, 10 * min);
+  p = M.changerStatut(p, '10Lé·2', 'ok'); p = M.changerStatut(p, '3L·2', 'rout'); p = M.compter(p, '3L·1', 'munitions', -1); p = manche(p, 35 * min);
+  p = M.changerStatut(p, '57L·1', 'out');
+  return { ...p, chrono: { ms: 50 * min, on: 0 } };
+};
+test('statistiques : courbe, pertes, déroutes et temps', () => {
+  const p = jouee(), f = faits(p), d = M.unitesDe(p).par, c = (id) => d[id].type.C + Math.max(0, d[id].type.reserve), t = f.serie[0];
+  assert.deepEqual(f.serie, [t, t - 2 - c('10Lé·2'), t - 2 - c('3L·2'), t - 2 - c('3L·2') - c('57L·1')]);
+  assert.deepEqual(f.hors.map((h) => [h.id, h.st, h.manche, h.tard]).sort(), [['3L·2', 'rout', 2, false], ['57L·1', 'out', 3, false]]);
+  assert.deepEqual([f.deroutes, f.rallies, f.perdues, f.intactes, f.munitions, f.dure, f.inconnues], [2, 1, 1, 33 - 4, 1, 1, 0]);
+  assert.deepEqual(f.rythme.map((x) => x / 60000), [10, 25, 15]); assert.deepEqual(mancheLaPlusLongue(f.rythme), { manche: 2, ms: 25 * 60000 });
+  assert.equal(f.groupes.reduce((n, g) => n + g.perdu, 0), t - f.serie.at(-1)); assert.equal(f.pointsPerdus, Math.round(d['3L·2'].type.points + d['57L·1'].type.points));
+});
+test('partie commencée avant la mise à jour : manches retrouvées, puis complétées', () => {
+  const { tours, chrono, ...vieille } = jouee(); assert.deepEqual(faits(vieille).serie, faits(jouee()).serie); assert.deepEqual(faits(vieille).hors, faits(jouee()).hors); assert.equal(faits(vieille).temps, 0);
+  const suite = M.mancheSuivante(vieille); assert.equal(suite.tours.length, 3); assert.deepEqual(M.annuler(suite).unites, vieille.unites); assert.equal(M.annuler(suite).tours.length, 2);
+  // Historique trop court : les manches oubliées sont dites inconnues, pas inventées.
+  const courte = { ...vieille, histo: vieille.histo.slice(-1) }, f = faits(courte); assert.equal(f.inconnues, 2); assert.deepEqual(f.serie.slice(1, 3), [null, null]); assert.ok(f.hors.every((h) => h.manche === 3 && h.tard));
+});
+test('chronomètre : départ, pause, oubli, correction', () => {
+  const p0 = partie(), min = 60000; assert.equal(p0.chrono, undefined, 'rien ne démarre à la création'); assert.equal(M.tempsDe(p0), 0);
+  let p = { ...M.basculerChrono(p0, 1000), modifie: 1000 }; assert.equal(M.tempsDe(p, 1000 + 5 * min), 5 * min); assert.equal(M.inactivite(p, 1000 + 59 * min), 59 * min);
+  const non = M.trancherOubli(p, false, 1000 + 90 * min); assert.equal(M.tempsDe(non, 1000 + 91 * min), min); assert.equal(M.tempsDe(M.trancherOubli(p, true), 1000 + 90 * min), 90 * min);
+  p = M.basculerChrono(p, 1000 + 20 * min); assert.equal(M.tempsDe(p, 1000 + 400 * min), 20 * min); assert.equal(M.inactivite(p, 1000 + 400 * min), 0);
+  p = M.corrigerTemps(p, 90 * min); assert.equal(M.tempsDe(p), 90 * min); assert.equal(M.tempsMesure(p), 20 * min);
+  const f = M.archiver(M.preparerFin(p, { res: 'V', note: ' ok ' })); assert.deepEqual([f.arc.res, f.arc.note], ['V', 'ok']);
+  const r = M.reprendre(f); assert.equal(r.arc, undefined); assert.equal(M.archiver(r).arc.le, f.arc.le); assert.equal(M.archiver(r).arc.note, 'ok');
+});
+test('échange : fichier, code coupé, contenus refusés', async () => {
+  const p = M.archiver(M.preparerFin(jouee(), { res: 'V' })), autre = { ...M.archiver(M.preparerFin(partie(teugn, 'au'), { res: 'D' })), id: 'p2' }, b = bilanDe(autre, 'Camille'), code = await X.coder(b);
+  assert.ok((await X.coder(bilanDe(p, 'Moi'))).length < 700); assert.deepEqual(await X.decoder(X.texteFichier(b, code)), b); assert.deepEqual(await X.decoder('Voici\n' + code.replace(/(.{40})/g, '$1\n ')), b);
+  assert.equal(X.nomFichier(b), 'Teugn-Hausen Autriche Camille.txt'); assert.equal(X.nomFichier({ ...b, j: '../a<b>' }), 'Teugn-Hausen Autriche ab.txt');
+  for (const x of ['', 'bonjour', code.slice(0, 60), 'COH1.AAAA', 'COH0.' + btoa(JSON.stringify({ ...b, n: 'constructor' }))]) assert.equal(await X.decoder(x), null);
+  for (const x of [{ s: [1] }, { s: ['<b>', 1] }, { h: { 1: [{}] } }, { m: 1e9 }, { j: 'x'.repeat(31) }, { r: 'Z' }, { t: null }, { n: '__proto__' }]) assert.equal(X.verifier({ ...b, ...x }), null, JSON.stringify(x).slice(0, 40));
+  assert.equal(X.refus(p, b), ''); assert.equal(X.refus(p, { ...b, b: 'mir-1812' }), 'bataille'); assert.equal(X.refus(p, bilanDe(p, '')), 'mien'); assert.equal(X.refus(p, null), 'illisible');
+  assert.deepEqual(X.verifications(p, b).map((v) => v.ok), [true, false, true]); assert.equal(X.verifications(p, { ...b, r: 'V' })[2].ok, false);
+});
+test('bilan commun : camps réunis, alliés additionnés', () => {
+  const p = M.archiver(M.preparerFin(jouee(), { res: 'D' })), a = bilanDe(p, ''), b = bilanDe({ ...M.archiver(partie(teugn, 'au')), id: 'x' }, 'B'), c = commun([a, b, { ...a, i: 'y', j: 'C' }]);
+  assert.deepEqual(c.camps.map((k) => [k.nation, k.joueurs.length]), [['fr', 2], ['au', 1]]); assert.equal(c.gagnant, 'au'); assert.equal(c.camps[0].unites, 66); assert.equal(c.camps[0].pct, faits(p).pct); assert.equal(c.camps[0].nbHors, 4);
+  assert.deepEqual(c.camps[1].serie, [100, 100, 100, 100], 'un joueur arrêté plus tôt garde son dernier état');
+  assert.equal(M.retirerBilan(M.ajouterBilan(M.ajouterBilan(p, b), b), 'x').autres.length, 0);
 });

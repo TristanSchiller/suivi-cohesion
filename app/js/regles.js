@@ -25,9 +25,8 @@ export const REGLES = {
   ralliement: 0.5, // une unité sous cette part de sa cohésion peut tenter un ralliement
   // Cavalerie, selon le nombre d'escadrons du pion. compte : escadrons payés au barème ;
   // reserve : PC de réserve (+) ou seuil de déroute avancé (-).
+  // Seuls les nombres listés ici existent : un pion a 3 escadrons au moins, 5 au plus.
   escadrons: {
-    1: { compte: 1, reserve: 0 },
-    2: { compte: 2, reserve: 0 },
     3: { compte: 3, reserve: -1 },
     4: { compte: 4, reserve: 0 },
     5: { compte: 4, reserve: 1 },
