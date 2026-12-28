@@ -1,8 +1,16 @@
 // Statistiques d'une partie, calculées depuis l'état des unités à la fin de chaque manche, et bilan commun de plusieurs joueurs.
 import { unitesDe, etatsParManche, avecTours, tempsDe, tempsMesure } from './partie.js';
 
+/** Somme d'une liste de nombres. */
 const somme = (l) => l.reduce((a, b) => a + b, 0);
 
+/**
+ * Toutes les statistiques d'une partie. Dans etats, une unité vaut [PC et réserve, statut].
+ * serie : cohésion totale au début puis à la fin de chaque manche, null si inconnue ; dure, perte : manche la plus dure et PC perdus ;
+ * hors : unités hors de combat à la fin ; deroutes, rallies : nombre de passages en déroute et de ralliements ; perdues : éliminées ;
+ * intactes : ni PC perdu, ni sortie du combat ; inconnues : manches dont on ne sait rien ; pct : cohésion conservée ;
+ * groupes : pertes par corps, ou par division s'il n'y a qu'un corps (corps : false) ; temps, rythme : en millisecondes, au total et par manche.
+ */
 export function faits(p) {
   const us = unitesDe(p), E = etatsParManche(p), debut = E[0], fin = E.at(-1);
   const serie = E.map((e) => e && somme(Object.values(e).map((x) => x[0])));
@@ -41,11 +49,19 @@ export function faits(p) {
 function rythme(p) {
   const { tours } = avecTours(p), t = tours.map((x) => x.ms);
   if (!tempsMesure(p) || !tours.length || t.some((x) => x === undefined)) return [];
+  // ms est le temps total à la fin d'une manche : la durée d'une manche est l'écart avec la précédente.
   return [...t, tempsMesure(p)].map((x, i) => Math.max(0, x - (i ? t[i - 1] : 0)));
 }
+/** { manche, ms }, ou null si la partie n'a qu'une manche ou qu'aucune n'atteint une minute. */
 export const mancheLaPlusLongue = (l) => { const max = Math.max(0, ...l); return max >= 60000 && l.length > 1 ? { manche: l.indexOf(max) + 1, ms: max } : null; };
 
 /** Bilan à échanger : seulement ce que le bilan commun affiche. */
+/**
+ * Les noms sont courts pour que le code à copier le soit aussi. Tout changement demande une nouvelle version v et un contrôle dans echange.js.
+ * v : version ; i : identifiant de la partie ; b, nom : bataille ; n : nation ; j : pseudo ; r : résultat, V, I, D ou vide ;
+ * m : manches ; t : temps de jeu en ms ; s : cohésion au début puis à chaque manche ; u : unités ; p, pp : points engagés et perdus ;
+ * mu : [munitions tirées, munitions de départ] ; h : { manche : [unités sorties du combat] }.
+ */
 export function bilanDe(p, joueur) {
   const f = faits(p), h = {};
   for (const x of f.hors) (h[x.manche] ||= []).push(x.id);
@@ -63,6 +79,7 @@ export function commun(bilans) {
     const hors = Array.from({ length: manches + 1 }, (_, k) => l.flatMap((b) => b.h[k] || []));
     return { nation: n, joueurs: l, serie, hors, pct: Math.round(serie.at(-1)), unites: S((b) => b.u), points: S((b) => b.p), perdus: S((b) => b.pp), nbHors: somme(hors.map((x) => x.length)), premiere: hors.findIndex((x) => x.length), munitions: S((b) => b.mu[0]), munitions0: S((b) => b.mu[1]) };
   });
+  // Seul le résultat du joueur compte : les autres peuvent l'avoir laissé vide.
   const [moi] = bilans, gagnant = moi.r === 'V' ? moi.n : moi.r === 'D' ? nations.find((n) => n !== moi.n) : '';
   return { manches, camps, gagnant, egalite: moi.r === 'I', temps: moi.t, joueurs: bilans.length };
 }

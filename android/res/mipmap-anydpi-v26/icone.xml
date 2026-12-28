@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Icône d'Android 8 et suivants : tout le dessin est dans le fond, que le téléphone découpe à sa forme. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/icone_fond" />
     <foreground android:drawable="@android:color/transparent" />

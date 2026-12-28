@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 
+// Petit serveur pour app/, un port libre à chaque lancement.
 const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
 const racine = new URL('../app/', import.meta.url), captures = new URL('./captures/', import.meta.url).pathname;
 let serveur, base, nav;
@@ -16,6 +17,7 @@ before(async () => {
 });
 after(async () => { await nav?.close(); serveur?.closeAllConnections(); serveur?.close(); });
 
+/** Nouvelle fenêtre sur l'accueil, à la taille voulue. script : code à exécuter avant la page. */
 async function ouvrir({ w = 390, h = 844, script } = {}) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: w < 700 }), p = await c.newPage(), erreurs = []; p.setDefaultTimeout(8000);
   if (script) await c.addInitScript(script);
@@ -27,6 +29,7 @@ async function ouvrir({ w = 390, h = 844, script } = {}) {
   await p.goto(base); await p.getByText('Nouvelle partie').waitFor(); return p;
 }
 const bouton = (p, n, exact = false) => p.getByRole('button', { name: n, exact });
+/** Crée une partie avec toutes les unités du camp. */
 async function creer(p, bataille, nation, nom) {
   await p.goto(base + '#batailles'); await bouton(p, bataille).click(); await p.locator('.nation', { hasText: nation }).click();
   await p.getByRole('checkbox').first().click(); await bouton(p, 'Créer le suivi').click();
@@ -88,6 +91,7 @@ for (const w of [360, 390, 1280]) test(`chronomètre, fin de partie et bilans, $
   const p = await ouvrir({ w, h: 800 }), v = (n) => p.verifier(`fin-${w}-${n}`), voir = (t, exact) => p.getByText(t, { exact }).first().waitFor(); await creer(p, 'Teugn-Hausen', 'Autriche', 'Camille au camp');
   await voir('Le temps n’est pas lancé'); assert.ok(await bouton(p, 'Rien à annuler').isDisabled()); await v('01-pret');
   await bouton(p, 'Démarrer', true).click(); await voir('1 s', true); assert.equal(await p.getByText('Partie prête').count(), 0); await v('02-marche');
+  // Recule l'heure de départ du chronomètre, pour ne pas attendre.
   const vieillir = (min) => p.evaluate((m) => { const k = Object.keys(localStorage).find((x) => x.includes('partie.') && !JSON.parse(localStorage[x]).arc), g = JSON.parse(localStorage[k]); g.chrono.on -= m * 60000; g.modifie -= m * 60000; localStorage[k] = JSON.stringify(g); }, min).then(() => p.reload());
   await vieillir(17); await voir('17 min', true); await vieillir(60); await voir('Tu jouais toujours ?'); await v('03-oubli'); await bouton(p, 'Ne pas compter, rester à').click(); await bouton(p, /^Temps de jeu 0 s|^Temps de jeu 1 s/).waitFor();
   await vieillir(42); await bouton(p, /^Temps de jeu 42/).click(); await voir('Le temps est arrêté à 42\u00a0min'); await v('04-pause'); await bouton(p, 'Reprendre', true).click();

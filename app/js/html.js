@@ -3,13 +3,19 @@ export const VERSION = '1.1.1';
 const C = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 /** Texte sûr dans du HTML. */
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => C[c]);
+/** Nombre et nom accordé : « 1 unité », « 3 unités ». */
 export const nb = (n, un, des) => `${n} ${n > 1 ? des : un}`;
 /** Points : valeurs exactes additionnées, arrondies à l'affichage seulement. */
 export const pts = (n) => String(Math.round(n)).replace(/(\d)(?=\d{3}$)/, '$1\u00a0');
+/** Points d'un seul pion, à un chiffre après la virgule. */
 export const pts1 = (n) => n.toFixed(1).replace('.', ',');
+/** Durée lisible : « 45 s », « 12 min », « 2 h 05 ». */
 export const duree = (ms) => { const m = Math.floor(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)}\u00a0h\u00a0${String(m % 60).padStart(2, '0')}` : m ? `${m}\u00a0min` : `${Math.floor(ms / 1000)}\u00a0s`; };
+/** « 3 déc. 2026 » */
 export const jour = (t) => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+/** Icône au trait. d : tracé dans un repère 22 × 22 ; t : taille en pixels ; e : épaisseur ; l : attributs en plus. */
 const svg = (d, t, e, l) => `<svg class="trace" aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="${e}"${l || ''}><path d="${d}"/></svg>`;
+// Icônes des boutons ; elles prennent la couleur du texte.
 export const ICO = {
   retour: svg('M14 4l-7 7 7 7', 22, 2.2), suite: svg('M8 4l7 7-7 7', 22, 2.2), haut: svg('M4 14l7-7 7 7', 22, 2.2), bas: svg('M4 8l7 7 7-7', 22, 2.2),
   maison: svg('M2 11L11 3l9 8M5 9v10h4v-6h4v6h4V9', 22, 2), loupe: svg('M15.5 9.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0M14 14l6 6', 22, 2.2),

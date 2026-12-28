@@ -1,10 +1,13 @@
 // Échange de bilans entre joueurs, par fichier ou par code. Le contenu reçu vient d'ailleurs : tout est vérifié avant usage.
 import { NATIONS } from './pions.js';
 
+// Limite en octets, avant et après décompression : un petit fichier compressé peut en cacher un énorme.
 const TAILLE_MAX = 200000;
+// base64 sans + / ni =, que les messageries abîment parfois ; versOctets fait l'inverse.
 const versTexte = (o) => { let s = ''; for (const x of o) s += String.fromCharCode(x); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const versOctets = (t) => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 
+/** Compresse ou décompresse, selon le flux donné ; s'arrête dès que TAILLE_MAX est dépassée. */
 async function passer(octets, flux) {
   const lecteur = new Blob([octets]).stream().pipeThrough(flux).getReader(), l = []; let n = 0;
   for (;;) { const { done, value } = await lecteur.read(); if (done) break; n += value.length; if (n > TAILLE_MAX) { lecteur.cancel().catch(() => {}); throw new Error('trop long'); } l.push(value); }
@@ -16,9 +19,12 @@ export async function coder(bilan) {
   const octets = new TextEncoder().encode(JSON.stringify(bilan));
   return globalThis.CompressionStream ? 'COH1.' + versTexte(await passer(octets, new CompressionStream('deflate'))) : 'COH0.' + versTexte(octets);
 }
+/** Contenu du fichier : quelques lignes pour le joueur, puis le code. */
 export const texteFichier = (bilan, code) => `Bilan de partie, Suivi Cohésion\n${bilan.nom}, ${NATIONS[bilan.n].nom}${bilan.j ? ', ' + bilan.j : ''}\nPour l’ajouter : ouvre ta partie archivée, « Réunir les bilans », puis « Choisir un fichier ».\n\n${code}\n`;
+/** Nom du fichier, sans les caractères refusés par les téléphones et les ordinateurs. */
 export const nomFichier = (bilan) => `${bilan.nom} ${NATIONS[bilan.n].nom}${bilan.j ? ' ' + bilan.j : ''}`.replace(/[^\p{L}\p{N} '’-]/gu, '').trim() + '.txt';
 
+// Contrôles de base : nombre entier positif, texte pas trop long.
 const entier = (x, max = 1e6) => Number.isInteger(x) && x >= 0 && x <= max;
 const texte = (x, max) => typeof x === 'string' && x.length <= max;
 /** Rend un bilan propre, ou null si un champ manque ou sort des limites. */
@@ -35,6 +41,7 @@ export function verifier(d) {
 export async function decoder(contenu) {
   const brut = String(contenu).slice(0, TAILLE_MAX), i = brut.search(/COH[01]\./); if (i < 0) return null;
   const suite = brut.slice(i);
+  // Le code tel quel d'abord, puis sans espaces ni retours à la ligne.
   for (const t of [suite.match(/^COH[01]\.[\w-]+/)?.[0], suite.replace(/\s+/g, '').match(/^COH[01]\.[\w-]+/)?.[0]]) {
     if (!t) continue;
     try {

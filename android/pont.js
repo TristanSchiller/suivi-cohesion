@@ -1,5 +1,6 @@
 // Ajouté à la page dans l'APK seulement : donne à WebView le partage de fichier et la copie, que la page utilise comme dans un navigateur.
 (() => {
+  // AndroidPont est l'objet Pont de Principale.java. Ces fonctions du navigateur sont absentes ou refusées dans WebView.
   const definir = (nom, valeur) => Object.defineProperty(navigator, nom, { value: valeur, configurable: true });
   definir('canShare', () => true);
   definir('share', async ({ files: [f] }) => { if (!AndroidPont.partager(f.name, await f.text())) throw new Error('partage impossible'); });

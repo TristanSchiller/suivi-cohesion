@@ -10,16 +10,20 @@ android=${ANDROID_JAR:-${XDG_CACHE_HOME:-$HOME/.cache}/android-all-$V.jar}
 if [ ! -f "$android" ]; then mkdir -p "$(dirname "$android")"; curl -fsSL -o "$android.tmp" "https://repo1.maven.org/maven2/org/robolectric/android-all/$V/android-all-$V.jar"; mv "$android.tmp" "$android"; fi
 echo "$SOMME  $android" | sha1sum -c --quiet
 
+# Numéro de version pris dans package.json : 1.1.1 donne aussi 10101, le nombre qu'Android compare pour accepter une mise à jour.
 version=$(sed -n 's/.*"version": "\([0-9.]*\)".*/\1/p' "$ici/../package.json"); IFS=. read -r a b c <<< "$version"; code=$((a * 10000 + b * 100 + c))
+# L'application web telle quelle, sans le service worker (tout est déjà dans l'APK) et avec pont.js chargé avant elle.
 mkdir -p "$t/assets" "$t/gen" "$t/classes"
 cp -r "$ici/../app" "$t/assets/app"; rm "$t/assets/app/sw.js"; cp "$ici/pont.js" "$t/assets/app/js/pont.js"
 sed -i 's|<script type="module" src="js/app.js">|<script src="js/pont.js"></script>\n&|' "$t/assets/app/index.html"; grep -q 'js/pont.js' "$t/assets/app/index.html"
 
+# Ressources, puis code Java traduit pour Android, le tout réuni dans l'APK.
 aapt2 compile --dir "$ici/res" -o "$t/res.zip"
 aapt2 link -o "$t/base.apk" -I "$android" --manifest "$ici/AndroidManifest.xml" --java "$t/gen" -A "$t/assets" --version-code "$code" --version-name "$version" "$t/res.zip"
 javac -nowarn --release 8 -encoding UTF-8 -Xlint:-options -classpath "$android" -d "$t/classes" $(find "$ici/src" "$t/gen" -name '*.java')
 dalvik-exchange --dex --min-sdk-version=24 --output="$t/classes.dex" "$t/classes"
 (cd "$t" && zip -q -X base.apk classes.dex)
+# Alignement puis signature, dans cet ordre : modifier l'APK après la signature l'annulerait.
 zipalign -f 4 "$t/base.apk" "$t/aligne.apk"
 mkdir -p "$(dirname "$sortie")"
 apksigner sign --ks "$CLE" --ks-pass "file:$MOT_DE_PASSE" --out "$t/signe.apk" "$t/aligne.apk"

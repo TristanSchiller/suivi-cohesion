@@ -1,14 +1,22 @@
 // État d'une partie. Fonctions pures : chaque changement rend une nouvelle partie, avec de quoi l'annuler.
 import { seuilDeroute, avecEscadrons, FATIGUE_MAX } from './regles.js';
 
+// Nombre d'actions que le joueur peut annuler.
 const HISTORIQUE_MAX = 100;
 
+/**
+ * Unité en début de partie. pc : cohésion ; res : PC de réserve ; mun : munitions, null si elle ne tire pas ; mf : marqueurs de fatigue ;
+ * st : 'ok', 'rout' (déroute) ou 'out' (éliminée) ; pend : PC perdus au tir, appliqués à la fin de la phase.
+ * keep s'ajoute quand l'unité quitte le combat : sa cohésion d'avant, pour l'y ramener.
+ */
 export const etatNeuf = (type) => ({ pc: type.C, res: Math.max(0, type.reserve), mun: type.munitions, mf: 0, st: 'ok', pend: 0 });
+/** Toutes les unités à la suite, chacune avec son corps, sa division, sa brigade et sa place : cle '0/1/2'. */
 export const parcourir = (corps) => corps.flatMap((c, ic) => c.divisions.flatMap((d, id) => d.brigades.flatMap((b, ib) => b.unites.map((u) => ({ ...u, corps: c, division: d, brigade: b, cle: `${ic}/${id}/${ib}` })))));
 
 /** La partie garde sa propre copie des unités : une correction des données ne casse pas une partie en cours. */
 export function creerPartie({ id, nom, joueur = '', bataille, nation, corps, types, coches, niveaux = {}, escadrons = {}, date = Date.now() }) {
   const gardes = {}, unites = {};
+  // garder retire les échelons vides ; un pion au nombre d'escadrons changé reçoit son propre type, « t12-4esc » par exemple.
   const garder = (l, cle, f) => l.map(f).filter((x) => x[cle].length);
   const ordre = garder(corps, 'divisions', (c) => ({ ...c, divisions: garder(c.divisions, 'brigades', (d) => ({ ...d, brigades: garder(d.brigades, 'unites', (b) => ({ ...b, unites: b.unites.filter((u) => coches[u.id]).map((u) => ({ ...u, type: (niveaux[u.id] || u.type) + (escadrons[u.id] ? `-${escadrons[u.id]}esc` : '') })) })) })) }));
   for (const u of parcourir(ordre)) {
@@ -18,6 +26,7 @@ export function creerPartie({ id, nom, joueur = '', bataille, nation, corps, typ
   return { v: 1, id, nom, joueur, bataille: { id: bataille.id, nom: bataille.nom, date: bataille.date }, nation, corps: ordre, types: gardes, unites, manche: 1, tir: false, histo: [], tours: [], modifie: date };
 }
 
+// Clé : l'ordre de bataille lui-même, que les changements ne copient pas. La liste est oubliée avec lui.
 const INDEX = new WeakMap();
 /** Unités dans l'ordre de bataille, avec leur type ; calculé une fois par ordre de bataille. */
 export function unitesDe(p) {
@@ -26,6 +35,7 @@ export function unitesDe(p) {
   return l;
 }
 
+/** Date du changement, toujours plus récente que la précédente : la plus grande date gagne entre deux appareils. */
 const dater = (p) => ({ ...p, modifie: Math.max(Date.now(), p.modifie + 1) });
 
 /** Applique un changement { unites, manche, tir } et garde l'état d'avant dans l'historique. */
@@ -37,6 +47,7 @@ export function changer(p, texte, { unites = {}, ...reste }) {
   return dater({ ...p, ...reste, unites: { ...p.unites, ...unites }, histo: [...p.histo, avant].slice(-HISTORIQUE_MAX) });
 }
 
+/** Défait la dernière action. Une manche annulée sort aussi de la mémoire des manches. */
 export function annuler(p) {
   if (!p.histo.length) return p;
   const { texte, unites = {}, ...reste } = p.histo.at(-1);
@@ -47,7 +58,9 @@ export function annuler(p) {
 export const renommer = (p, nom) => dater({ ...p, nom });
 export const nommerJoueur = (p, joueur) => dater({ ...p, joueur });
 
+/** Change l'état d'une seule unité ; texte décrit l'action dans « Annuler ». */
 const unite = (p, id, texte, etat) => changer(p, `${id}, ${texte}`, { unites: { [id]: { ...p.unites[id], ...etat } } });
+/** Cohésion totale, réserve comprise. */
 const total = (x) => x.pc + x.res;
 
 /** Ce que les boutons − et + peuvent faire. */
@@ -79,7 +92,9 @@ export function changerStatut(p, id, st) {
   return unite(p, id, NOMS[st], st === 'ok' ? { ...(x.keep || {}), st, keep: null } : { st, pc: 0, res: 0, pend: 0, keep: x.keep || garde });
 }
 
+/** Applique les pertes en attente, sur la réserve puis sur les PC. */
 const encaisser = (x) => { const r = Math.min(x.res, x.pend); return { res: x.res - r, pc: Math.max(0, x.pc - (x.pend - r)), pend: 0 }; };
+/** Total des PC perdus depuis le début de la phase de tir. */
 export const pertesEnAttente = (p) => Object.values(p.unites).reduce((n, x) => n + x.pend, 0);
 export const commencerTir = (p) => p.tir ? p : changer(p, 'début de la phase de tir', { tir: true });
 /** Toutes les pertes s'appliquent ensemble, réserve d'abord. */
@@ -88,12 +103,14 @@ export function finirTir(p) {
   const unites = {}, n = pertesEnAttente(p);
   for (const [id, x] of Object.entries(p.unites)) {
     if (x.pend) unites[id] = { ...x, ...encaisser(x) };
+    // Sortie du combat pendant le tir : les pertes touchent la cohésion gardée pour son retour.
     else if (x.keep?.pend) unites[id] = { ...x, keep: encaisser(x.keep) };
   }
   return changer(p, `fin du tir${n ? `, –${n} PC` : ''}`, { unites, tir: false });
 }
 /** Unités au combat arrivées à leur seuil de déroute. */
 export const auSeuil = (p) => unitesDe(p).filter((u) => p.unites[u.id].st === 'ok' && p.unites[u.id].pc <= seuilDeroute(u.type));
+/** Passe à la manche suivante et note ce qui a changé pendant celle qui finit. Sans effet pendant le tir. */
 export function mancheSuivante(p) {
   if (p.tir) return p;
   const q = changer(p, `manche ${p.manche} → ${p.manche + 1}`, { manche: p.manche + 1 });
@@ -103,8 +120,11 @@ export function mancheSuivante(p) {
 // Mémoire des manches ---------------------------------------------------------
 // tours[k] : ce qui a changé pendant la manche k + 1, { u: { unité: [PC et réserve, statut] }, ms: temps mesuré à la fin de la manche }.
 // { x: 1 } : manche dont on ne sait rien, dans une partie commencée avant que l'application garde cette mémoire.
+/** État de départ de chaque unité, au format des tours : [PC et réserve, statut]. */
 export const debutDe = (p) => Object.fromEntries(unitesDe(p).map((u) => [u.id, [u.type.C + Math.max(0, u.type.reserve), 'ok']]));
+/** État des unités après ces manches. */
 const rejouer = (tours, debut) => tours.reduce((e, t) => ({ ...e, ...(t.u || {}) }), debut);
+/** Ce qui a changé depuis la dernière manche notée, seulement pour les unités concernées. */
 function ecart(tours, debut, unites) {
   const e = rejouer(tours, debut), u = {};
   for (const [i, x] of Object.entries(unites)) if (e[i][0] !== total(x) || e[i][1] !== x.st) u[i] = [total(x), x.st];
@@ -129,10 +149,14 @@ export function etatsParManche(p) {
 
 // Chronomètre -------------------------------------------------------------------
 // chrono : { ms : temps déjà compté, on : heure du dernier départ, 0 en pause }. correction : temps ajouté ou retiré par le joueur.
+// Une heure sans aucune action : l'application demande si la partie continuait.
 export const OUBLI = 60 * 60000;
+/** Temps compté par le chronomètre, en millisecondes ; t : heure actuelle. */
 export const tempsMesure = (p, t = Date.now()) => p.chrono ? p.chrono.ms + (p.chrono.on ? Math.max(0, t - p.chrono.on) : 0) : 0;
+/** Temps de jeu affiché : mesure et correction du joueur. */
 export const tempsDe = (p, t) => Math.max(0, tempsMesure(p, t) + (p.correction || 0));
 export const chronoMarche = (p) => !!p.chrono?.on;
+/** Démarre ou met en pause. Pas dans l'historique : « Annuler » ne touche jamais au temps. */
 export function basculerChrono(p, t = Date.now()) { return dater({ ...p, chrono: { ms: tempsMesure(p, t), on: chronoMarche(p) ? 0 : t } }); }
 /** Temps écoulé sans aucune action, chronomètre en marche. */
 export const inactivite = (p, t = Date.now()) => chronoMarche(p) ? Math.max(0, t - Math.max(p.modifie, p.chrono.on)) : 0;
@@ -140,24 +164,31 @@ export const inactivite = (p, t = Date.now()) => chronoMarche(p) ? Math.max(0, t
 export function trancherOubli(p, garder, t = Date.now()) {
   return dater(garder ? p : { ...p, chrono: { ms: Math.max(0, tempsMesure(p, t) - inactivite(p, t)), on: t } });
 }
+/** Fixe le temps de jeu total à ms. La mesure ne change pas, donc les temps par manche non plus. */
 export const corrigerTemps = (p, ms) => dater({ ...p, correction: ms - tempsMesure(p) });
 
 // Fin de partie -------------------------------------------------------------------
 /** fin : résultat et note en préparation ; arc : la partie archivée { res, note, le }. */
 export const preparerFin = (p, champ) => dater({ ...p, fin: { res: '', note: '', ...p.fin, ...champ } });
+/** Archive la partie et arrête le chronomètre. Une partie reprise puis archivée de nouveau garde sa première date. */
 export function archiver(p, t = Date.now()) {
   const q = avecTours(p), { res = '', note = '' } = p.fin || {};
   return dater({ ...q, chrono: p.chrono && { ms: tempsMesure(p, t), on: 0 }, arc: { res, note: note.trim(), le: p.fin?.le || t } });
 }
+/** Remet une partie archivée en cours ; son résultat et sa note restent préparés. */
 export function reprendre(p) { const { arc, ...q } = p; return arc ? dater({ ...q, fin: arc }) : p; }
+/** Ajoute le bilan d'un autre joueur ; un bilan plus récent de la même partie remplace l'ancien. */
 export const ajouterBilan = (p, b) => dater({ ...p, autres: [...(p.autres || []).filter((x) => x.i !== b.i), b] });
+/** Retire le bilan de la partie i. */
 export const retirerBilan = (p, i) => dater({ ...p, autres: (p.autres || []).filter((x) => x.i !== i) });
 
 
+/** Compte des unités, pour les listes de parties. Les statistiques complètes sont dans stats.js. */
 export function bilan(p) {
   const l = Object.values(p.unites);
   return { unites: l.length, deroute: l.filter((x) => x.st === 'rout').length, eliminees: l.filter((x) => x.st === 'out').length };
 }
+/** « 10Lé·3 » devient « 10le3 ». */
 export const normaliser = (s) => s.normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
 /** Recherche par identifiant, sans accents ni ponctuation ; ceux qui commencent par la saisie d'abord. */
 export function chercher(p, saisie) {

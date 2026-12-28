@@ -2,11 +2,14 @@
 @font-face { font-family: Cabin; src: url(polices/cabin.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: Cabin; src: url(polices/cabin-ext.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 @font-face { font-family: Cabin; src: url(polices/cabin-italique.woff2) format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+/* Couleurs utilisées partout. */
 :root { color-scheme: light; --papier: #f6f0de; --papier-clair: #fbf7ea; --papier-fonce: #e8dcbc; --encre: #33291d; --brun: #7a5a34; --filet: #c9b78f; --vert: #3c5236; --vert-clair: #c9d8ba; --rouge: #a82a23; --gris: #6a5a43; --trait: var(--encre); }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
 body { margin: 0; background: #a9bd97 url(img/carte.webp) center / cover; color: var(--encre); font: 16px/1.25 Cabin, 'Gill Sans', sans-serif; overflow: hidden; -webkit-text-size-adjust: 100%; }
+/* L'application remplit l'écran : seule la zone .defile défile. */
 #app { position: relative; height: 100vh; height: 100dvh; max-width: 620px; margin: 0 auto; background: var(--papier); display: flex; flex-direction: column; overflow: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+/* Grand écran : suivi et fiche côte à côte (.duo), sans Retour ni Accueil en double sur la fiche. */
 #app.large { max-width: 1180px; }
 .duo { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .duo > .ecran { display: flex; flex-direction: column; min-height: 0; }
@@ -22,6 +25,7 @@ b { font-weight: 600; }
 small { font-size: 15px; }
 hr { width: 100%; border: 0; border-top: 1px solid var(--brun); margin: 6px 0; }
 svg { flex: none; }
+/* Morceaux communs aux écrans. */
 .rouge { color: var(--rouge); } .vert { color: var(--vert); }
 .demarrage { margin: auto; font-style: italic; }
 .defile { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--filet) transparent; }
@@ -99,6 +103,7 @@ button.unite .lib b { font-size: 21px; line-height: 1.1; } button.unite .lib i {
 .entre { display: flex; justify-content: space-between; gap: 8px; }
 .compteurs { flex: none; width: 88px; display: flex; flex-direction: column; gap: 1px; }
 .pcn { flex: none; width: 36px; text-align: right; font-size: 26px; line-height: 1; font-weight: 600; } sup { font-size: 15px; line-height: 0; }
+/* Petits signes des compteurs : carrés pour la cohésion, ronds pour les munitions, traits penchés pour la fatigue. */
 .jetons { display: flex; gap: 3px; height: 12px; align-items: center; } .jetons > span { --c: var(--encre); width: 8px; height: 10px; border: 1.3px solid var(--c); } .jetons.pc > span { --c: var(--trait); } .jetons > .plein { background: var(--c); } .jetons.pc > .res { --c: var(--vert); } .jetons > .bas, .jetons.pc > .bas { --c: var(--rouge); } .jetons > .attente { border-color: var(--rouge); background: #e3b3a8; }
 .jetons.mu > span { height: 8px; border-radius: 50%; } .jetons.fa > span { width: 5px; height: 11px; transform: skewX(-25deg); margin: 0 1.5px; } .jetons.fa > span:not(.plein) { --c: #8a8a80; }
 .annule { flex: none; border-top: 1px solid var(--brun); background: var(--papier-fonce); padding: 4px 6px 4px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; } .annule span { line-height: 1.15; } .annule button { flex: none; border: 0; font-weight: 600; display: flex; align-items: center; gap: 6px; }
@@ -147,9 +152,11 @@ div.unite { border-bottom: 1px solid var(--filet); padding: 7px 14px; min-height
 .saisie { flex: none; padding: 12px 18px 0; display: flex; flex-direction: column; gap: 4px; }
 input { font: inherit; font-size: 22px; width: 100%; height: 50px; border: 1px solid var(--brun); border-radius: 0; padding: 0 12px; background: var(--papier-clair); color: var(--encre); }
 #trouvees { flex: 1; min-height: 0; display: flex; flex-direction: column; } .trouve { padding: 10px 18px; font-style: italic; border-bottom: 1px solid var(--brun); }
+/* Voile sombre derrière un dialogue ou un panneau, posé en bas sur téléphone, au centre sur grand écran. */
 .voile { position: absolute; inset: 0; background: rgb(51 41 29 / .6); display: flex; flex-direction: column; justify-content: flex-end; z-index: 2; }
 .dialogue { background: var(--papier); border-top: 1px solid var(--brun); padding: 20px 20px 28px; } .dialogue label b { display: block; font-size: 22px; margin-bottom: 8px; } .dialogue .pseudo { display: block; margin-top: 14px; } .dialogue p { margin: 8px 0 14px; font-style: italic; min-height: 21px; } .dialogue h2 { font-size: 22px; } .dialogue textarea { font-size: 16px; } .dialogue .empiles { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; } .dialogue .empiles button { min-height: 50px; font-size: 18px; } .dialogue section p { min-height: 0; } .dialogue .deux button { min-height: 50px; font-size: 19px; }
 @media (min-width: 700px) { .voile { justify-content: center; align-items: center; } .dialogue { width: 460px; border: 1px solid var(--brun); } }
+/* Petits téléphones, écrans très bas (clavier ouvert, téléphone couché), et animations réduites. */
 @media (max-width: 370px) { .manche button { font-size: 16px; padding: 0 7px; } .legende { font-size: 14px; } }
 @media (max-height: 520px) { .tete, .tete.haute { height: auto; padding-top: 8px; padding-bottom: 8px; } .legende { display: none; } }
 @media (prefers-reduced-motion: reduce) { .pli { transition: none; } }

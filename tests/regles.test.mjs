@@ -8,6 +8,7 @@ import { escadronsDe, avecEscadrons, actions, etiquettes, deplacements, malus } 
 
 const lire = (f) => JSON.parse(readFileSync(new URL(`../app/donnees/${f}.json`, import.meta.url)));
 const index = lire('batailles'), teugn = lire('teugn-hist-1809');
+// partie : partie d'essai avec les unités que garder accepte ; fois : répète n fois une action ; noms : actions interdites.
 const partie = (d = teugn, nat = 'fr', garder = () => true, niveaux) => M.creerPartie({ id: 'p1', nom: 'Essai', bataille: d, nation: nat, corps: d.camps[nat].corps, types: d.types, niveaux, coches: Object.fromEntries(M.parcourir(d.camps[nat].corps).filter(garder).map((u) => [u.id, true])) });
 const fois = (p, n, f) => { for (let i = 0; i < n; i++) p = f(p); return p; };
 const noms = (l) => l.filter((y) => y.non).map((y) => y.nom);

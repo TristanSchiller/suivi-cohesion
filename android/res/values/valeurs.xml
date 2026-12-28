@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nom">Cohésion</string>
+    <!-- Les mêmes couleurs que les variables vert et papier de app/style.css. -->
     <color name="vert">#3c5236</color>
     <color name="papier">#f6f0de</color>
+    <!-- Couleurs autour de la page : fond avant le premier affichage, barres du système. -->
     <style name="Theme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/papier</item>
         <item name="android:colorPrimary">@color/vert</item>

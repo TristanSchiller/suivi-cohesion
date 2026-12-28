@@ -2,11 +2,13 @@
 <!-- Aucune permission : l'application n'a pas accès à Internet, tout est dans l'APK. versionCode et versionName viennent de package.json. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.tristanschiller.suivicohesion">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
+    <!-- allowBackup : les parties peuvent suivre le joueur dans la sauvegarde de son téléphone, s'il l'a activée. -->
     <application
         android:label="@string/nom"
         android:icon="@mipmap/icone"
         android:theme="@style/Theme"
         android:allowBackup="true">
+        <!-- Une seule fenêtre, qui se resserre quand le clavier s'ouvre. configChanges : tourner le téléphone ne recharge pas la page. -->
         <activity
             android:name=".Principale"
             android:exported="true"
@@ -18,6 +20,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Fermé aux autres applications : seule celle choisie dans le menu de partage reçoit le droit de lire le bilan. -->
         <provider
             android:name=".Partage"
             android:authorities="io.github.tristanschiller.suivicohesion.partage"

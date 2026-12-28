@@ -19,10 +19,12 @@ const script = page.slice(debut, page.indexOf('class Component', debut));
 // Le script de la maquette est du contenu externe : il tourne dans un contexte vide, sans accès au disque.
 const m = vm.runInNewContext(script + ';({ TYPES, LEVELS, CAMPS, SOURCES, SRC, OOB, oob, flat, sumPts })', Object.create(null), { timeout: 20000 });
 
+// Un tour par bataille : écrit son fichier et ajoute sa ligne à index.
 const index = [];
 for (const [idCamp, nomCamp, liste] of m.CAMPS) for (const [id, nom, date, , etat, iso] of liste) {
   if (!BATAILLES.includes(id)) continue;
   const fichier = id.toLowerCase().replace(/_/g, '-'), types = {}, camps = {}, resume = {};
+  // Ajoute un type d'unité et ses autres niveaux (ils se citent entre eux, donc noté avant d'être complété) ; rend sa clé, « t12 ».
   const typer = (t) => {
     const cle = 't' + t; if (types[cle]) return cle;
     const x = m.TYPES[t], niveaux = m.LEVELS[t];
@@ -39,6 +41,7 @@ for (const [idCamp, nomCamp, liste] of m.CAMPS) for (const [id, nom, date, , eta
   // Type à 2 escadrons ramené à 3 : on repasse par le type à 4 escadrons, qui vaut le double au barème.
   const aTrois = (t) => avecEscadrons({ ...t, nom: t.nom.replace(/2 esc\.$/, '4 esc.'), points: t.points * 2 }, 3);
   const chefs = (g) => (g || []).map(([n, grade]) => ({ nom: n, grade }));
+  // Partie commune à une armée, un corps et une division. chefs : nom et grade, voir RANG dans pions.js.
   const echelon = (x) => ({ nom: x.n, valeurs: x.s || '', chefs: chefs(x.g) });
   for (const nat of Object.keys(m.OOB[id])) {
     const o = m.oob(id, nat);
@@ -48,6 +51,7 @@ for (const [idCamp, nomCamp, liste] of m.CAMPS) for (const [id, nom, date, , eta
       sources: (m.SOURCES[id][nat] || []).map((i) => m.SRC[i]).map(([armee, etatDu, ecart, titre, url, note, commune]) => ({ armee, etatDu, ecart, titre, url, note, ...(commune ? { commune: true } : {}) })),
     };
   }
+  // Une fois les camps complets : partages, pions à 2 escadrons, puis contrôle et totaux de chaque camp.
   const unites = (nat) => camps[nat].corps.flatMap((c) => c.divisions.flatMap((d) => d.brigades.flatMap((b) => b.unites)));
   for (const [a, b] of PARTAGES[id] || []) { const l = Object.keys(camps).flatMap(unites), petit = l.find((u) => u.id === b); l.find((u) => u.id === a).type = petit.type; }
   for (const cle of Object.keys(types)) if (/ 2 esc\.$/.test(types[cle].nom)) types[cle] = { ...aTrois(types[cle]), ...(types[cle].niveaux && { niveaux: types[cle].niveaux }) };
@@ -59,6 +63,7 @@ for (const [idCamp, nomCamp, liste] of m.CAMPS) for (const [id, nom, date, , eta
   writeFileSync(new URL(fichier + '.json', sortie), JSON.stringify({ id: fichier, nom, date, types, camps }, null, 1) + '\n');
   index.push({ id: fichier, nom, date, iso, campagne: nomCamp, etat, camps: resume });
 }
+// Batailles de la plus ancienne à la plus récente.
 index.sort((a, b) => (a.iso < b.iso ? -1 : 1));
 writeFileSync(new URL('batailles.json', sortie), JSON.stringify(index, null, 1) + '\n');
 for (const b of index) console.log(b.nom, JSON.stringify(b.camps));

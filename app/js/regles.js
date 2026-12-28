@@ -36,9 +36,12 @@ export const REGLES = {
 export const FATIGUE_MAX = REGLES.fatigue.length - 1;
 /** Premier niveau de fatigue qui interdit la marche forcée. */
 export const FATIGUE_SANS_MF = REGLES.fatigue.findIndex((f) => !f.mf);
+/** Nombre avec un vrai signe moins. */
 const moins = (n) => String(n).replace('-', '–');
 
+/** Ligne de REGLES.fatigue pour ce niveau. */
 export const effetFatigue = (niveau) => REGLES.fatigue[Math.min(niveau, FATIGUE_MAX)];
+/** Ligne de REGLES.cohesion pour ce nombre de PC. */
 export const statutCohesion = (pc) => REGLES.cohesion.find((c) => pc >= c.min) || REGLES.cohesion.at(-1);
 /** Niveau de fatigue : marqueurs plus modificateur de l'unité, jamais sous 0. */
 export const niveauFatigue = (etat, type) => Math.max(0, etat.mf + type.fatigue);
@@ -51,12 +54,14 @@ export const escadronsDe = (type) => (type.cavalerie && +/, (\d+) esc\.$/.exec(t
 export function avecEscadrons(type, n) {
   const avant = escadronsDe(type), E = REGLES.escadrons;
   if (!avant || n === avant || !E[n]) return type;
+  // Au barème, les points suivent les escadrons payés et la cohésion, réserve comprise.
   const poids = (e, reserve) => e.compte * (type.C + reserve), reserve = E[n].reserve;
   const regles = type.regles.split(' · ').filter((x) => !/^Réserve|^Aucune/.test(x));
   if (reserve) regles.push(`Réserve ${moins(reserve)}`);
   return { ...type, nom: type.nom.replace(/\d+ esc\.$/, `${n} esc.`), points: type.points * poids(E[n], reserve) / poids(E[avant], type.reserve), reserve, regles: regles.join(' · ') || 'Aucune règle spéciale' };
 }
 
+/** Effets d'un niveau de fatigue, en mots ; liste vide s'il n'y en a pas. */
 export function textesFatigue(niveau) {
   const f = effetFatigue(niveau);
   if (!f.agir) return ['Ne peut plus agir'];
@@ -67,6 +72,7 @@ export function textesFatigue(niveau) {
   ].filter(Boolean);
 }
 
+/** Interdictions propres au statut de cohésion ; la marche forcée et la charge sont dites par actions(). */
 export const textesCohesion = (statut) => [
   statut.forme ? '' : 'Pas de changement de formation',
   statut.avance ? '' : 'N’avance pas à moins de 20 cm d’un adversaire',

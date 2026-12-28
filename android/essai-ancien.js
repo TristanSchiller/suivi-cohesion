@@ -1,4 +1,5 @@
 // Essai sur l'Android 10 émulé seulement : fonctions absentes de son composant web de 2019.
+// Ajouté à l'APK d'essai par .github/workflows/android.yml, jamais à l'APK distribué.
 const at = function (i) { return this[i < 0 ? this.length + i : i]; };
 Array.prototype.at = Array.prototype.at || at;
 Object.hasOwn = Object.hasOwn || ((o, k) => Object.prototype.hasOwnProperty.call(o, k));
