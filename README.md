@@ -52,6 +52,14 @@ Chaque joueur envoie un petit fichier texte, ou un code, qui contient son bilan 
 
 `manifest.webmanifest` et `sw.js` servent à l'ajout à l'écran d'accueil et au jeu sans réseau. Ils ne fonctionnent que sur un hébergement en HTTPS (ou `localhost`), pas dans la page Claude. À chaque mise en ligne, changer le nom du cache en haut de `sw.js`, puis le numéro de version dans `package.json` et `app/js/html.js`, et poser l'étiquette git du même numéro (`v1.1.1`).
 
+## APK Android
+
+`android/` contient une petite application qui affiche `app/` sans accès au réseau, avec le partage de fichiers et la touche Retour. Android 7 au moins, avec un composant web (Android System WebView ou Chrome) à jour.
+
+    CLE=/chemin/cle.jks MOT_DE_PASSE=/chemin/fichier android/construire.sh Cohesion.apk
+
+La clé de signature n'est pas dans ce dépôt et ne doit jamais y être. Sans elle, une nouvelle version ne s'installe pas par-dessus l'ancienne. Le numéro vient de `package.json`. Ne pas changer l'adresse interne (`HOTE` dans `Principale.java`) : les parties enregistrées y sont attachées. `.github/workflows/android.yml` essaie l'APK sur Android 10 et 15 émulés.
+
 ## Tests
 
     npm test                                      # règles et déroulement
