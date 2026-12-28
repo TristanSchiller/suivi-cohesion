@@ -1,5 +1,5 @@
 /** Numéro affiché en bas de l'accueil ; le même que dans package.json. */
-export const VERSION = '1.1.1';
+export const VERSION = '1.2.0';
 const C = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 /** Texte sûr dans du HTML. */
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => C[c]);
@@ -24,6 +24,7 @@ export const ICO = {
   coche: svg('M3.5 11.5l5 5 10-11', 17, 4), tiret: svg('M4 11h14', 17, 4),
   marche: '<svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path d="M1 0l12 7-12 7z" fill="currentColor"/></svg>',
   pause: '<svg aria-hidden="true" width="13" height="14" viewBox="0 0 13 14"><path d="M1 1h4v12H1zM8 1h4v12H8z" fill="currentColor"/></svg>',
+  livre: svg('M11 5C8 3 5 3 2 4v14c3-1 6-1 9 1c3-2 6-2 9-1V4c-3-1-6-1-9 1zM11 5v14', 22, 2),
   drapeau: '<svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19V2h12l-3 4.5 3 4.5H3"/></svg>',
   pli: '<svg class="pli" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 2l5 5-5 5"/></svg>',
 };

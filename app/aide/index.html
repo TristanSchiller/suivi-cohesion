@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aide de jeu · Cohésion</title>
+<!-- L'aide toute seule, sans le suivi des parties : pour la consulter ou l'essayer à part. Aucun fichier du dossier js/ n'est chargé ici. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3c5236">
+<link rel="icon" href="../img/icone-192.png">
+<style>html, body { height: 100%; margin: 0; background: #a9bd97 url(../img/carte.webp) center / cover; overflow: hidden; } #aide { position: fixed; top: 0; right: 0; bottom: 0; left: 0; }</style>
+</head>
+<body>
+<div id="aide"></div>
+<script type="module">
+import { creerAide, estAide } from './aide.js';
+if (!estAide(location.hash.slice(1))) history.replaceState(null, '', '#aide');
+const quitter = () => { location.href = '../index.html'; };
+const aide = await creerAide(document.getElementById('aide'), { unite: () => null, noter: () => false, sortir: quitter, accueil: quitter });
+addEventListener('hashchange', () => aide.montrer()); aide.montrer();
+</script>
+</body>
+</html>

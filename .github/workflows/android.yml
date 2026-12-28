@@ -25,7 +25,7 @@ jobs:
       # L'Android 10 émulé garde un composant web de 2019, que le Play Store met à jour sur un vrai téléphone : le code y est traduit, pour cet essai seulement.
       - if: contains(matrix.image, 'android-29')
         run: |
-          npx --yes esbuild@0.25.0 app/js/*.js --target=chrome70 --outdir=app/js --allow-overwrite --charset=utf8
+          for d in js aide; do npx --yes esbuild@0.25.0 app/$d/*.js --target=chrome70 --outdir=app/$d --allow-overwrite --charset=utf8; done
           cat android/essai-ancien.js android/pont.js > /tmp/pont.js && mv /tmp/pont.js android/pont.js
       - name: Fabriquer l'APK
         run: |

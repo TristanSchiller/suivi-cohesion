@@ -8,6 +8,7 @@ import { duree } from './html.js';
 import { REGLES, escadronsDe } from './regles.js';
 import * as S from './stockage.js';
 import { NATIONS } from './pions.js';
+import { estAide, relierAide } from './pont-aide.js';
 
 // large : liste et fiche côte à côte ; tactile : téléphone ou tablette, le bilan passe par le menu de partage.
 const app = document.getElementById('app'), large = matchMedia('(min-width: 1000px)'), tactile = matchMedia('(pointer: coarse)').matches;
@@ -34,7 +35,8 @@ async function charger(id) {
 // Adresse ---------------------------------------------------------------
 // L'adresse (#suivi-…) dit quel écran montrer. pile : écrans traversés, le dernier est celui affiché.
 const pile = [];
-const adresse = () => location.hash.slice(1) || 'accueil';
+// Pendant que l'aide de jeu est ouverte, l'écran du suivi reste le dernier affiché.
+const adresse = () => { const h = location.hash.slice(1); return estAide(h) ? pile.at(-1) || 'accueil' : h || 'accueil'; };
 const aller = (r) => { if (r !== adresse()) location.hash = r; };
 /** Change d'écran sans ajouter d'étape au bouton Retour du téléphone. */
 const remplacer = (r) => { pile[pile.length - 1] = r; location.replace('#' + r); };
@@ -47,6 +49,7 @@ function retour(r) {
 }
 // Tout changement d'écran passe par ici : bouton de l'application, Retour du téléphone ou adresse tapée.
 addEventListener('hashchange', () => {
+  if (estAide(location.hash.slice(1))) return; // l'aide gère ses écrans elle-même (pont-aide.js)
   const r = adresse(); clearTimeout(secours);
   if (pile.at(-2) === r) pile.pop(); else if (pile.at(-1) !== r) pile.push(r);
   if (r === avantCle) return; // déjà affichée : ne pas fermer un dialogue ouvert entre-temps
@@ -285,6 +288,13 @@ const gestes = {
       pile[0] = ''; remplacer('suivi-' + id);
     } }; afficher();
   },
+  // Aide de jeu. aide : écran de l'aide ; aideUnite : test avec l'unité de la fiche ; regle : rappel d'une règle spéciale.
+  aide: (vers) => { ui.feuille = null; afficher(); Aide.ouvrir(vers); },
+  aideUnite: (vers) => { const p = courante(), id = idFiche(); Aide.ouvrir(vers, `${p.id}-${M.unitesDe(p).findIndex((u) => u.id === id)}`); },
+  regle: async (nom) => {
+    const r = await Aide.rappel(nom).catch(() => undefined); if (r === undefined) return panneAide();
+    dire({ titre: r?.titre || nom, texte: r?.texte || 'Cette règle n’a pas encore de rappel.', boutons: [['Fermer', 'fermerFeuille'], ['Lire la règle', 'aide', r?.vers || 'regle-speciales']] });
+  },
   // Suivi et fiche
   plier: (x) => { const [cle, v] = x.split('|'), id = courante().id; ui.plis[id] = { ...ui.plis[id], [cle]: v === 'true' }; afficher(); },
   tir: () => jouer(M.commencerTir), finirTir: () => jouer(M.finirTir), manche: () => jouer(M.mancheSuivante), annuler: () => jouer(M.annuler),
@@ -293,6 +303,12 @@ const gestes = {
   statut: (st) => jouer((p) => M.changerStatut(p, idFiche(), st)),
   compter: (x) => { const [quoi, d] = x.split('|'); jouer((p) => M.compter(p, idFiche(), quoi, +d)); },
 };
+const panneAide = () => dire({ titre: 'L’aide ne s’ouvre pas', texte: 'Le suivi de tes parties continue normalement. Recharge la page pour réessayer.' });
+const Aide = relierAide({
+  app, panne: panneAide, revenir: afficher,
+  partie: (id) => { const p = S.parties.get(id); return p && !p.arc ? p : undefined; },
+  noter: (id, unite, demande) => { const p = S.parties.get(id), q = p && !p.arc ? M.noterResultat(p, unite, demande) : p; if (!q || q === p) return false; S.enregistrer(q); afficher(); return true; },
+});
 // Un seul écouteur par type d'événement, posé sur #app : le HTML peut être remplacé sans rien rebrancher.
 app.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) gestes[b.dataset.a](b.dataset.p); });
 // Champs enregistrés pendant la saisie. L'écran n'est pas redessiné, sinon le clavier se fermerait.
@@ -325,7 +341,7 @@ large.addEventListener('change', afficher);
 
 // Départ ---------------------------------------------------------------------
 // Les parties de l'appareil s'affichent tout de suite ; celles du compte Claude, s'il y en a un, arrivent ensuite.
-S.charger(); pile.push(adresse()); afficher(); if (!index) charger();
+S.charger(); pile.push(estAide(location.hash.slice(1)) ? '' : adresse()); afficher(); if (!index) charger(); Aide.depart();
 S.relier((id) => {
   if (ui.dialogue || ui.feuille || document.activeElement?.matches('input, textarea')) return; // ne pas couper une saisie
   const r = lireAdresse(); if (id === null ? ['accueil', 'parties', 'archives'].includes(r.ecran) : true) afficher();

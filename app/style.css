@@ -119,12 +119,16 @@ button.unite .lib b { font-size: 21px; line-height: 1.1; } button.unite .lib i {
 .ligne { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--filet); padding: 5px 0; } .ligne b { text-align: right; } .ligne.acte { border: 0; padding: 3px 0; font-size: 18px; } .ligne.acte span { flex: none; font-weight: 600; } .ligne.acte b { font-weight: 400; }
 .valeurs { margin-inline: -18px; padding: 8px 18px; background: var(--vert-clair); display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; } .valeurs b { font-size: 26px; line-height: 1.1; }
 
+.fiche .ligne.acte { min-height: 44px; align-items: center; } .ligne.acte.va { width: 100%; text-align: left; } .va span:last-child { flex: 0 1 auto; display: flex; align-items: center; gap: 6px; font-weight: 400; text-align: right; line-height: 1.2; }
+.regles { display: flex; flex-wrap: wrap; gap: 0 14px; } .regles .lien { padding: 0; }
+
 /* Chronomètre, pied du suivi */
 .manche .chrono { border: 0; padding: 0; min-height: 48px; margin: -2px 0; text-align: left; line-height: 1.15; } .chrono > b { display: block; font-size: 20px; white-space: nowrap; } .chrono > span { display: flex; align-items: center; gap: 5px; }
 .chrono.neuf > span { color: var(--vert); } .chrono.arret > span { color: var(--rouge); } .manche.tir .chrono > span { color: inherit; }
 .bande-temps { flex: none; background: var(--papier-fonce); border-bottom: 1px solid var(--brun); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; line-height: 1.2; } .bande-temps.neuf { background: var(--vert-clair); } .bande-temps span b { display: block; font-size: 18px; } .bande-temps .principal { flex: none; font-size: 19px; min-height: 46px; padding: 0 16px; }
 .bande-temps .principal svg { margin-right: 4px; }
 .pied-suivi { flex: none; display: flex; border-top: 1px solid var(--brun); background: var(--papier-fonce); } .pied-suivi button { border: 0; min-height: 58px; padding: 0 14px; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; } .pied-suivi button + button { border-left: 1px solid var(--brun); }
+.pied-suivi .haut { flex-direction: column; justify-content: center; gap: 1px; font-size: 16px; padding: 5px 13px; }
 .pied-suivi .annuler { flex: 1; justify-content: flex-end; gap: 10px; text-align: right; line-height: 1.2; } .annuler small { display: block; font-size: 16px; font-weight: 400; overflow-wrap: anywhere; } .annuler:disabled { color: var(--gris); }
 
 /* Fin de partie et bilans */
@@ -156,6 +160,8 @@ input { font: inherit; font-size: 22px; width: 100%; height: 50px; border: 1px s
 .voile { position: absolute; inset: 0; background: rgb(51 41 29 / .6); display: flex; flex-direction: column; justify-content: flex-end; z-index: 2; }
 .dialogue { background: var(--papier); border-top: 1px solid var(--brun); padding: 20px 20px 28px; } .dialogue label b { display: block; font-size: 22px; margin-bottom: 8px; } .dialogue .pseudo { display: block; margin-top: 14px; } .dialogue p { margin: 8px 0 14px; font-style: italic; min-height: 21px; } .dialogue h2 { font-size: 22px; } .dialogue textarea { font-size: 16px; } .dialogue .empiles { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; } .dialogue .empiles button { min-height: 50px; font-size: 18px; } .dialogue section p { min-height: 0; } .dialogue .deux button { min-height: 50px; font-size: 19px; }
 @media (min-width: 700px) { .voile { justify-content: center; align-items: center; } .dialogue { width: 460px; border: 1px solid var(--brun); } }
+/* Aide de jeu : un élément voisin de #app, par-dessus. Ses styles sont dans aide/style.css. */
+#aide { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 3; background: #a9bd97 url(img/carte.webp) center / cover; } #aide[hidden] { display: none; }
 /* Petits téléphones, écrans très bas (clavier ouvert, téléphone couché), et animations réduites. */
 @media (max-width: 370px) { .manche button { font-size: 16px; padding: 0 7px; } .legende { font-size: 14px; } }
 @media (max-height: 520px) { .tete, .tete.haute { height: auto; padding-top: 8px; padding-bottom: 8px; } .legende { display: none; } }

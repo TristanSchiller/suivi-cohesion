@@ -35,10 +35,11 @@ const ouEnregistre = ({ local, compte }) => compte === 'relie' ? 'Parties enregi
   : compte === 'erreur' ? 'Parties enregistrées sur cet appareil. Le compte Claude ne répond pas.' : 'Parties enregistrées sur cet appareil.';
 
 /** Accueil. derniere : partie proposée par « Reprendre » ; liste : toutes les parties. */
-export const accueil = ({ derniere, liste, stockage }) => `<div class="une"><div class="cartouche-titre"><h1>Cohésion</h1><p>Suivi des unités</p></div></div>
+export const accueil = ({ derniere, liste, stockage }) => `<div class="une"><div class="cartouche-titre"><h1>Cohésion</h1><p>Suivi des unités et aide de jeu</p></div></div>
 <main class="defile marges">${derniere ? `<button class="reprendre" ${a('ouvrir', derniere.id)}><b>Reprendre ${esc(derniere.nom)}</b><i>${esc(quoi(derniere))}</i><span>${lignePartie(derniere)}</span></button><hr>` : ''}
 <button class="entree" ${a('aller', 'batailles')}><span><b>Nouvelle partie</b><i>Choisis une bataille</i></span>${ICO.suite}</button>
 <button class="entree" ${a('aller', 'parties')}><span><b>Parties</b><i>${nParties(liste)}</i></span>${ICO.suite}</button>
+<hr><button class="entree" ${a('aide', '')}><span><b>Aide de jeu</b><i>Tests, tableaux et règles</i></span>${ICO.suite}</button>
 <p class="petit">${ouEnregistre(stockage)}<br>Version ${VERSION}</p></main>`;
 
 /** Liste des parties, en cours ou archivées. gere : { id, sur } partie dont le menu est ouvert, sur = suppression à confirmer. */
@@ -134,8 +135,8 @@ const majuscule = (s) => s[0].toUpperCase() + s.slice(1);
 /** Met en minuscule une étiquette placée après une virgule, mais pas les noms propres ni les sigles. */
 const minuscule = (s) => s.replace(/^(Ni MF|Ne|Pas|Mouvement|Moral|Seuil)/, (m) => m[0].toLowerCase() + m.slice(1));
 
-/** Bas du suivi : terminer (pas pendant le tir) et annuler la dernière action. */
-const pied = (p) => { const h = p.histo.at(-1); return `<footer class="pied-suivi">${p.tir ? '' : `<button ${a('aller', 'fin-' + p.id)}>${ICO.drapeau} Terminer</button>`}<button class="annuler" ${a('annuler')} ${h ? `aria-label="Annuler : ${esc(h.texte)}"` : 'disabled'}><span><b>${h ? 'Annuler' : 'Rien à annuler'}</b>${h ? `<small>${esc(h.texte)}</small>` : ''}</span>${ICO.annuler}</button></footer>`; };
+/** Bas du suivi : terminer (pas pendant le tir), aide de jeu et annuler la dernière action. */
+const pied = (p) => { const h = p.histo.at(-1); return `<footer class="pied-suivi">${p.tir ? '' : `<button class="haut" ${a('aller', 'fin-' + p.id)}>${ICO.drapeau} Terminer</button>`}<button class="haut" ${a('aide', '')}>${ICO.livre} Aide</button><button class="annuler" ${a('annuler')} ${h ? `aria-label="Annuler : ${esc(h.texte)}"` : 'disabled'}><span><b>${h ? 'Annuler' : 'Rien à annuler'}</b>${h ? `<small>${esc(h.texte)}</small>` : ''}</span>${ICO.annuler}</button></footer>`; };
 
 /** Chronomètre : bouton sous le numéro de manche, et bandeau tant que le temps ne court pas. */
 function chrono(p) {
@@ -182,6 +183,9 @@ export function fiche({ p, id, cote }) {
   // jauge : compteur avec − et + ; sup : petit chiffre à côté (réserve ou pertes en attente) ; marques : les petits signes.
   const jauge = (cle, nom, val, sup, indice, marques, rouge) => `<div class="jauge"><div><b>${nom}</b><i>${indice}</i>${marques}</div><button class="tour" ${a('compter', cle + '|-1')} aria-label="${nom} : retirer 1" ${B[cle].moins ? '' : 'disabled'}>${ICO.moins}</button><span class="val ${rouge ? 'rouge' : ''}">${val}${sup ? `<sup class="${sup[0] === '–' ? 'rouge' : 'vert'}">${sup}</sup>` : ''}</span><button class="tour" ${a('compter', cle + '|1')} aria-label="${nom} : ajouter 1" ${B[cle].plus ? '' : 'disabled'}>${ICO.plus}</button></div>`;
   const ligne = (n, v, c = '') => `<div class="ligne ${c}"><span>${esc(n)}</span><b>${esc(v)}</b></div>`, bloc = (n, v) => `<section><h2>${n}</h2><p>${esc(v)}</p></section>`;
+  // Lignes qui ouvrent le test dans l'aide de jeu. Une unité qui ne peut pas charger peut encore être chargée.
+  const test = (n, v, vers, c = '') => `<button class="ligne acte va ${c}" ${a('aideUnite', vers)}><span>${n}</span><span>${esc(v)} ${ICO.suite}</span></button>`;
+  const action = (y) => ok && y.nom === 'Charge' ? test(y.nom, y.texte, y.non ? 'melee-def' : 'melee', y.non ? 'rouge' : '') : !y.non && y.nom === 'Tir' ? test(y.nom, y.texte, 'tir') : y.nom === 'Ralliement' ? test(y.nom, y.texte, 'moral-ral') : ligne(y.nom, y.texte, y.non ? 'rouge acte' : 'acte');
   return `${tete({ titre: id, sous: `${esq ? nb(esq, 'escadron', 'escadrons') + ', ' : ''}${u.nom}, ${nomType.replace(/, \d+ esc\.$/, '')}${t.niveau ? `, ${t.niveau}` : ''}`, retour: 'suivi-' + p.id, nomRetour: 'Retour au suivi', classe: 'haute', carte: '58% 30%', avant: pion(t, p.nation, { largeur: 62, bas: !ok }), droite: `<div class="pile">${rond('voisine', -1, ICO.haut, 'Unité précédente')}${rond('voisine', 1, ICO.bas, 'Unité suivante')}</div>` })}
 <main class="defile fiche"><div class="trois" role="group" aria-label="Statut">${[['ok', 'Au combat'], ['rout', 'Déroute'], ['out', 'Éliminée']].map(([k, n]) => `<button class="${k}" ${a('statut', k)} aria-pressed="${x.st === k}">${n}</button>`).join('')}</div>
 ${p.tir ? `<div class="note-tir"><b>Phase de tir.</b> L’unité agit avec ses ${x.pc + x.res} PC de début de phase. ${x.pend ? `Perte de ${x.pend} PC à la fin du tir.` : 'Ses pertes attendront la fin du tir.'}</div>` : ''}
@@ -189,10 +193,10 @@ ${ok && x.pc <= lim ? `<div class="seuil"><b>Seuil de déroute atteint</b><butto
 <div class="jauges">${jauge('cohesion', 'Cohésion', x.pc, x.pend ? '–' + x.pend : x.res ? '+' + x.res : '', x.keep ? `Avant : ${x.keep.pc + x.keep.res}` : `${x.pc <= lim ? '' : S.nom + ', '}déroute à&nbsp;${lim}`, jPc(x, t), x.pc <= REGLES.rouge)}
 ${t.munitions === null ? '' : jauge('munitions', 'Munitions', x.mun, '', `Départ ${t.munitions}`, jMu(x, t), !x.mun)}
 ${jauge('fatigue', 'Fatigue', x.mf, '', `Niveau ${niv} sur ${FATIGUE_MAX}${t.fatigue ? ` (${t.fatigue > 0 ? '+' : '–'}${Math.abs(t.fatigue)} compris)` : ''}`, jFa(niv), textesFatigue(niv).length)}</div>
-<section>${actions(x, t).map((y) => ligne(y.nom, y.texte, y.non ? 'rouge acte' : 'acte')).join('')}${malus(x, t).map((y) => ligne(y.nom, y.texte, 'rouge acte')).join('')}</section>
+<section>${actions(x, t).map(action).join('')}${ok ? test('Test de moral', '', 'moral') : ''}${malus(x, t).map((y) => y.nom === 'Ralliement' ? test(y.nom, y.texte, 'moral-ral', 'rouge') : ligne(y.nom, y.texte, 'rouge acte')).join('')}</section>
 <div class="valeurs">${['F', 'A', 'M', 'C'].map((k) => `<span><b>${esc(t[k])}</b> <i>${k}</i></span>`).join('')}</div>
 <section><h2>Mouvement (cm)</h2>${D.lignes.map((y) => ligne(y.nom, y.texte)).join('')}${ligne('Charge', D.charge)}</section>
-${bloc('Formations', t.formations)}${bloc('Règles', t.regles)}${bloc('Rattachement', `${dit(u.corps)} · ${dit(u.division)} · ${u.brigade.nom}`)}</main>${cote ? '' : annulation(p)}`;
+${bloc('Formations', t.formations)}<section><h2>Règles</h2>${/^Aucune/.test(t.regles) ? `<p>${esc(t.regles)}</p>` : `<div class="regles">${t.regles.split(' · ').map((n) => `<button class="lien" ${a('regle', n)}>${esc(n)}</button>`).join('')}</div>`}</section>${bloc('Rattachement', `${dit(u.corps)} · ${dit(u.division)} · ${u.brigade.nom}`)}</main>${cote ? '' : annulation(p)}`;
 }
 
 /** Résultats de la recherche, seuls redessinés à chaque lettre. */

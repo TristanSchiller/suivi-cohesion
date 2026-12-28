@@ -92,6 +92,25 @@ export function changerStatut(p, id, st) {
   return unite(p, id, NOMS[st], st === 'ok' ? { ...(x.keep || {}), st, keep: null } : { st, pc: 0, res: 0, pend: 0, keep: x.keep || garde });
 }
 
+/**
+ * Note le résultat d'un test sur une unité, en une seule action annulable. pc, mun, mf : changements ; st : nouveau statut.
+ * Rien n'est cru sur parole : les valeurs inconnues sont ignorées et chaque compteur garde ses limites. Rend p si rien ne change.
+ */
+export function noterResultat(p, id, demande) {
+  const x = p.unites[id], t = unitesDe(p).par[id]?.type; if (!x || !t || p.arc || x.st === 'out') return p;
+  const entier = (n) => Number.isInteger(n) ? n : 0, borner = (n, min, max) => Math.min(Math.max(n, min), Math.max(min, max)), { st } = demande || {};
+  const pc = entier(demande?.pc), y = { ...x }, dit = [];
+  if (t.munitions !== null && x.mun !== null) y.mun = borner(x.mun + entier(demande?.mun), 0, Math.max(t.munitions, x.mun));
+  y.mf = borner(x.mf + entier(demande?.mf), 0, Math.max(FATIGUE_MAX - t.fatigue, x.mf));
+  if (x.st === 'rout') { if (st === 'ok' && pc > 0) { Object.assign(y, { st: 'ok', pc: Math.min(pc, t.C), res: 0, pend: 0, keep: null }); dit.push(`ralliée à ${y.pc} PC`); } }
+  else if (st === 'rout') { Object.assign(y, { st, pc: 0, res: 0, pend: 0, keep: { pc: x.pc, res: x.res, pend: x.pend } }); dit.push(NOMS.rout); }
+  else if (pc < 0 && p.tir) { y.pend = Math.min(total(x), x.pend - pc); if (y.pend !== x.pend) dit.push(`${y.pend - x.pend} PC perdu${y.pend - x.pend > 1 ? 's' : ''} en attente`); }
+  else if (pc && !p.tir) { const n = borner(total(x) + pc, 0, t.C + Math.max(0, t.reserve)); y.pc = Math.min(t.C, n); y.res = Math.max(0, n - t.C); if (n !== total(x)) dit.push(`cohésion ${total(x)} → ${n}`); }
+  if (y.mun !== x.mun) dit.push(`munitions ${x.mun} → ${y.mun}`);
+  if (y.mf !== x.mf) dit.push(`fatigue ${x.mf} → ${y.mf}`);
+  return dit.length ? unite(p, id, dit.join(', '), y) : p;
+}
+
 /** Applique les pertes en attente, sur la réserve puis sur les PC. */
 const encaisser = (x) => { const r = Math.min(x.res, x.pend); return { res: x.res - r, pc: Math.max(0, x.pc - (x.pend - r)), pend: 0 }; };
 /** Total des PC perdus depuis le début de la phase de tir. */
