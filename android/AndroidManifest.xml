@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aucune permission : l'application n'a pas accès à Internet, tout est dans l'APK. versionCode et versionName viennent de package.json. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.tristanschiller.suivicohesion">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
+    <application
+        android:label="@string/nom"
+        android:icon="@mipmap/icone"
+        android:theme="@style/Theme"
+        android:allowBackup="true">
+        <activity
+            android:name=".Principale"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <provider
+            android:name=".Partage"
+            android:authorities="io.github.tristanschiller.suivicohesion.partage"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
