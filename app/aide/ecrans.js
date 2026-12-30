@@ -14,7 +14,7 @@ export const accueil = () => {
   const tuile = (vers, nom, sous) => `<button ${a('aller', vers)}><b>${nom}</b>${sous}</button>`;
   return `${tete('Aide de jeu', 'Règles v1.1, en relecture', '78% 54%')}<main class="defile marges">${CHERCHE}
 <h2>Résoudre un test</h2><div class="tuiles">${tuile('tir', 'Tir', 'Carte + Feu + PC/2')}${tuile('melee', 'Mêlée', 'Carte + Assaut + PC/2')}${tuile('moral', 'Moral', 'Carte + Moral + PC')}${tuile('moral-car', 'Carré à la hâte', 'Test de moral')}</div>
-<h2>Aide-mémoire</h2><div class="sommaire">${lien('manche', 'Déroulé de la manche', 'Six phases, dans l’ordre')}${lien('distances', 'Distances et portées', 'Mouvement, charge, tir, reconnaissance')}${lien('etats', 'Cohésion et fatigue', 'Statuts, niveaux et effets')}${lien('commandement', 'Commandement', 'Points d’activation, généraux')}${lien('terrains', 'Terrains', 'Mouvement, tir et charge')}</div>
+<h2>Aide-mémoire</h2><div class="sommaire">${lien('manche', 'Déroulé de la manche', 'Sept phases, dans l’ordre')}${lien('distances', 'Distances et portées', 'Mouvement, charge, tir, reconnaissance')}${lien('etats', 'Cohésion et fatigue', 'Statuts, niveaux et effets')}${lien('commandement', 'Commandement', 'Points d’activation, généraux')}${lien('terrains', 'Terrains', 'Mouvement, tir et charge')}</div>
 <h2>Lire les règles</h2><div class="sommaire">${lien('regles', 'Toutes les règles', 'Par chapitre, avec le glossaire')}</div></main>`;
 };
 

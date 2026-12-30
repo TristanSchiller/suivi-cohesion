@@ -96,7 +96,7 @@ test('toutes les pages, tous les liens et tous les chapitres s’ouvrent', () =>
   const ouvre = (v) => { const [q, ...r] = v.split('-'); return q === 'regle' ? page(r.join('-')) : q in TESTS || q === 'manche' || memo(q); };
   for (const p of PAGES) { assert.ok(CHAPITRES.some((c) => c[0] === p.ch), p.id); if (p.lien) assert.ok(ouvre(E.versDe(p.lien)), p.lien); else assert.ok(!/undefined|\{\w+\}|\*\*/.test(E.article(p.id)), p.id); for (const b of p.b) if (b.go) assert.ok(ouvre(E.versDe(b.go.vers)), `${p.id} : ${b.go.vers}`); }
   for (const c of CHAPITRES) assert.ok(E.chapitre(c[0])); assert.equal(E.article('rien'), undefined); assert.equal(E.chapitre('rien'), undefined); assert.equal(memo('constructor'), undefined);
-  for (let n = 0; n < 7; n++) assert.ok(manche(n));
+  for (let n = 0; n < 8; n++) assert.ok(manche(n)); assert.equal(manche(0).split('class="phase"').length - 1, 7);
 });
 test('recherche, et rappel de chaque règle spéciale des pions', () => {
   assert.equal(chercher('foret')[0].nom.toLowerCase().includes('forêt') || chercher('foret').length > 3, true); assert.equal(chercher('CARRÉ')[0].n, 0); assert.equal(chercher('zzzz').length, 0); assert.ok(chercher('').length > 70);

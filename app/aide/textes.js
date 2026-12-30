@@ -60,13 +60,14 @@ En fin de manche, une unité peut être retournée si elle n’a fait ni marche 
 ## I|initiative|Initiative|Qui commence la première manche
 = Une carte + Initiative du général en chef
 Le plus haut résultat décide qui commence. Ensuite, les joueurs alternent d’une manche à l’autre. En cas d’égalité, on tire une nouvelle carte.
-+ II|vManche|Déroulé de la manche|Les six phases, dans l’ordre
++ II|vManche|Déroulé de la manche|Les sept phases, dans l’ordre
 ## II|activation|Activation|Points d’activation, brigades et unités isolées
 Chaque général, sauf de brigade, reçoit 2 PA par point de Commandement. Les joueurs dépensent leurs PA à tour de rôle pour activer leurs états-majors de brigade.
 - Seules les unités dans le rayon du général de brigade activé peuvent agir.
 - Une unité hors du rayon s’active seule, pour 1 PA, et doit réussir un test de moral pour agir normalement.
 - Les généraux agissent sans être activés.
 - Une unité cachée activée ne peut que bouger.
+- Une brigade activée pendant les mouvements tire et charge ensuite sans repayer de PA. Pour une brigade non activée, la règle est encore en cours de conception.
 - Les PA qui restent après les activations sont mis en commun pour les autres phases. Ils sont perdus en fin de manche.
 # Activation minimale
 Une brigade non activée applique gratuitement son ordre secondaire, en mode réduit.
@@ -101,7 +102,7 @@ Deux versions à l’essai, au choix sur l’écran du tir :
 - **Simple :** sans bonus, 1 munition.
 - **Variante :** +1 Feu, 2 munitions.
 # Tirer puis charger {v}
-Une infanterie en bon ordre et immobile peut tirer une salve puis charger, pour 1 PA de plus.
+Le document propose qu’une infanterie en bon ordre et immobile tire une salve puis charge, pour 1 PA de plus. Mais une unité marquée pour charger ne tire pas.
 > vDist|Voir les distances
 ## II|reconnaissance|Reconnaissance|Portées, écrans et décors
 Une unité révèle toute unité adverse cachée à sa portée.
@@ -172,7 +173,14 @@ Sinon, il tire une carte pour chacune et prend l’effet de la ligne au-dessus d
 | 50 à 60 / 60 à 75 cm | –2 | –3
 > vTir|Résoudre un tir
 ## II|charge|Charge|Qui peut charger, et comment
-Une unité charge une cible située dans son arc avant. Les charges sont annoncées au début de la phase et résolues après les tirs. Une unité qui charge ne fait ni marche forcée ni tir.
+Une unité charge une cible située dans son arc avant. Après tous les mouvements, brigade par brigade, viennent trois étapes :
+- **Annonces :** un marqueur visible des deux joueurs est posé sur chaque unité qui va charger. Elle ne peut plus ni tirer ni faire de marche forcée.
+- **Tirs :** l’adversaire voit les marqueurs et peut tirer sur ces unités pour affaiblir la charge.
+- **Charges :** elles partent après tous les tirs.
+# Ce que fait l’adversaire
+Il ne réagit pas à l’annonce, mais il peut annoncer des charges avec ses propres unités. Quand une charge est lancée, il peut contre-charger avec une unité qui a elle-même annoncé une charge.
+> zones|Voir la contre-charge
+# Distance de charge
 | Infanterie en colonne | 5 cm
 | Infanterie en ligne | 2,5 cm
 | Cavalerie | 20 cm
@@ -375,7 +383,7 @@ Une unité tire et charge dans son arc avant. L’attaquer de flanc donne +1 en 
 # Zone de contrôle {n7}
 L’avant et les flancs, jusqu’à la distance de charge de l’unité. Pour l’artillerie, l’avant seul, sur 15 cm. Un général n’en a pas.
 # Contre-charge
-Une charge ennemie traverse la zone d’une unité qui n’a ni tiré ni fait de marche forcée : celle-ci peut contre-charger pour 1 PA. Le contact se fait au point d’entrée dans la zone, et personne n’a de bonus de charge.
+L’annonce d’une charge ne déclenche aucune réaction. Quand la charge est lancée et traverse la zone d’une unité qui a elle-même annoncé une charge, celle-ci peut contre-charger pour 1 PA. Le contact se fait au point d’entrée dans la zone, et personne n’a de bonus de charge.
 Une artillerie qui n’a pas tiré peut tirer à mitraille à la place.
 # Réactions {v}
 Une seule par unité et par manche, payée avec un PA non dépensé.
@@ -858,7 +866,8 @@ Tu as choisi que les unités gardent leurs PC d’une bataille à l’autre. Ce 
 | Bon ordre | 5 PC et plus
 | Brigade cohérente {n9} | Brigade groupée, +1 aux tests de moral
 | Consolidation | Prendre la place de l’ennemi mis en déroute
-| Contre-charge | Réaction à une charge qui traverse la zone de contrôle, pour 1 PA
+| Contre-charge | Réaction à une charge lancée à travers la zone de contrôle, par une unité qui a annoncé une charge, pour 1 PA
+| Charge annoncée | Marqueur visible sur une unité qui va charger. Elle ne tire pas et ne fait pas de marche forcée
 | Déroute | Unité à 0 PC. Elle recule et doit être ralliée
 | Écran | Unité placée entre un observateur et sa cible
 | Fatigue (MF) | Marqueurs de 0 à 5, qui interdisent des actions

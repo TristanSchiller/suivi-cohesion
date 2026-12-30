@@ -1,7 +1,7 @@
 // Fonctionnement hors connexion : tout est mis en réserve à l'installation.
 // Le réseau est essayé d'abord, donc une mise à jour arrive dès la prochaine ouverture en ligne.
 // Numéro à augmenter à chaque version, avec celui de package.json et de js/html.js : l'ancienne réserve est alors effacée.
-const RESERVE = 'cohesion-5';
+const RESERVE = 'cohesion-6';
 // Tout ce que l'application utilise. Un fichier ajouté à app/ doit l'être ici aussi, sinon il manquera hors connexion.
 const FICHIERS = ['./', 'index.html', 'style.css', 'manifest.webmanifest',
   ...['app', 'echange', 'ecrans', 'ecrans-fin', 'html', 'partie', 'pions', 'pont-aide', 'regles', 'stats', 'stockage'].map((f) => `js/${f}.js`),
